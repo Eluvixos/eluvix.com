@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.19.3",
+    "date": "2026-12-12",
+    "tag": "Patch Release",
+    "highlights": [
+      "ci: stop Alpine ISO builds for now behind BUILD_ALPINE_ISO toggle"
+    ]
+  },
+  {
     "version": "0.19.2",
     "date": "2026-12-12",
     "tag": "Patch Release",
