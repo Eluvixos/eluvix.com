@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.19.4",
+    "date": "2026-12-13",
+    "tag": "Patch Release",
+    "highlights": [
+      "Shared axonwall-api group config safety and file locking across controller, CLI, TUI, and web console",
+      "Fail-closed HA mTLS sync (refusing cleartext HTTP/ZFS downgrade when ca.crt exists) and fail-closed OpenLDAP auth",
+      "Looking Glass SSRF/ReDoS/output hardening, Caddy reverse-proxy lockdown, and authenticated controller proxy limits",
+      "Opt-in DeckNexus plugin defaults, dependencies, /vpn/decknexus UI page, and Helm chart publishing",
+      "HAProxy mixed-mode/HTTPS redirect, WireGuard .conf parser & client isolation, and ACME/Netboot/Mail/WAF/NUT/Unbound/FRR/Hosted Edge compiler fixes",
+      "Satellite kexec/cloud-init, console, libvirt/bridge, K3s/collector mode, Alpine 3.23 pin, and Helm/container hardening"
+    ]
+  },
+  {
     "version": "0.19.3",
     "date": "2026-12-12",
     "tag": "Patch Release",
