@@ -7,8 +7,8 @@ import { canonicalDocsUrl } from '@docs/lib/canonical';
 import Guide from '@docs/content/docs/modular-architecture.mdx';
 
 export const metadata: Metadata = {
-  title: 'Lean Core & Modular Plugin Architecture: 5 Core Roles & 42 Extensions | Axonwall Documentation',
-  description: 'Comprehensive documentation for Axonwall Lean Router/NGFW Core defaults (5 Core Roles + 42 opt-in Extension Plugins = 47 manifests), Zero-Role minimal edition, 4 Curated Starter Packs, on-demand ai-copilot & offline docs-portal, Air-Gapped Plugin Cache, and upgrade preservation.',
+  title: 'Lean Core & Modular Plugin Architecture: 5 Core Roles & 55 Extensions | Axonwall Documentation',
+  description: 'Comprehensive documentation for Axonwall Lean Router/NGFW Core defaults (5 Core Roles + 55 opt-in Extension Plugins = 60 manifests), Zero-Role minimal edition, 5 Curated Starter Packs, on-demand ai-copilot & offline docs-portal, Air-Gapped Plugin Cache, and upgrade preservation.',
   alternates: { canonical: canonicalDocsUrl('/modular-architecture') },
 };
 

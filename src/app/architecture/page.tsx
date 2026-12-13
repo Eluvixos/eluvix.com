@@ -25,7 +25,7 @@ import { RELEASE_TAG } from '@/lib/release';
 export const metadata = {
   title: `Axonwall Architecture | ${RELEASE_TAG} System Design & Ring-0 Blueprint`,
   description:
-    `Detailed architectural blueprint of Axonwall ${RELEASE_TAG}: Lean Router/NGFW Core with 5 modular Core Roles & 42 opt-in Extension Plugins (47 total, 4 Curated Starter Packs & Air-Gapped Plugin Cache), 14 bidirectional /etc/axonwall/*.yaml files, Linux 6.12 LTS nftables & XDP data plane, NetFlow/IPFIX/sFlow Collector Studio, Topology Studio & NetBox/LibreNMS Triad, CO-RE BPF-LSM Ring-0 exploit guard, Blackbox eBPF Threat-LLM Harvester, 25-check Custom Hardened Kernels, ZFSBootMenu v3.1.0, Btrfs + Snapper Root & A/B Dual-Root boot, Coroot eBPF APM, Browser K9s, on-demand ai-copilot, offline docs-portal, and isolated MCP tactical leases.`,
+    `Detailed architectural blueprint of Axonwall ${RELEASE_TAG}: Lean Router/NGFW Core with 5 modular Core Roles & 55 opt-in Extension Plugins (60 total, 5 Curated Starter Packs & Air-Gapped Plugin Cache), 14 bidirectional /etc/axonwall/*.yaml files, Linux 6.12 LTS nftables & XDP data plane, NetFlow/IPFIX/sFlow Collector Studio, Topology Studio & NetBox/LibreNMS Triad, CO-RE BPF-LSM Ring-0 exploit guard, Blackbox eBPF Threat-LLM Harvester, 25-check Custom Hardened Kernels, ZFSBootMenu v3.1.0, Btrfs + Snapper Root & A/B Dual-Root boot, Coroot eBPF APM, Browser K9s, on-demand ai-copilot, offline docs-portal, and isolated MCP tactical leases.`,
 };
 
 const YAML_DOMAINS = [
@@ -69,7 +69,7 @@ export default function StandaloneArchitecturePage() {
             </span>
           </h1>
           <p className="text-base sm:text-lg text-[var(--theme-text-muted)] max-w-3xl mx-auto leading-relaxed">
-            Axonwall {RELEASE_TAG} unifies a Lean Router/NGFW Core (5 modular Core Roles &amp; 42 opt-in Extension Plugins = 47 manifests, 4 Curated Starter Packs &amp; Air-Gapped Plugin Cache), 14 bidirectional{' '}
+            Axonwall {RELEASE_TAG} unifies a Lean Router/NGFW Core (5 modular Core Roles &amp; 55 opt-in Extension Plugins = 60 manifests, 5 Curated Starter Packs &amp; Air-Gapped Plugin Cache), 14 bidirectional{' '}
             <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/*.yaml</code> files, lockless Linux 6.12 LTS
             nftables + Dual-Stack VLAN/LPM CIDR/SYN-Flood XDP packet processing, NetFlow/IPFIX/sFlow Analytics Studio, Custom Hardened Kernels, 5-hook CO-RE BPF-LSM &amp; Linux 6.9+{' '}
             <code className="text-[var(--theme-text)] font-mono">BPF_TOKEN_CREATE</code> mediation, pure UEFI ZFSBootMenu v3.1.0 &amp; in-kernel <strong className="text-cyan-300">Btrfs + Snapper Root</strong>,
@@ -250,6 +250,13 @@ export default function StandaloneArchitecturePage() {
                 Active/passive clustering with Keepalived VRRP, conntrackd FTFW state sync, CSR-based ECDSA P-256 HA PKI
                 mTLS, Operator-CA preservation, Chrony symmetric NTP, OpenLDAP <code className="text-[var(--theme-text)]">syncrepl</code>{' '}
                 (federating K3s, VOW, Vigilante, Eluvix &amp; RADIUS), 2-node HA K3s + OpenEBS, and ZFS Send/Recv.
+                Identity/DNS/mail capability program (merged to main after {RELEASE_TAG}): FreeIPA enterprise
+                super mode in K3s (3-node definition, 2-node explicitly degraded; runtime spike-gated on
+                K3s v1.32.3 vs the 1.33 user-namespace gate, migration unverified), BIND9 dns-authority +
+                Unbound resolver + Kea DDNS, mail-gateway submission/DKIM/relay with no mailboxes as the edge
+                MX filter, mkcert quick certs (name-unconstrained root, no revocation), real-subdomain /
+                home.arpa naming (never .local for new identity), and RADIUS EAP-TTLS/PAP + EAP-TLS with no
+                MS-CHAPv2. No lightweight Kerberos, no shipped VOIP, enterprise mail scaffold only.
               </p>
               <Link
                 href="/docs/high-availability#two-host-setup"

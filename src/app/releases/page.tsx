@@ -64,7 +64,7 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     sha256Url: releaseAssetUrl('axonwall-debian13-amd64.iso.sha256'),
     sigUrl: releaseAssetUrl('axonwall-debian13-amd64.iso.sha256.sig'),
     highlights: [
-      'Lean Router/NGFW Core defaults (core-firewall active; 4 Starter Packs via [P] -> starter-packs.seed) + Quad-edition GRUB/ISOLINUX & 5-step TUI (axonwall, minimal, vault, k3s-storage)',
+      'Lean Router/NGFW Core defaults (core-firewall active; 5 Starter Packs via [P] -> starter-packs.seed) + Quad-edition GRUB/ISOLINUX & 5-step TUI (axonwall, minimal, vault, k3s-storage)',
       'Edge-to-Central-Analytics Telemetry Offload (Prometheus Remote-Write, VictoriaLogs NDJSON/gzip & IPFIX PEN 62999), K3s Analytics Stack (axonwall-analytics Helm chart), and Hardened WAN Headscale Invites with Port Knocking',
       'Four boot engines (ZFSBootMenu v3.1.0, in-kernel Btrfs + Snapper, Dual-Root A/B, Rolling), LUKS2 + TPM 2.0 PCR 0+2+7 auto-unlock & Air-Gapped Plugin Cache support',
     ],
@@ -125,7 +125,7 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     sha256Url: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256`),
     sigUrl: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`),
     highlights: [
-      'Lean Router/NGFW Core (47 plugin manifests, 4 Curated Starter Packs & Air-Gapped Plugin Cache) + automatic v0.15.x upgrade preservation',
+      'Lean Router/NGFW Core (60 plugin manifests, 5 Curated Starter Packs & Air-Gapped Plugin Cache) + automatic v0.15.x upgrade preservation',
       'Includes axonwalld, axonwall-controller, 29-tool mcp-ai-control, Next.js 16 axonwall-ui, axonwall-console, /bin/bash fallback & local POSIX UserManager',
       'Used automatically by axonwall-update and axonwallctl update for RSA-4096 SHA-256 verified OTA upgrades across ZBM, Btrfs + Snapper & A/B slots',
     ],
@@ -179,6 +179,13 @@ export default function ReleasesPage() {
             <code className="text-[var(--theme-text)] font-mono">.sha256.sig</code>) verified against{' '}
             <code className="text-[var(--theme-accent)] font-mono">/etc/axonwall/release-signing.pub</code>. Standard NGFW (Lean Core),
             Minimal Reduced Attack Surface, Immutable Vault S3, and Barebones K3s + Storage editions all ship inside the unified bare-metal ISO.
+          </p>
+          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] leading-relaxed">
+            Alpine ISO builds are currently paused (BUILD_ALPINE_ISO is off) — no Alpine image is offered for
+            download. The identity/DNS/mail capability program (FreeIPA super mode, dns-authority, mail-gateway
+            submission/DKIM/relay, mkcert quick certs) is merged to main after {RELEASE_TAG} and is not inside
+            these release assets; FreeIPA runtime and directory migration remain spike-gated and unverified on
+            hardware.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
