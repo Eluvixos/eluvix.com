@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.20.0",
+    "date": "2026-12-13",
+    "tag": "Minor Release",
+    "highlights": [
+      "Two-Tier WAN-Dedicated Edge UKI Perimeter: Edge UKIs own WAN VIPs, VRRP HA, and Exposure Matrix DNAT/SNAT forwarding to internal LAN HA masters",
+      "Universal ISO edge-uki A/B Installer: uki-compact (2-part) and uki-dual-esp (3-part) layouts across single or mirrored disks with network or local/USB .efi sources",
+      "6-Digit Single-Use Cluster Pairing (NNN-NNN) with anti-MITM TLS SAS verification and automatic mTLS + UKI artifact streaming",
+      "Modular Plugin-Extensible UKI Kernel & Image Studio (/fleet/uki-builder) with 9 feature packs, plugin edgeUki contributions, and zero-shell PID 1 CompanionSupervisor",
+      "K3s Cluster Explorer, eBPF L7 Guard & Packet Lab, and multi-peer SQLite HA sync enhancements"
+    ]
+  },
+  {
     "version": "0.19.5",
     "date": "2026-12-13",
     "tag": "Patch Release",
