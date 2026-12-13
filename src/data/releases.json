@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.19.5",
+    "date": "2026-12-13",
+    "tag": "Patch Release",
+    "highlights": [
+      "Capability program (Directory/DNS/Kerberos/SMTP plugin tiers) landed behind DesiredState validation gates; FreeIPA super-mode remains spike-gated pending live k3s verification",
+      "BIND9 DNS authority with DKIM TXT mediation into the dns-authority zone and rspamd-readable key permissions",
+      "Mail-gateway authenticated submission (submission/DKIM/relay), without lightweight mailboxes",
+      "mkcert quick-certs facility for CA-less-mode leaf certificates (not a FreeIPA CA signer)",
+      "Secret-file mode hardening across capability secret files",
+      "N-node HA: the daemon consumes the declared N-node topology, deriving role and primary peer",
+      "Alpine ISO builds paused for now; rolling-latest release pruning hardened",
+      "Dependency rollup across JS, Go, and GitHub Actions"
+    ]
+  },
+  {
     "version": "0.19.4",
     "date": "2026-12-13",
     "tag": "Patch Release",
