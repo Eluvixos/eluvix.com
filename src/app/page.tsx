@@ -136,7 +136,7 @@ export default function HomePage() {
           {/* Badge */}
           <div className="relative -mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[var(--theme-accent-hover)] motion-safe:animate-pulse" />
-            Axonwall {RELEASE_TAG} • Lean Core (47 Plugins), Edge-to-Central Telemetry Offload &amp; Hardened WAN Mesh Invites
+            Axonwall {RELEASE_TAG} • Lean Core (60 Plugins), Edge-to-Central Telemetry Offload &amp; Hardened WAN Mesh Invites
           </div>
 
           {/* Heading */}
@@ -372,10 +372,10 @@ export default function HomePage() {
               Lean Router/NGFW Core &amp; Modular Plugins
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
-              5 Modular Core Roles, 42 Opt-In Extension Plugins
+              5 Modular Core Roles, 55 Opt-In Extension Plugins
             </h2>
             <p className="text-sm sm:text-base text-[var(--theme-text-muted)]">
-              Start from a Lean Router/NGFW Core (only <code className="text-[var(--theme-text)] font-mono">core-firewall</code> active) or zero-role <code className="text-amber-300 font-mono">minimal</code> host and add capabilities on demand via <strong>4 Curated Starter Packs</strong>, <code className="text-[var(--theme-accent-hover)] font-mono">ai-copilot</code>, offline <code className="text-[var(--theme-accent-hover)] font-mono">docs-portal</code>, or an Air-Gapped Plugin Cache—all declaratively in <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/system.yaml</code>.
+              Start from a Lean Router/NGFW Core (only <code className="text-[var(--theme-text)] font-mono">core-firewall</code> active) or zero-role <code className="text-amber-300 font-mono">minimal</code> host and add capabilities on demand via <strong>5 Curated Starter Packs</strong>, <code className="text-[var(--theme-accent-hover)] font-mono">ai-copilot</code>, offline <code className="text-[var(--theme-accent-hover)] font-mono">docs-portal</code>, or an Air-Gapped Plugin Cache—all declaratively in <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/system.yaml</code>.
             </p>
           </div>
 
@@ -606,7 +606,8 @@ export default function HomePage() {
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                 Embedded OpenLDAP multi-provider <code className="text-[var(--theme-text)]">syncrepl</code> and OIDC/SAML SSO with
                 zero-touch RBAC &amp; service-account federation across Web UI, K3s, VOW, Vigilante SOC, Eluvix, and
-                FreeRADIUS.
+                FreeRADIUS (EAP-TTLS/PAP + EAP-TLS; no MS-CHAPv2). Enterprise tier: FreeIPA super mode in K3s —
+                spike-gated, see below.
               </p>
             </Link>
 
@@ -810,6 +811,85 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* Capability Program: identity / DNS / mail (merged to main, spike-gated boundaries) */}
+      <section id="capability-program" className="py-24 border-t border-[var(--theme-border)]/80">
+        <div className="max-w-7xl mx-auto px-6 space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="text-xs font-semibold text-[var(--theme-accent-hover)] uppercase tracking-wider">
+              Identity, DNS &amp; Mail Capability Program
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
+              Two-Tier Identity, Authoritative DNS, Mail Gateway
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--theme-text-muted)]">
+              Merged to main after {RELEASE_TAG} (not in the current download): backend selection by DesiredState
+              enums with manifest <code className="text-[var(--theme-text)] font-mono">provides</code>/<code className="text-[var(--theme-text)] font-mono">conflicts</code>,
+              so each capability row — directory, DNS authority, mail, CA — has exactly one active provider.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-amber-500/30 space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">ENTERPRISE IDENTITY • SPIKE-GATED</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">FreeIPA Super Mode (K3s Helm)</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                Directory, Kerberos, integrated DNS and Dogtag CA from the <code className="text-[var(--theme-text)]">freeipa</code> plugin
+                + <code className="text-[var(--theme-text)]">axonwall/charts</code> chart 0.1.0, via the Enterprise Identity starter pack.
+                Super mode is defined as 3 nodes; 2 nodes is permitted only as explicitly labelled degraded.
+                DNS/CA scope is operator-optional with fail-closed validation. Naming policy: a real customer
+                subdomain, <code className="text-[var(--theme-text)]">home.arpa</code> fallback, never <code className="text-[var(--theme-text)]">.local</code> for new identity.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">DNS-AUTHORITY 0.1.0</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">BIND9 Authority + Unbound Resolver</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                Authoritative-only BIND9 for internal zones on a loopback side port, Kea D2 dynamic updates for
+                DHCP hostnames, and Unbound stays the client-facing resolver forwarding internal zones to it.
+                Filtering and DoT stay on the resolver; authority and recursion are never the same daemon.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">MAIL-GATEWAY 1.1.0</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">Submission, DKIM &amp; Relay — No Mailboxes</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                Postfix + Rspamd gateway with authenticated submission, DKIM signing and relayhost support.
+                The lightweight tier has no mailboxes, and the gateway stays the edge MX filter in front of any
+                future enterprise mailbox stack.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">QUICK-CERTS 0.1.0</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">mkcert Quick Certificates</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                Lab/internal TLS certificates from a daemon-custodied mkcert root. Plainly: that root is
+                name-unconstrained with no revocation — a convenience for internal services, not a production
+                CA, and it cannot sign a FreeIPA external CA.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">RADIUS</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">EAP-TTLS/PAP + EAP-TLS</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                FreeRADIUS authenticates against the active directory backend with EAP-TTLS/PAP and EAP-TLS.
+                MS-CHAPv2 / PEAP password-hash authentication is not offered, in either tier.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-red-500/30 space-y-3">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/30">HONEST BOUNDARIES</span>
+              <h3 className="text-base font-bold text-[var(--theme-text)]">What Is Not Shipped Yet</h3>
+              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+                FreeIPA runtime on Axonwall K3s is unproven until the hardware spike reads out (K3s v1.32.3 vs
+                the user-namespace gate in 1.33); directory migration (<code className="text-[var(--theme-text)]">migrate-ds</code>) is
+                orchestration-only until lab proof. Enterprise mail is a scaffold — engine unchosen
+                (mailcow vs docker-mailserver spike pending; BillionMail is not used). There is no lightweight
+                Kerberos — Kerberos exists only in the FreeIPA tier — and no VOIP product is shipped.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Documentation & Step-by-Step Guides Banner */}
       <section className="py-20 border-t border-[var(--theme-border)]/80 bg-[var(--theme-card)]/80">
         <div className="max-w-7xl mx-auto px-6 space-y-10">
@@ -994,7 +1074,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-lg font-bold text-[var(--theme-text)]">Unified Bare-Metal Live/Installer ISO</h3>
                 <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                  Debian 13 Trixie installer for NGFW (Lean Core + 4 Starter Packs), Minimal Reduced Attack Surface, Vault S3 &amp; Barebones K3s + OpenEBS Storage editions.
+                  Debian 13 Trixie installer for NGFW (Lean Core + 5 Starter Packs), Minimal Reduced Attack Surface, Vault S3 &amp; Barebones K3s + OpenEBS Storage editions.
                   Supports ZFSBootMenu v3.1.0, in-kernel Btrfs + Snapper Root RAID-1, mdadm A/B Dual-Root, smart NVMe/SSD/HDD tiering, and LUKS2 + TPM 2.0 auto-unlock.
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">
@@ -1116,7 +1196,7 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-[var(--theme-text)]">Standalone AMD64 Package (.deb)</h3>
                 <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                   Install the Lean Router/NGFW Core daemon, controller, Web UI, Neovim TUI, and{' '}
-                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 47 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
+                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 60 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
                   <code className="text-[var(--theme-text)]">axonwall-vault</code>, <code className="text-[var(--theme-text)]">axonwall-k3s-storage</code>, and <code className="text-[var(--theme-text)]">axonwall-docs</code> assets also published).
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">

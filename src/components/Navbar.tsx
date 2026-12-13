@@ -105,7 +105,7 @@ const PRODUCT_ITEMS: DropdownItem[] = [
   },
   {
     title: 'Unified OpenLDAP & OIDC SSO',
-    desc: 'Zero-touch RBAC & directory federation across Web UI, K3s, VOW, Vigilante & RADIUS',
+    desc: 'OpenLDAP lightweight tier + FreeIPA enterprise super mode (spike-gated), RBAC & RADIUS EAP-TTLS/PAP + EAP-TLS',
     href: '/docs/identity-openldap-sso',
     icon: Users,
     badge: 'SSO',
@@ -163,7 +163,7 @@ const DOCS_ITEMS: DropdownItem[] = [
   },
   {
     title: 'OpenLDAP & Enterprise SSO',
-    desc: 'Multi-provider syncrepl, OIDC/SAML SSO, FreeRADIUS & cross-stack federation',
+    desc: 'OpenLDAP syncrepl or FreeIPA super mode (spike-gated), OIDC/SAML SSO & FreeRADIUS',
     href: '/docs/identity-openldap-sso',
     icon: Users,
     badge: 'SSO',

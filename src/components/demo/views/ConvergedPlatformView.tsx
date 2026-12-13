@@ -395,7 +395,7 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
               : selectedVendor === 'truenas'
               ? `# Parsed TrueNAS SCALE SQLite/JSON Configuration Export
 ✓ Imported 2 OpenZFS Pools (tank RAID-Z2 + Special NVMe VDEV) & 9 Datasets (AES-256-GCM preserved)
-✓ Imported 6 SMB3 Shares (shadow_copy2, vfs_fruit Time Machine, vfs_recycle) & 4 Kerberos NFSv4 Exports
+✓ Imported 6 SMB3 Shares (shadow_copy2, vfs_fruit Time Machine, vfs_recycle) & 4 NFSv4 Exports (sec=krb5 is FreeIPA super-mode-only)
 ✓ Imported 2 iSCSI ZVOL Targets + 3 Encrypted rclone Cloud Sync Tasks -> /etc/axonwall/storage.yaml`
               : selectedVendor === 'opnsense'
               ? `# Parsed OPNsense config.xml (MVC + Legacy Rules, Aliases, WireGuard, Kea DHCPv4/v6 & Unbound)
