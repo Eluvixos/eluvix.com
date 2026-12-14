@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.20.1",
+    "date": "2026-12-13",
+    "tag": "Patch Release",
+    "highlights": [
+      "SessionExpiryGuard & /api/auth/session: automatically detects expired sessions across /api/*, Server Actions, and tab focus, redirecting to /login?error=session_expired",
+      "K3s worker-node LDAPS (636) firewall rule in nftables compiler so pods on worker nodes can bind to OpenLDAP",
+      "DeckNexus Helm chart uses Recreate strategy when persistence is enabled to prevent ReadWriteOnce PVC rollout deadlocks",
+      "Virt backup scheduler, Proxmox import, and HA SQLite sync-scope fixes"
+    ]
+  },
+  {
     "version": "0.20.0",
     "date": "2026-12-13",
     "tag": "Minor Release",
