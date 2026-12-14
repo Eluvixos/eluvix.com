@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.22.2",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "Updater & daemon hardening: seed /etc/axonwall/release-channel (stable), emit core-k3s kubectl/crictl/ctr symlinks in bundled.json, defer live updater binary installs until STAGING_OK=1 and GRUB arming succeed, detect running boot slot via cmdline, validate kexec/power before slot activation, and propagate LDAP integration errors",
+      "Firewall, Fail2ban & K3s compiler parity: emit freeipa and enterprise-mail hooks + HAProxy TCP ports, eliminate dangling WireGuard client outbound chains, harden Fail2ban slapd regex, recidive banaction, and INI sanitization, gate Cilium BGP on frr-routing, align barebones-storage OpenEBS ZFS pool, and validate YAML root mapping types",
+      "Console UI, Ink TUI & documentation updates: enforce auth on getReleaseChannel(), add release-channel switcher in /system/updates, fix 403/HTTP/ZBM/Fail2ban/DDNS error handling and freemyip/custom DDNS inputs, reset K3s Explorer state cleanly, align TUI fields, and document Fail2ban, release channels, and 64-plugin architecture across axonwall.com/docs"
+    ]
+  },
+  {
     "version": "0.22.1",
     "date": "2026-12-14",
     "tag": "Patch Release",

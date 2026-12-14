@@ -372,7 +372,7 @@ export default function HomePage() {
               Lean Router/NGFW Core &amp; Modular Plugins
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
-              5 Modular Core Roles, 55 Opt-In Extension Plugins
+              5 Modular Core Roles, 59 Opt-In Extension Plugins
             </h2>
             <p className="text-sm sm:text-base text-[var(--theme-text-muted)]">
               Start from a Lean Router/NGFW Core (only <code className="text-[var(--theme-text)] font-mono">core-firewall</code> active) or zero-role <code className="text-amber-300 font-mono">minimal</code> host and add capabilities on demand via <strong>5 Curated Starter Packs</strong>, <code className="text-[var(--theme-accent-hover)] font-mono">ai-copilot</code>, offline <code className="text-[var(--theme-accent-hover)] font-mono">docs-portal</code>, or an Air-Gapped Plugin Cache—all declaratively in <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/system.yaml</code>.
@@ -1196,7 +1196,7 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-[var(--theme-text)]">Standalone AMD64 Package (.deb)</h3>
                 <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                   Install the Lean Router/NGFW Core daemon, controller, Web UI, Neovim TUI, and{' '}
-                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 60 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
+                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 64 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
                   <code className="text-[var(--theme-text)]">axonwall-vault</code>, <code className="text-[var(--theme-text)]">axonwall-k3s-storage</code>, and <code className="text-[var(--theme-text)]">axonwall-docs</code> assets also published).
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">
