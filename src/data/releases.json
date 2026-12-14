@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.21.1",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "Fix CI Go test TestBtrfsSnapperModeAndSnapshots by mocking release-channel and asserting --channel stable"
+    ]
+  },
+  {
     "version": "0.21.0",
     "date": "2026-12-14",
     "tag": "Minor Release",
