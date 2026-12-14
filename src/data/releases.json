@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.8",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(packaging,tests): restore executable modes for qcow2/iso scripts and bump 2000-loop lockout test timeouts"
+    ]
+  },
+  {
     "version": "0.22.7",
     "date": "2026-12-14",
     "tag": "Patch Release",
