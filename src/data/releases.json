@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.6",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "ISO installer snapshot fix (packaging/iso/build-iso.sh): run lb bootstrap/chroot/installer with temporary Acquire::Check-Valid-Until=false and remove the build-time apt drop-in before lb binary squashfs generation"
+    ]
+  },
+  {
     "version": "0.22.5",
     "date": "2026-12-14",
     "tag": "Patch Release",
