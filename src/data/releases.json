@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.4",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "CI runner stability (packages/vigilante_lib): execute each test/*.test.js file sequentially in its own Node process with --test-isolation=none to avoid Node 22 node:test IPC deserialization flakes under concurrent Turbo CI runs"
+    ]
+  },
+  {
     "version": "0.22.3",
     "date": "2026-12-14",
     "tag": "Patch Release",
