@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.7",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(iso): configure config/apt/apt.conf for live-build installer chroot_apt"
+    ]
+  },
+  {
     "version": "0.22.6",
     "date": "2026-12-14",
     "tag": "Patch Release",
