@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.21.0",
+    "date": "2026-12-14",
+    "tag": "Minor Release",
+    "highlights": [
+      "Gatus + ntfy plugin (gatus-ntfy): synthetic HTTP, TLS certificate expiry, LDAPS (:636), Headscale (:8444), and ICMP VIP/Edge-UKI probing auto-discovered from DesiredState with ntfy push alerts",
+      "Alert Stack plugin (alert-stack): Alertmanager + vmalert SLO rules + least-privilege K8s Event Watcher CronJob alerting on CrashLoopBackOff, ImagePullBackOff, OOMKilled, and unready certificates",
+      "GlitchTip plugin (glitchtip): self-hosted Sentry-SDK-compatible application error tracker with PostgreSQL, Valkey, and fail-closed registration defaults",
+      "New /reporting/alerting Console page and permanent K3s worker LDAPS (636) + Headscale (8444) firewall rules"
+    ]
+  },
+  {
     "version": "0.20.1",
     "date": "2026-12-13",
     "tag": "Patch Release",
