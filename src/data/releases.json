@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.22.0",
+    "date": "2026-12-14",
+    "tag": "Feature Release",
+    "highlights": [
+      "Fail2ban plugin (fail2ban): declarative jail/ban policies wired into nftables hook chains with /security/fail2ban Console UI and live ban/unban API",
+      "Matrix alerting support in gatus-ntfy and alert-stack (matrixHomeserverUrl, matrixRoomId, matrixAccessToken) with /reporting/alerting UI"
+    ]
+  },
+  {
     "version": "0.21.1",
     "date": "2026-12-14",
     "tag": "Patch Release",
