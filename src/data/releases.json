@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.22.1",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "Security audit hardening (PR #303): 61 findings resolved including MAC-bound captive sessions, server-issued pendingJobID in axonwalld, cloud-init placeholder credential rejection, and ldaps:// defaults",
+      "NetBox compiler uses Recreate deployment strategy for netbox and netbox-worker to prevent ReadWriteOnce PVC rollout deadlocks",
+      "CI & test fixes: eluvix ldaps fallback, dm9-sim release-channel seeding, and axonwall-install parity"
+    ]
+  },
+  {
     "version": "0.22.0",
     "date": "2026-12-14",
     "tag": "Feature Release",
