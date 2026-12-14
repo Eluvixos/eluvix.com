@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.5",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "Node 22 compatible test runner (packages/vigilante_lib): execute each test/*.test.js file sequentially via direct node invocation to avoid Node v22.23.5 unsupported --test-isolation flag and node --test IPC deserialization flakes"
+    ]
+  },
+  {
     "version": "0.22.4",
     "date": "2026-12-14",
     "tag": "Patch Release",
