@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.22.3",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "Helm Chart CI smoke tests (.github/workflows/containers.yml): pass --set allowUnpinnedImages=true during helm template checks for axonwall and axonwall-analytics while keeping production allowUnpinnedImages: false digest enforcement fail-closed",
+      "Reproducible Debian/Ubuntu snapshot ISO builds (packaging/iso/build-iso.sh & build-iso.yml): configure Acquire::Check-Valid-Until=false in live-build and snapshot apt-get updates so pinned historical snapshots remain valid past 7-day InRelease expiry while keeping full GPG verification"
+    ]
+  },
+  {
     "version": "0.22.2",
     "date": "2026-12-14",
     "tag": "Patch Release",
