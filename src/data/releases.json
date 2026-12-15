@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.23.1",
+    "date": "2026-12-15",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(kexec): sign .efi directly in release workflow and serve cached UKI images from axonwall-controller"
+    ]
+  },
+  {
     "version": "0.23.0",
     "date": "2026-12-15",
     "tag": "Feature Release",
