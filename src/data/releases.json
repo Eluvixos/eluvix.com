@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.22.9",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "docs: add v0.22.9 release notes for required installer admin password",
+      "fix(installer): require non-empty admin password on interactive non-UKI installs"
+    ]
+  },
+  {
     "version": "0.22.8",
     "date": "2026-12-14",
     "tag": "Patch Release",
