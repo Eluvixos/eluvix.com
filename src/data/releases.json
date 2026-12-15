@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.22.12",
+    "date": "2026-12-15",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(edge-uki,controller): fix allow-icmpv4-diag netlink token and surface SYNC_NFTABLES errors"
+    ]
+  },
+  {
     "version": "0.22.11",
     "date": "2026-12-15",
     "tag": "Patch Release",
