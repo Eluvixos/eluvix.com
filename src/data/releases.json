@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.22.11",
+    "date": "2026-12-15",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(ha,ui): enforce HA standby read-only guards and single-node Edge VRRP MASTER notify",
+      "feat(installer): allow GitHub SSH key import and optional 64-char random admin password"
+    ]
+  },
+  {
     "version": "0.22.10",
     "date": "2026-12-14",
     "tag": "Patch Release",
