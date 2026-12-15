@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.23.0",
+    "date": "2026-12-15",
+    "tag": "Feature Release",
+    "highlights": [
+      "Unified Password Policy & Force-Reset: admin-initiated password resets set OpenLDAP pwdReset: TRUE by default and require compliant password change on next login",
+      "One-Time DeckNexus Password Reset Links: SHA-256 hashed single-use reset tokens with configurable TTL and /reset-password redemption UI",
+      "DeckNexus Stateful nftables Port-Knock Stealth: hide WAN TCP/443 behind a 2-5 port TCP/UDP knock sequence with dynamic timeout sets",
+      "Deep Multi-Provider Policy Sync: unified compilation across Axonwall, OpenLDAP, FreeIPA, Keycloak, Authelia, DeckNexus, and Linux PAM (/security/password-policy)"
+    ]
+  },
+  {
     "version": "0.22.12",
     "date": "2026-12-15",
     "tag": "Patch Release",
