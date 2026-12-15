@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.22.10",
+    "date": "2026-12-14",
+    "tag": "Patch Release",
+    "highlights": [
+      "docs: add v0.22.10 release notes for interactive admin username prompt",
+      "feat(installer): prompt for first admin username during interactive install"
+    ]
+  },
+  {
     "version": "0.22.9",
     "date": "2026-12-14",
     "tag": "Patch Release",
