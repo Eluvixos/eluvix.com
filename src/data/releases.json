@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.23.3",
+    "date": "2026-12-15",
+    "tag": "Patch Release",
+    "highlights": [
+      "feat(uki,k3s): wire sbsign kexec signing into UKI CI build and add OpenEBS RWX storage UI"
+    ]
+  },
+  {
     "version": "0.23.2",
     "date": "2026-12-15",
     "tag": "Patch Release",
