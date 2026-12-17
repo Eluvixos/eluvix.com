@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.23.6",
+    "date": "2026-12-17",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(nft): accept Docker bridge traffic in generated ruleset",
+      "fix(ebpf): refresh BPF-LSM allowlist when trusted binaries appear or change",
+      "feat(ebpf): populate harvester dns_entropy, SNI, and spec JA4T on all episodes",
+      "fix(ci): repair containers workflow YAML indentation",
+      "fix(ci): raise controller test timeout for e2e file duration",
+      "fix(ci): cosign/SBOM + Helm lint flag in containers workflow (audit M-07/M-08)",
+      "fix(ci): pin Node/Go in build-iso workflow (audit L-22)",
+      "fix(ci): pin Node/Go in dm9-sim workflow (audit L-22)",
+      "fix(lib): keep IP validation client-safe, drop node:net from util",
+      "fix(ebpf): scope harvester DNS hint to long-label queries",
+      "fix(axonwalld): verify DNS tunneling in userspace before silver oracle",
+      "refactor: remove hand-rolled env parser and IP validation in favor of stdlib",
+      "fix(axonwalld): normalize daemon.pw trailing newline and auto-heal svc-axonwalld LDAP bind at startup",
+      "fix(console): ESP discovery without blkid PARTTYPE",
+      "fix(daemon): phantom WAN must not suppress the LAN default route",
+      "fix(console): never assign a network device that does not exist"
+    ]
+  },
+  {
     "version": "0.23.5",
     "date": "2026-12-16",
     "tag": "Patch Release",
