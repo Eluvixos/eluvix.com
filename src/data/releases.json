@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.23.11",
+    "date": "2026-12-19",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(snmp): wire LAN-only nft accept into compiler"
+    ]
+  },
+  {
     "version": "0.23.10",
     "date": "2026-12-19",
     "tag": "Patch Release",
