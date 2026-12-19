@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.23.10",
+    "date": "2026-12-19",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(snmp): allowlist persistent USM credentials file"
+    ]
+  },
+  {
     "version": "0.23.9",
     "date": "2026-12-19",
     "tag": "Patch Release",
