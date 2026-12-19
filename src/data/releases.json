@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.23.7",
+    "date": "2026-12-19",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(packaging): executable firstboot/update payloads for qcow2",
+      "fix(iso): allow default build dir under home checkout",
+      "fix(ci): make deb and ISO build scripts executable",
+      "fix(ci): make edge UKI build script executable",
+      "fix(harvester): slow-drip TLS reassembly vs retransmit dedupe",
+      "fix(ui): masked webhook apply test for safe-fetch validation",
+      "fix(controller): retryable failed fleet sync revision, MCP ownership fixtures",
+      "fix(lib): update tests and cli-emacs manifest for hunt hardening",
+      "chore(deps-dev): bump @types/react from 19.3.3 to 19.3.4",
+      "chore(deps-dev): bump @types/node from 26.6.11 to 26.6.12",
+      "chore(deps): bump @clickhouse/client from 1.25.0 to 1.26.0",
+      "chore(deps): bump postcss from 8.5.34 to 8.5.35",
+      "chore(deps): bump alpine from 3.23 to 3.24 in /packaging/alpine",
+      "chore(deps): bump lucide-react from 1.60.0 to 1.91.0",
+      "chore(deps): bump github.com/klauspost/compress in /apps/axonwalld",
+      "chore(deps): bump node in /deploy/docker",
+      "chore(deps): bump supabase/postgres in /deploy/docker",
+      "chore(deps): bump google.golang.org/grpc in /apps/axonwalld",
+      "chore(deps): bump golang.org/x/crypto in /apps/axonwall-console",
+      "chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6"
+    ]
+  },
+  {
     "version": "0.23.6",
     "date": "2026-12-17",
     "tag": "Patch Release",
