@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.24.0",
+    "date": "2026-12-19",
+    "tag": "Feature Release",
+    "highlights": [
+      "Embedded NetBox v4 UI: authenticated same-origin /netbox/ reverse proxy (node:http) and Embedded NetBox UI tab inside /services/netbox with X-Frame-Options: SAMEORIGIN and frame-ancestors 'self'",
+      "NetBox OpenLDAP LDAPS & Hierarchical RBAC: rewrite loopback LDAP URLs to ldaps://<lanIp>:636 with import-time OPT_X_TLS_NEVER and hierarchical LDAPGroupQuery flags for admin, operator, and readonly groups",
+      "LibreNMS K3s Reliability: switch librenms-data PVC to ReadWriteMany (axonwall-zfs-rwx) and skip redundant /opt/librenms/vendor chown copy-up on startup"
+    ]
+  },
+  {
     "version": "0.23.11",
     "date": "2026-12-19",
     "tag": "Patch Release",
