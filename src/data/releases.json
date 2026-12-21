@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.25.1",
+    "date": "2026-12-21",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(ci): use supported repospec verify flags",
+      "chore(repospec): mount axonwall/spec submodule with tamper-locking and CI verification",
+      "fix(update): stage both slot_versions copies and never swallow write failures",
+      "fix(wireguard): skip keyless extra instances with a warning instead of failing apply"
+    ]
+  },
+  {
     "version": "0.25.0",
     "date": "2026-12-20",
     "tag": "Feature Release",
