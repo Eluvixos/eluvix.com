@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.25.0",
+    "date": "2026-12-20",
+    "tag": "Feature Release",
+    "highlights": [
+      "Bi-Directional Multi-DC NetBox Topology Manager: dcZone datacenter containers, inter-DC WireGuard/VPN edge inference, and bidirectional push-back via POST /api/v1/topology/multidc and POST /v1/topology/multidc/netbox",
+      "Native Cloudflare (cf/cloudflare) and deSEC (desec) RFC 8555 ACME DNS-01 solvers, plus OPNsense import mapping for update.dedyn.io to native desec DDNS and DNS-01 tokens",
+      "Automatic K3s Traefik ClusterIP HelmChartConfig coexistence when HAProxy binds :80/:443, with bundled monitoring/beaver manifests aligned on ingressClassName: traefik",
+      "Hosted Edge UKI cutover hardening: axonwallctl edge init, axonwallctl edge preflight with pre-apply gate, Hub TLS SAN rotation for hostedEdge.lan.hostAddress, unknown YAML key warnings in axonwallctl validate, honest [SubordinateSync] satellite counts, and hardened rollback cleanup",
+      "Predictable MAC-pinned interface resolution, Edge UKI flush ruleset netlink parity, Unbound restart on interface IP changes, partial YAML default LAN rule preservation, and plugin unit/rosenpass/rsyslog fixes"
+    ]
+  },
+  {
     "version": "0.24.0",
     "date": "2026-12-19",
     "tag": "Feature Release",
