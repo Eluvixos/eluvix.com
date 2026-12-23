@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.27.0",
+    "date": "2026-12-23",
+    "tag": "Feature Release",
+    "highlights": [
+      "Multi-DC Topology Studio Overhaul: border Edge UKI auto-detection, 3-DC unified graph deduplication, single-DC zoom & isolate drill-down with clickable inter-DC stubs, and auto-syncing NetBox pull-all",
+      "Zoom-Decoupled LOD & Focus Controls: Auto/Compact/Standard/Detailed LOD modes (D), 1-Hop/2-Hop Focus Spotlight (F), stack presets, granular View controls, persisted view preferences, and saved bookmarks (NOC Wallboard, Kaus K3s Debug, WAN & VPN Paths)",
+      "Live Traffic Flow Animations & Telemetry: kernel rxBps/txBps deltas driving bidirectional throughput-scaled packet animations (Live/All/Off, T), Health/Heatmap/Protocol edge color modes (H), inline 60-sample RX/TX sparklines & NetFlow Top Talkers, and Inter-DC TCP RTT latency & rolling packet-loss badges",
+      "Failure-Simulation & K3s Namespace Grouping: interactive Pull the Cable / Node Outage simulation (X) with BFS blast-radius & HA failover-protection detection, plus persistent expandable K3s namespace super-nodes (G)",
+      "NetBox Proxy & Multi-DC Backend Hardening: Authorization: Token passthrough on /netbox/api/*, local ClusterIP Host header override, ApplyConfig secret-preservation guard, parallelized inspectK3sTopology probes, LibreNMS ReadWriteOnce PVC fallback on non-RWX storage classes, and NetBox compiler auto-seeding of WAN/Edge UKIs/cables"
+    ]
+  },
+  {
     "version": "0.26.0",
     "date": "2026-12-22",
     "tag": "Feature Release",
