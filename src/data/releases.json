@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.28.2",
+    "date": "2026-12-24",
+    "tag": "Patch Release",
+    "highlights": [
+      "QCOW2 Appliance Unmount Fix: updated packaging/cloud-image/build-qcow2.sh to unmount var/lib/eluvixos instead of legacy var/lib/axonwall before qemu-img convert.",
+      "Container & Cosign Release Fixes: lowercased ghcr.io repository owner in cosign signing (.github/workflows/containers.yml) and updated Dockerfile.controller pnpm filter to eluvixos-controller.",
+      "First Complete Signed EluvixOS Release: publishes signed per-edition .deb packages (for apt.eluvix.com), Hybrid ISO, QCOW2 image, and signed multi-arch container images."
+    ]
+  },
+  {
     "version": "0.28.1",
     "date": "2026-12-24",
     "tag": "Feature Release",
