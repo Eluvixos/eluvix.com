@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.30.0",
+    "date": "2026-12-24",
+    "tag": "Feature Release",
+    "highlights": [
+      "Complete EluvixOS Package & Asset Cutover: renamed all Debian packages (eluvixos, eluvixos-minimal, eluvixos-vault, eluvixos-beaver, eluvixos-k3s-storage), ISOs (eluvixos-debian13-amd64.iso), Cloud QCOW2 (eluvixos-debian13-amd64-cloud.qcow2), and offline docs bundles (eluvixos-docs-*.tar.gz) with automatic Replaces/Conflicts upgrade paths and signed apt.eluvix.com publishing.",
+      "EluvixOS Bootloader, Plymouth & ZFSBootMenu Branding: updated GRUB2/ISOLINUX menus, 640x480 UEFI/BIOS splash screens, Plymouth boot splash wordmark, and ZFSBootMenu UKI countdown banners across all appliance editions.",
+      "Pinned Myelin v0.1.0 Provisioner & Day-2 Lifecycle Engine: bundled axonwall/myelin v0.1.0 and official EluvixOS Server/Vault ImageManifests into appliance packages and ISOs."
+    ]
+  },
+  {
     "version": "0.29.0",
     "date": "2026-12-24",
     "tag": "Feature Release",
