@@ -1,5 +1,5 @@
 /**
- * Axonwall & Winnegans Universal Theme Engine
+ * EluvixOS & Winnegans Universal Theme Engine
  * Comprehensive theme tokens, builtin palettes, import/export, and DOM variable injection.
  */
 
@@ -44,7 +44,7 @@ export interface ThemeColors {
   selectionText: string;
 }
 
-export interface AxonwallTheme {
+export interface EluvixOSTheme {
   id: string;
   name: string;
   description: string;
@@ -63,15 +63,15 @@ export interface ThemeManifest {
   description?: string;
   homepage?: string;
   author?: string;
-  themes: AxonwallTheme[];
+  themes: EluvixOSTheme[];
 }
 
-export const BUILTIN_THEMES: AxonwallTheme[] = [
-  // 1. Original Axonwall Theme (Default)
+export const BUILTIN_THEMES: EluvixOSTheme[] = [
+  // 1. Original EluvixOS Theme (Default)
   {
     id: 'axonwall-emerald',
-    name: 'Axonwall Cyber Emerald',
-    description: 'Original Axonwall cyber defense aesthetic with deep navy background and radiant emerald/cyan synapses.',
+    name: 'EluvixOS Cyber Emerald',
+    description: 'Original EluvixOS cyber defense aesthetic with deep navy background and radiant emerald/cyan synapses.',
     category: 'axonwall',
     isDark: true,
     colors: {
@@ -653,7 +653,7 @@ function sanitizeOptionalHomepage(raw: unknown): string | undefined {
 /**
  * Retrieves a theme by its unique identifier (checks builtin + custom themes)
  */
-export function getThemeById(themeId: string, customThemes: AxonwallTheme[] = []): AxonwallTheme {
+export function getThemeById(themeId: string, customThemes: EluvixOSTheme[] = []): EluvixOSTheme {
   if (!isValidThemeId(themeId)) {
     return BUILTIN_THEMES[0];
   }
@@ -666,14 +666,14 @@ export function getThemeById(themeId: string, customThemes: AxonwallTheme[] = []
 /**
  * Returns stored custom themes from localStorage, re-validating every entry on read.
  */
-export function getStoredCustomThemes(): AxonwallTheme[] {
+export function getStoredCustomThemes(): EluvixOSTheme[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = localStorage.getItem(CUSTOM_THEMES_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    const validated: AxonwallTheme[] = [];
+    const validated: EluvixOSTheme[] = [];
     for (const item of parsed) {
       try {
         validated.push(validateThemeObject(item));
@@ -691,12 +691,12 @@ export function getStoredCustomThemes(): AxonwallTheme[] {
 /**
  * Saves a new or modified custom theme to localStorage
  */
-export function saveCustomTheme(theme: AxonwallTheme): AxonwallTheme[] {
+export function saveCustomTheme(theme: EluvixOSTheme): EluvixOSTheme[] {
   if (typeof window === 'undefined') return [];
   const safeTheme = validateThemeObject(theme);
   const current = getStoredCustomThemes();
   const existingIdx = current.findIndex((t) => t.id === safeTheme.id);
-  let updated: AxonwallTheme[];
+  let updated: EluvixOSTheme[];
   if (existingIdx >= 0) {
     updated = [...current];
     updated[existingIdx] = safeTheme;
@@ -714,7 +714,7 @@ export function saveCustomTheme(theme: AxonwallTheme): AxonwallTheme[] {
 /**
  * Deletes a custom theme from localStorage
  */
-export function deleteCustomTheme(themeId: string): AxonwallTheme[] {
+export function deleteCustomTheme(themeId: string): EluvixOSTheme[] {
   if (typeof window === 'undefined') return [];
   const current = getStoredCustomThemes();
   const updated = current.filter((t) => t.id !== themeId);
@@ -742,11 +742,11 @@ export function getStoredThemeId(): string {
 /**
  * Injects CSS variables and sets theme attributes on the document root
  */
-export function applyTheme(theme: AxonwallTheme, targetElement?: HTMLElement): void {
+export function applyTheme(theme: EluvixOSTheme, targetElement?: HTMLElement): void {
   if (typeof document === 'undefined') return;
 
   const target = targetElement || document.documentElement;
-  let safeTheme: AxonwallTheme;
+  let safeTheme: EluvixOSTheme;
   try {
     safeTheme = validateThemeObject(theme);
   } catch {
@@ -754,7 +754,7 @@ export function applyTheme(theme: AxonwallTheme, targetElement?: HTMLElement): v
   }
   const colors = safeTheme.colors;
 
-  // Set standard Axonwall theme variables
+  // Set standard EluvixOS theme variables
   target.style.setProperty('--theme-bg', colors.bg);
   target.style.setProperty('--theme-text', colors.text);
   target.style.setProperty('--theme-text-muted', colors.textMuted);
@@ -810,7 +810,7 @@ export function applyTheme(theme: AxonwallTheme, targetElement?: HTMLElement): v
 /**
  * Validates and imports a theme from raw JSON text
  */
-export function importThemeFromJSON(jsonText: string): AxonwallTheme | AxonwallTheme[] {
+export function importThemeFromJSON(jsonText: string): EluvixOSTheme | EluvixOSTheme[] {
   let parsed: any;
   try {
     parsed = JSON.parse(jsonText);
@@ -820,7 +820,7 @@ export function importThemeFromJSON(jsonText: string): AxonwallTheme | AxonwallT
 
   // Multi-theme manifest
   if (parsed && typeof parsed === 'object' && parsed.themes && Array.isArray(parsed.themes)) {
-    const validatedThemes: AxonwallTheme[] = [];
+    const validatedThemes: EluvixOSTheme[] = [];
     for (const t of parsed.themes) {
       validatedThemes.push(validateThemeObject(t));
     }
@@ -832,7 +832,7 @@ export function importThemeFromJSON(jsonText: string): AxonwallTheme | AxonwallT
 
   // Array of themes directly
   if (Array.isArray(parsed)) {
-    const validatedThemes: AxonwallTheme[] = [];
+    const validatedThemes: EluvixOSTheme[] = [];
     for (const t of parsed) {
       validatedThemes.push(validateThemeObject(t));
     }
@@ -846,7 +846,7 @@ export function importThemeFromJSON(jsonText: string): AxonwallTheme | AxonwallT
   return validateThemeObject(parsed);
 }
 
-export function validateThemeObject(obj: any): AxonwallTheme {
+export function validateThemeObject(obj: any): EluvixOSTheme {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
     throw new Error('Theme definition must be a JSON object.');
   }
@@ -944,7 +944,7 @@ function parseSafeHttpsThemeUrl(rawUrl: string): URL {
  * Fetches themes from a remote HTTPS URL or GitHub repository
  * e.g. https://github.com/winnegansFake/winnegansFake -> resolves to raw themes
  */
-export async function fetchThemesFromRemote(url: string): Promise<AxonwallTheme[]> {
+export async function fetchThemesFromRemote(url: string): Promise<EluvixOSTheme[]> {
   const parsedInput = parseSafeHttpsThemeUrl(url);
   let targetUrl = parsedInput.toString();
 
@@ -1016,18 +1016,18 @@ export async function fetchThemesFromRemote(url: string): Promise<AxonwallTheme[
 /**
  * Serializes a theme into a formatted JSON string for download or sharing
  */
-export function exportThemeToJSON(theme: AxonwallTheme): string {
+export function exportThemeToJSON(theme: EluvixOSTheme): string {
   const payload = {
-    $schema: 'https://axonwall.com/schemas/theme.json',
+    $schema: 'https://eluvix.com/schemas/theme.json',
     id: theme.id,
     name: theme.name,
     description: theme.description,
     category: theme.category,
     isDark: theme.isDark,
     colors: theme.colors,
-    author: theme.author || 'Axonwall Community User',
+    author: theme.author || 'EluvixOS Community User',
     version: theme.version || '1.0.0',
-    homepage: theme.homepage || 'https://axonwall.com/docs/themes',
+    homepage: theme.homepage || 'https://eluvix.com/docs/themes',
   };
   return JSON.stringify(payload, null, 2);
 }

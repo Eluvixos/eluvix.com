@@ -21,7 +21,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-2',
     sender: 'ai',
-    text: `Axonwall utilizes Port 2966 (which spells AXON on telephone keypad buttons 2-9-6-6) as its dedicated default management port for both the Web Console and Controller Fleet Manager.
+    text: `EluvixOS utilizes Port 2966 (which spells AXON on telephone keypad buttons 2-9-6-6) as its dedicated default management port for both the Web Console and Controller Fleet Manager.
 
 Key Architectural Benefits:
 1. Collision-Free Port: Unlike 8443 or 8080 which frequently conflict with Docker containers, microservices, or local dev tools, 2966 is dedicated and unmistakable.
@@ -66,20 +66,20 @@ iifname "vlan30" oifname "wan" counter accept comment "Permit IoT Internet Egres
 This blocks IoT cameras and smart bulbs from probing your workstations or NAS, while still allowing them cloud access for firmware updates.`;
       } else if (lower.includes('commit') || lower.includes('confirm') || lower.includes('timer')) {
         reply = `The 60-Second Commit-Confirm Safety Mechanism protects network engineers against accidental lockout:
-- Whenever you modify firewall rules, interfaces, or IP routing in the console, Axonwall applies the change in test mode and starts a 60-second hardware watchdog.
+- Whenever you modify firewall rules, interfaces, or IP routing in the console, EluvixOS applies the change in test mode and starts a 60-second hardware watchdog.
 - If you can still reach the Web Console on port 2966, you click "Confirm Changes", committing the configuration permanently to disk.
-- If connectivity is lost (or the timer expires without confirmation), the axonwalld daemon automatically rolls back to the previous verified configuration bundle!`;
+- If connectivity is lost (or the timer expires without confirmation), the eluvixd daemon automatically rolls back to the previous verified configuration bundle!`;
       } else if (lower.includes('flowtable') || lower.includes('fastpath') || lower.includes('offload')) {
-        reply = `Flowtable Hardware Offload enables Axonwall to achieve 10Gbps+ line-rate forwarding with negligible CPU load:
+        reply = `Flowtable Hardware Offload enables EluvixOS to achieve 10Gbps+ line-rate forwarding with negligible CPU load:
 - Standard Linux packet processing passes every packet through the full Netfilter traversal stack.
-- Once a bidirectional connection is established (e.g. TCP handshake complete), Axonwall offloads that connection's tuple into the kernel flowtable fastpath.
+- Once a bidirectional connection is established (e.g. TCP handshake complete), EluvixOS offloads that connection's tuple into the kernel flowtable fastpath.
 - Subsequent packets bypass layer 3/4 filtering routines and are directly forwarded by the network driver, slashing latency to microseconds!`;
       } else if (lower.includes('bpf_token') || lower.includes('token') || lower.includes('lsm')) {
-        reply = `Axonwall ${RELEASE_TAG} implements Linux 6.9+ BPF_TOKEN_CREATE Delegation mediated by 5 CO-RE BPF-LSM hooks:
+        reply = `EluvixOS ${RELEASE_TAG} implements Linux 6.9+ BPF_TOKEN_CREATE Delegation mediated by 5 CO-RE BPF-LSM hooks:
 - Isolated bpffs instances mounted at /run/axonwall/bpffs-tokens/<profile> delegate verified networking eBPF (XDP, SCHED_CLS, CGROUP_SKB) into rootless K3s (hostUsers: false) pods and unprivileged LXC (CLONE_NEWUSER) containers without host CAP_BPF.
 - Simultaneously, SEC("lsm/bpf_token_create") and SEC("lsm/bpf_token_cmd") enforce FORBIDDEN_RING0_TOKEN_PROG_MASK, returning -EPERM if any UserNS tenant attempts to load kprobe, tracepoint, perf_event, or lsm programs capable of calling bpf_probe_read_kernel() on host RAM.`;
       } else if (lower.includes('mcp') || lower.includes('25') || lower.includes('22')) {
-        reply = `The Axonwall MCP Server (axonwall-mcp) ships disabled by default behind a hard kill switch and exposes 16 capability scopes, 16 read-only resources, and 25 guardrailed tools across all 5 duties:
+        reply = `The EluvixOS MCP Server (axonwall-mcp) ships disabled by default behind a hard kill switch and exposes 16 capability scopes, 16 read-only resources, and 25 guardrailed tools across all 5 duties:
 - Firewall and Ring-0 eBPF: Tactical TTL leases in table inet axonwall_mcp plus pre-sk_buff Dual-Stack IPv4/IPv6 + LPM Trie CIDR mcp_xdp_fast_drop bans, SYN-flood PPS rate limiting, and BPF_TOKEN management.
 - Virtualization, K3s, OpenZFS NAS and Migration: KVM/Libvirt/LXC lifecycle and live migration, K3s Cilium eBPF and etcd snapshots, OpenZFS checkpoints/encryption/S.M.A.R.T./Cloud Sync (mcp_manage_zfs_nas), and 9-vendor migration (mcp_import_competitor_config).`;
       } else if (lower.includes('ssh') || lower.includes('rate-limit') || lower.includes('rate limit')) {
@@ -89,7 +89,7 @@ tcp dport 22 ct state new meter ssh-meter { ip saddr limit rate over 3/minute } 
 tcp dport 22 ct state new counter accept comment "Accept SSH within rate limit"
 This defeats automated brute-force scripts before they can stress system authentication services.`;
       } else {
-        reply = `I have analyzed your request regarding "${q}" against the Axonwall ${RELEASE_TAG} security policy engine and MCP tactical lease guard (table inet axonwall_mcp). All configuration rules compile to native nftables data plane tables on port 2966, maintaining 60s commit-confirm safety and A/B, ZFSBootMenu, or Btrfs + Snapper rollback integrity.`;
+        reply = `I have analyzed your request regarding "${q}" against the EluvixOS ${RELEASE_TAG} security policy engine and MCP tactical lease guard (table inet axonwall_mcp). All configuration rules compile to native nftables data plane tables on port 2966, maintaining 60s commit-confirm safety and A/B, ZFSBootMenu, or Btrfs + Snapper rollback integrity.`;
       }
 
       setMessages((prev) => [
@@ -110,7 +110,7 @@ This defeats automated brute-force scripts before they can stress system authent
       <div className="flex-shrink-0">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--theme-text)] flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-[var(--theme-accent)]" />
-          <span>Axonwall AI Security Copilot</span>
+          <span>EluvixOS AI Security Copilot</span>
           <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--theme-card)] text-[var(--theme-text)] border border-[var(--theme-border)] font-normal">
             Scripted demo
           </span>

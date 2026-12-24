@@ -71,7 +71,7 @@ export const RELEASE_TAG: string = `v${RELEASE_VERSION}`;
 export const RELEASE_DATE: string = latestEntry.date.trim();
 export const RELEASE_DATE_LONG: string = formatDisplayDate(RELEASE_DATE);
 
-export const GITHUB_REPO_URL = 'https://github.com/axonwall/axonwall';
+export const GITHUB_REPO_URL = 'https://github.com/Eluvixos/eluvixos';
 export const GITHUB_RELEASE_URL = `${GITHUB_REPO_URL}/releases/tag/${RELEASE_TAG}`;
 
 /** Build a GitHub Releases asset download URL for the specified release tag. */

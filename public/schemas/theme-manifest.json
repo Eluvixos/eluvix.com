@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://axonwall.com/schemas/theme-manifest.json",
-  "title": "AxonwallThemeManifest",
-  "description": "Schema for a multi-theme Axonwall & Winnegans theme repository manifest (themes.json).",
+  "$id": "https://eluvix.com/schemas/theme-manifest.json",
+  "title": "EluvixOSThemeManifest",
+  "description": "Schema for a multi-theme EluvixOS & Winnegans theme repository manifest (themes.json).",
   "type": "object",
   "required": ["name", "themes"],
   "additionalProperties": false,
@@ -37,9 +37,9 @@
     "themes": {
       "type": "array",
       "minItems": 1,
-      "description": "List of AxonwallTheme definitions included in this pack.",
+      "description": "List of EluvixOSTheme definitions included in this pack.",
       "items": {
-        "$ref": "https://axonwall.com/schemas/theme.json"
+        "$ref": "https://eluvix.com/schemas/theme.json"
       }
     }
   }

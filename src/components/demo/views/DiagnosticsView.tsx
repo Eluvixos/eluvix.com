@@ -36,7 +36,7 @@ export function DiagnosticsView() {
           stage1: 'PREROUTING: Ingress validation passed. No threat set match.',
           stage2: 'ROUTING: Local socket delivery targeted to appliance core.',
           stage3: `INPUT FILTER: Matched Anti-Lockout Rule on port ${port}. Verdict: ACCEPT.`,
-          stage4: 'LOCAL IN: Handed over to axonwalld management listener on 0.0.0.0:2966.',
+          stage4: 'LOCAL IN: Handed over to eluvixd management listener on 0.0.0.0:2966.',
         });
       } else if (iface === 'wan' && port !== 51820) {
         setTraceResult({

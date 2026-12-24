@@ -42,7 +42,7 @@ import { Navbar } from '../components/Navbar';
 import { GITHUB_RELEASE_URL, RELEASE_DATE, RELEASE_TAG, RELEASE_VERSION } from '@/lib/release';
 
 // MCP tool count: single source of truth for the landing page.
-// NOTE: the Axonwall source repo contains no MCP server implementation
+// NOTE: the EluvixOS source repo contains no MCP server implementation
 // (no registered tools were found), so 25 is the count used by the FAQ
 // and the comparison table — confirm it against the real MCP server
 // before treating it as authoritative.
@@ -121,7 +121,7 @@ export default function HomePage() {
               <source srcSet="/hero-axonwall.webp" type="image/webp" />
               <img
                 src="/hero-axonwall.png"
-                alt="Axonwall Crest — Neural Cyber-Shield Mounted on a Fortified Brick Wall with Twin Crossed Battle Axes"
+                alt="EluvixOS Crest — Neural Cyber-Shield Mounted on a Fortified Brick Wall with Twin Crossed Battle Axes"
                 width={1376}
                 height={768}
                 fetchPriority="high"
@@ -136,7 +136,7 @@ export default function HomePage() {
           {/* Badge */}
           <div className="relative -mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[var(--theme-accent-hover)] motion-safe:animate-pulse" />
-            Axonwall {RELEASE_TAG} • Lean Core (60 Plugins), Edge-to-Central Telemetry Offload &amp; Hardened WAN Mesh Invites
+            EluvixOS {RELEASE_TAG} • Lean Core (60 Plugins), Edge-to-Central Telemetry Offload &amp; Hardened WAN Mesh Invites
           </div>
 
           {/* Heading */}
@@ -149,7 +149,7 @@ export default function HomePage() {
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-[var(--theme-text-muted)] max-w-3xl mx-auto leading-relaxed">
-            Eliminate separate OPNsense, TrueNAS SCALE, Proxmox VE, and standalone Kubernetes nodes. Axonwall unites
+            Eliminate separate OPNsense, TrueNAS SCALE, Proxmox VE, and standalone Kubernetes nodes. EluvixOS unites
             line-rate multi-core <code className="text-[var(--theme-text)] font-mono">nftables</code> + Ring-0 eBPF XDP, a 7.1 MB{' '}
             <strong className="text-[var(--theme-text)]">Zero-Shell UEFI Edge UKI</strong>, pure UEFI{' '}
             <strong className="text-[var(--theme-text)]">ZFSBootMenu v3.1.0</strong> &amp; in-kernel{' '}
@@ -206,7 +206,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The Architectural Paradigm Shift (Why Axonwall) */}
+      {/* The Architectural Paradigm Shift (Why EluvixOS) */}
       <section id="why-axonwall" className="py-24 border-t border-[var(--theme-border)]/80 bg-[var(--theme-card)]/50">
         <div className="max-w-7xl mx-auto px-6 space-y-16">
           <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -261,7 +261,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-bold text-[var(--theme-text)]">5 Modular Core Roles</h3>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                Axonwall isolates <code className="text-[var(--theme-text)]">table inet axonwall</code> cleanly from CNI bridges.
+                EluvixOS isolates <code className="text-[var(--theme-text)]">table inet axonwall</code> cleanly from CNI bridges.
                 Run a pure NGFW or toggle OpenZFS NAS, 2-node HA K3s, KVM/LXC hypervisor, and Vigilante Autonomous SOC.
               </p>
             </div>
@@ -287,7 +287,7 @@ export default function HomePage() {
                 <thead>
                   <tr className="bg-[var(--theme-card)]/90 border-b border-[var(--theme-border)] text-[var(--theme-text)]">
                     <th className="py-3.5 px-4 font-bold">Capability Domain</th>
-                    <th className="py-3.5 px-4 font-bold text-[var(--theme-accent-hover)]">Axonwall {RELEASE_TAG}</th>
+                    <th className="py-3.5 px-4 font-bold text-[var(--theme-accent-hover)]">EluvixOS {RELEASE_TAG}</th>
                     <th className="py-3.5 px-4 font-bold text-[var(--theme-text-muted)]">OPNsense / pfSense</th>
                     <th className="py-3.5 px-4 font-bold text-[var(--theme-text-muted)]">TrueNAS SCALE</th>
                     <th className="py-3.5 px-4 font-bold text-[var(--theme-text-muted)]">Proxmox VE 8.x</th>
@@ -355,7 +355,7 @@ export default function HomePage() {
             </h2>
             <p className="text-sm sm:text-base text-[var(--theme-text-muted)] leading-relaxed">
               Your home network shouldn&apos;t be an open book for commercial data harvesters, ISP profiling, or
-              vulnerable smart appliances. Axonwall establishes uncompromising digital sovereignty for the individual
+              vulnerable smart appliances. EluvixOS establishes uncompromising digital sovereignty for the individual
               user.
             </p>
           </div>
@@ -558,7 +558,7 @@ export default function HomePage() {
                 ZFSBootMenu, Btrfs + Snapper &amp; A/B Slots
               </h3>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                Choose pure UEFI ZFSBootMenu v3.1.0 (<code className="text-[var(--theme-text)]">axonwallctl zbm</code>), in-kernel
+                Choose pure UEFI ZFSBootMenu v3.1.0 (<code className="text-[var(--theme-text)]">eluvixctl zbm</code>), in-kernel
                 Btrfs + Snapper Root (flat subvolumes, native RAID-1 &amp; GRUB2 snapshot rollback), or mdadm A/B slots
                 with LUKS2 + TPM 2.0 PCR <code className="text-[var(--theme-text)]">0+2+7</code> auto-unlock.
               </p>
@@ -652,7 +652,7 @@ export default function HomePage() {
               </h3>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                 Keepalived VRRP + conntrackd FTFW + CSR mTLS PKI + OpenLDAP <code className="text-[var(--theme-text)]">syncrepl</code>{' '}
-                + 2-node HA K3s (<code className="text-[var(--theme-text)]">axonwallctl kubeconfig --vip</code> &amp;{' '}
+                + 2-node HA K3s (<code className="text-[var(--theme-text)]">eluvixctl kubeconfig --vip</code> &amp;{' '}
                 <code className="text-[var(--theme-text)]">UserNamespacesSupport</code>), OpenEBS CSI, and ZFS Send/Recv.
               </p>
             </Link>
@@ -742,7 +742,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* 16. Axonwall Blackbox: eBPF Threat-LLM Harvester */}
+            {/* 16. EluvixOS Blackbox: eBPF Threat-LLM Harvester */}
             <Link
               href="/docs/threat-harvester"
               className="p-6 rounded-2xl bg-[var(--theme-card)] border border-cyan-500/40 hover:border-cyan-500/80 transition space-y-3 group block"
@@ -756,7 +756,7 @@ export default function HomePage() {
                 </span>
               </div>
               <h3 className="text-base font-bold text-[var(--theme-text)] group-hover:text-cyan-300 transition">
-                Axonwall Blackbox: eBPF Threat-LLM Harvester
+                EluvixOS Blackbox: eBPF Threat-LLM Harvester
               </h3>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                 Opt-in Ring-0 TCX flow sketches + <code className="text-[var(--theme-text)]">execve</code>/
@@ -879,7 +879,7 @@ export default function HomePage() {
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/30">HONEST BOUNDARIES</span>
               <h3 className="text-base font-bold text-[var(--theme-text)]">What Is Not Shipped Yet</h3>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                FreeIPA runtime on Axonwall K3s is unproven until the hardware spike reads out (K3s v1.32.3 vs
+                FreeIPA runtime on EluvixOS K3s is unproven until the hardware spike reads out (K3s v1.32.3 vs
                 the user-namespace gate in 1.33); directory migration (<code className="text-[var(--theme-text)]">migrate-ds</code>) is
                 orchestration-only until lab proof. Enterprise mail is a scaffold — engine unchosen
                 (mailcow vs docker-mailserver spike pending; BillionMail is not used). There is no lightweight
@@ -1036,8 +1036,8 @@ export default function HomePage() {
               </h2>
               <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
                 Every release artifact is built deterministically from{' '}
-                <a href="https://github.com/axonwall/axonwall" className="text-[var(--theme-accent-hover)] underline">
-                  github.com/axonwall/axonwall
+                <a href="https://github.com/Eluvixos/eluvixos" className="text-[var(--theme-accent-hover)] underline">
+                  github.com/Eluvixos/eluvixos
                 </a>{' '}
                 with SHA-256 digests and detached RSA-4096 SHA-256 signatures (<code className="text-[var(--theme-text)] font-mono">.sha256.sig</code>).
                 Standard NGFW (Lean Core), Minimal Reduced Attack Surface, Vault S3, and Barebones K3s + Storage editions all ship inside the unified ISO.
@@ -1083,19 +1083,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition text-center flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" /> axonwall-debian13-amd64.iso
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30"
                 >
                   .sig
@@ -1124,19 +1124,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-[var(--theme-text)] transition text-center flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" /> axonwall-edge-sku-vm-virtio.efi
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-edge-sku-vm-virtio.efi.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-sky-300 border border-sky-500/30"
                 >
                   .sig
@@ -1164,19 +1164,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-[var(--theme-text)] transition text-center flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" /> axonwall-debian13-amd64-cloud.qcow2
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-purple-300 border border-purple-500/30"
                 >
                   .sig
@@ -1200,24 +1200,24 @@ export default function HomePage() {
                   <code className="text-[var(--theme-text)]">axonwall-vault</code>, <code className="text-[var(--theme-text)]">axonwall-k3s-storage</code>, and <code className="text-[var(--theme-text)]">axonwall-docs</code> assets also published).
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">
-                  APT Repo: <a href="https://apt.axonwall.com" className="text-[var(--theme-accent-hover)] hover:underline">apt.axonwall.com</a> (<code className="text-[var(--theme-text)]">trixie</code> / <code className="text-[var(--theme-text)]">rolling</code>) · SHA-256 &amp; RSA-4096 signatures in {RELEASE_TAG}
+                  APT Repo: <a href="https://apt.eluvix.com" className="text-[var(--theme-accent-hover)] hover:underline">apt.eluvix.com</a> (<code className="text-[var(--theme-text)]">trixie</code> / <code className="text-[var(--theme-text)]">rolling</code>) · SHA-256 &amp; RSA-4096 signatures in {RELEASE_TAG}
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)] transition text-center flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" /> axonwall_{RELEASE_VERSION}_amd64.deb
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30"
                 >
                   .sig
@@ -1245,7 +1245,7 @@ export default function HomePage() {
               Pre-Configured Hardware Appliances
             </h2>
             <p className="text-sm sm:text-base text-[var(--theme-text-muted)]">
-              Factory burned-in, pre-loaded with Axonwall {RELEASE_TAG} (ZFSBootMenu / Btrfs + Snapper + TPM 2.0 + Custom Hardened Kernel), and tested for maximum
+              Factory burned-in, pre-loaded with EluvixOS {RELEASE_TAG} (ZFSBootMenu / Btrfs + Snapper + TPM 2.0 + Custom Hardened Kernel), and tested for maximum
               thermal reliability. Ships globally with next-day advance hardware replacement.
             </p>
           </div>
@@ -1257,7 +1257,7 @@ export default function HomePage() {
                 <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[var(--theme-accent)]/10 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/20 uppercase">
                   Branch &amp; Home Lab
                 </span>
-                <h3 className="text-xl font-bold text-[var(--theme-text)]">Axonwall Edge 10</h3>
+                <h3 className="text-xl font-bold text-[var(--theme-text)]">EluvixOS Edge 10</h3>
                 <div className="text-3xl font-extrabold text-[var(--theme-text)] font-mono">$499</div>
                 <p className="text-xs text-[var(--theme-text-muted)]">
                   Silent, fanless aluminum chassis for home labs, branch offices, and edge deployments.
@@ -1273,7 +1273,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Edge%2010%20Appliance%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Edge%2010%20Appliance%20Inquiry"
                 className="w-full py-2.5 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] transition border border-[var(--theme-border)] block text-center"
               >
                 Order Edge 10
@@ -1286,7 +1286,7 @@ export default function HomePage() {
                 <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase">
                   Cellular Failover
                 </span>
-                <h3 className="text-xl font-bold text-[var(--theme-text)]">Axonwall Edge 20-5G</h3>
+                <h3 className="text-xl font-bold text-[var(--theme-text)]">EluvixOS Edge 20-5G</h3>
                 <div className="text-3xl font-extrabold text-[var(--theme-text)] font-mono">$899</div>
                 <p className="text-xs text-[var(--theme-text-muted)]">
                   Integrated 5G Sub-6 modem with dual SIM redundancy for retail and mobile edge.
@@ -1302,7 +1302,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Edge%2020-5G%20Appliance%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Edge%2020-5G%20Appliance%20Inquiry"
                 className="w-full py-2.5 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] transition border border-[var(--theme-border)] block text-center"
               >
                 Order Edge 20-5G
@@ -1315,7 +1315,7 @@ export default function HomePage() {
                 <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[var(--theme-accent)] text-[var(--theme-bg)] uppercase font-bold">
                   Most Popular
                 </span>
-                <h3 className="text-xl font-bold text-[var(--theme-text)]">Axonwall Rack 100</h3>
+                <h3 className="text-xl font-bold text-[var(--theme-text)]">EluvixOS Rack 100</h3>
                 <div className="text-3xl font-extrabold text-[var(--theme-text)] font-mono">$1,699</div>
                 <p className="text-xs text-[var(--theme-text-muted)]">
                   1U rackmount appliance for medium enterprises, schools, and central headquarters.
@@ -1331,7 +1331,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Rack%20100%20Appliance%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Rack%20100%20Appliance%20Inquiry"
                 className="w-full py-2.5 rounded-lg text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition shadow-lg shadow-black/60 block text-center"
               >
                 Order Rack 100
@@ -1344,7 +1344,7 @@ export default function HomePage() {
                 <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20 uppercase">
                   Datacenter HA Pair
                 </span>
-                <h3 className="text-xl font-bold text-[var(--theme-text)]">Axonwall Core HA</h3>
+                <h3 className="text-xl font-bold text-[var(--theme-text)]">EluvixOS Core HA</h3>
                 <div className="text-3xl font-extrabold text-[var(--theme-text)] font-mono">$7,999</div>
                 <p className="text-xs text-[var(--theme-text-muted)]">
                   Turnkey active/standby dual 1U HA pair with 100GbE QSFP28 and sub-second failover.
@@ -1360,7 +1360,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Core%20HA%20Cluster%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Core%20HA%20Cluster%20Inquiry"
                 className="w-full py-2.5 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] transition border border-[var(--theme-border)] block text-center"
               >
                 Contact Enterprise Sales
@@ -1443,7 +1443,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Business%20Edition%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Business%20Edition%20Inquiry"
                 className="w-full py-3 rounded-lg text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition shadow-lg shadow-black/60 block text-center"
               >
                 Subscribe to Business Edition
@@ -1474,7 +1474,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="mailto:sales@axonwall.com?subject=Axonwall%20Enterprise%20SLA%20Support%20Inquiry"
+                href="mailto:sales@eluvix.com?subject=EluvixOS%20Enterprise%20SLA%20Support%20Inquiry"
                 className="w-full py-3 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] transition border border-[var(--theme-border)] block text-center"
               >
                 Contact Enterprise Support
@@ -1530,7 +1530,7 @@ export default function HomePage() {
           <div className="space-y-6 text-sm">
             <div className="p-6 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
               <h3 className="font-bold text-[var(--theme-text)] flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Why did you build Axonwall on Linux instead of FreeBSD?
+                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Why did you build EluvixOS on Linux instead of FreeBSD?
               </h3>
               <p className="text-[var(--theme-text-muted)] text-xs leading-relaxed">
                 Linux 6.12 LTS delivers day-one hardware drivers (5G cellular, Wi-Fi 7, 100GbE NICs), lockless multi-core
@@ -1543,10 +1543,10 @@ export default function HomePage() {
 
             <div className="p-6 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
               <h3 className="font-bold text-[var(--theme-text)] flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Can I install Axonwall on my own PC, server, or Proxmox VM?
+                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Can I install EluvixOS on my own PC, server, or Proxmox VM?
               </h3>
               <p className="text-[var(--theme-text-muted)] text-xs leading-relaxed">
-                Yes. Axonwall Community Edition is 100% open source (GNU GPLv2) and ships as a unified bare-metal UEFI
+                Yes. EluvixOS Community Edition is 100% open source (GNU GPLv2) and ships as a unified bare-metal UEFI
                 ISO (supporting ZFSBootMenu v3.1.0 Root-on-ZFS, Btrfs + Snapper Root RAID-1, mdadm RAID-1 A/B Dual-Root, and Rolling modes across NGFW, Minimal, Vault, and K3s-Storage editions), a
                 7.1 MB Zero-Shell Edge UKI (<code className="text-[var(--theme-text)]">.efi</code>), a Cloud-Init QCOW2 image for
                 Proxmox/KVM, and standalone <code className="text-[var(--theme-text)]">.deb</code> packages.
@@ -1555,10 +1555,10 @@ export default function HomePage() {
 
             <div className="p-6 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
               <h3 className="font-bold text-[var(--theme-text)] flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> How does two-host High Availability work in Axonwall?
+                <HelpCircle className="w-4 h-4 text-[var(--theme-accent-hover)]" /> How does two-host High Availability work in EluvixOS?
               </h3>
               <p className="text-[var(--theme-text-muted)] text-xs leading-relaxed">
-                Two Axonwall nodes peer via Keepalived VRRP for sub-second VIP failover,{' '}
+                Two EluvixOS nodes peer via Keepalived VRRP for sub-second VIP failover,{' '}
                 <code className="text-[var(--theme-text)]">conntrackd</code> FTFW for zero-drop state sync, CSR-based ECDSA P-256
                 mTLS PKI for configuration &amp; SQLite WAL replication, Chrony symmetric NTP, OpenLDAP{' '}
                 <code className="text-[var(--theme-text)]">syncrepl</code>, 2-node K3s + OpenEBS volume replication, and
@@ -1594,7 +1594,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <Logo size="sm" variant="icon" />
             <div className="flex items-center gap-2">
-              <span className="font-bold text-[var(--theme-text)] text-sm">Axonwall</span>
+              <span className="font-bold text-[var(--theme-text)] text-sm">EluvixOS</span>
               <span className="hidden sm:inline">
                 — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM &amp; Autonomous AI SOC.
               </span>
@@ -1609,14 +1609,14 @@ export default function HomePage() {
             <Link href="/docs/vigilante-cyber-ops" className="hover:text-[var(--theme-text)] transition">Vigilante SOC</Link>
             <Link href="/docs/ghost-in-the-ring-rootkits" className="hover:text-[var(--theme-text)] transition">BPF-LSM Guard</Link>
             <Link href="/architecture" className="hover:text-[var(--theme-text)] transition">Architecture</Link>
-            <a href="https://github.com/axonwall/axonwall" className="hover:text-[var(--theme-text)] transition">GitHub</a>
+            <a href="https://github.com/Eluvixos/eluvixos" className="hover:text-[var(--theme-text)] transition">GitHub</a>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-[var(--theme-border)] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[var(--theme-text-muted)]">
-          <p>© {new Date().getFullYear()} Axonwall Project. Licensed under GNU GPLv2.</p>
+          <p>© {new Date().getFullYear()} EluvixOS Project. Licensed under GNU GPLv2.</p>
           <p>
-            OPNsense is a trademark of Deciso B.V. pfSense is a trademark of Netgate. Axonwall is an independent
+            OPNsense is a trademark of Deciso B.V. pfSense is a trademark of Netgate. EluvixOS is an independent
             open-source project.
           </p>
         </div>

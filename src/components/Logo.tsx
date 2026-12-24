@@ -130,7 +130,7 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Ambient Radial Backlight on Wall */}
       <circle cx="24" cy="23" r="18" fill={`url(#${svgIds.centerGlow})`} />
 
-      {/* Middle Layer: Axonwall Armor Shield */}
+      {/* Middle Layer: EluvixOS Armor Shield */}
       <path
         d="M24 5.5 L38.5 10.2 C38.5 10.2 39 24 24 42.5 C9 24 9.5 10.2 9.5 10.2 L24 5.5 Z"
         fill={`url(#${svgIds.shieldGrad})`}

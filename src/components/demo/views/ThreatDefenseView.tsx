@@ -230,7 +230,7 @@ export function ThreatDefenseView() {
           <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
             <h3 className="font-semibold text-sm text-[var(--theme-text)]">nftables Country Filter Sets</h3>
             <p className="text-xs text-[var(--theme-text-muted)] mt-1">
-              Axonwall uses in-kernel nftables sets populated from MaxMind GeoLite2 databases. Packets from blocked nations are dropped in the prerouting raw table before conntrack allocation.
+              EluvixOS uses in-kernel nftables sets populated from MaxMind GeoLite2 databases. Packets from blocked nations are dropped in the prerouting raw table before conntrack allocation.
             </p>
           </div>
 
@@ -534,7 +534,7 @@ L7_SLICE POST /stage HTTP/1.1 | Authorization: Bearer [REDACTED_JWT]`}
 {`VERDICT: MALICIOUS (0.98) | MITRE: T1105, T1620 (Fileless memfd ELF Staging)
 ACTION: mcp.xdp_block_ip(ip="198.51.196.42", ttlSeconds=3600)
 EXPORT: axonwall-threat-corpus.tar.zst -> train.jsonl + val.jsonl + features.parquet
-EXCLUDED UPROBES: axonwalld, sshd, eluvix, slapd, vault, minio, k3s, containerd, systemd, postgres`}
+EXCLUDED UPROBES: eluvixd, sshd, eluvix, slapd, vault, minio, k3s, containerd, systemd, postgres`}
               </pre>
             </div>
           </div>

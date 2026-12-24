@@ -86,7 +86,7 @@ export function SystemView() {
           <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
             <h3 className="font-semibold text-sm text-[var(--theme-text)]">Unbrickable Dual-Root Operating Architecture</h3>
             <p className="text-xs text-[var(--theme-text-muted)] mt-1">
-              Axonwall maintains two identical immutable operating system slots. System updates write to the standby slot in the background. On reboot, GRUB and the hardware watchdog boot the new slot and automatically roll back if health checks do not pass.
+              EluvixOS maintains two identical immutable operating system slots. System updates write to the standby slot in the background. On reboot, GRUB and the hardware watchdog boot the new slot and automatically roll back if health checks do not pass.
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export function SystemView() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--theme-text-muted)]">OS Version:</span>
-                  <span className="text-[var(--theme-accent)]">Axonwall {RELEASE_TAG} (Stable)</span>
+                  <span className="text-[var(--theme-accent)]">EluvixOS {RELEASE_TAG} (Stable)</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--theme-text-muted)]">Kernel / Boot:</span>
@@ -144,7 +144,7 @@ export function SystemView() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--theme-text-muted)]">Last Rollback Image:</span>
-                  <span>Axonwall v0.12.4</span>
+                  <span>EluvixOS v0.12.4</span>
                 </div>
               </div>
             </div>
@@ -177,7 +177,7 @@ export function SystemView() {
               {[
                 {
                   sha: '9f41c8e',
-                  msg: 'axonwalld: confirm firewall.yaml rule-07 OPT1 outbound policy',
+                  msg: 'eluvixd: confirm firewall.yaml rule-07 OPT1 outbound policy',
                   author: 'admin@axonwall-core',
                   when: '12 mins ago',
                 },
@@ -190,7 +190,7 @@ export function SystemView() {
                 {
                   sha: 'e720d19',
                   msg: 'rosenpass: rotate Classic McEliece + ML-KEM-512 peer manifest',
-                  author: 'axonwalld',
+                  author: 'eluvixd',
                   when: '1 day ago',
                 },
               ].map((c) => (

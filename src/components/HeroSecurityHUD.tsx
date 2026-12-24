@@ -130,7 +130,7 @@ export const HeroSecurityHUD: React.FC = () => {
               SIMULATED TELEMETRY
             </span>
             <span className="text-xs font-mono text-[var(--theme-text-muted)] hidden sm:inline">
-              Axonwall {RELEASE_TAG} • Lean Core (60 Plugins) • Linux 6.12 LTS • Dual-Stack XDP + 5-Hook BPF-LSM + BPF_TOKEN
+              EluvixOS {RELEASE_TAG} • Lean Core (60 Plugins) • Linux 6.12 LTS • Dual-Stack XDP + 5-Hook BPF-LSM + BPF_TOKEN
             </span>
           </div>
         </div>

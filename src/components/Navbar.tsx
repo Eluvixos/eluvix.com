@@ -235,7 +235,7 @@ const EXPLORE_ITEMS: DropdownItem[] = [
   {
     title: 'GitHub Repository',
     desc: 'Open-source GPLv2 source code, issues, PRs, and community roadmap',
-    href: 'https://github.com/axonwall/axonwall',
+    href: 'https://github.com/Eluvixos/eluvixos',
     icon: ExternalLink,
     external: true,
   },
@@ -321,7 +321,7 @@ export function Navbar() {
           <Logo variant="badge" size="sm" showSubtext={false} />
           <div className="flex items-baseline gap-1.5">
             <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition-colors">
-              Axonwall
+              EluvixOS
             </span>
             <span className="hidden sm:inline text-[10px] text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 font-semibold">
               Linux + nftables

@@ -23,9 +23,9 @@ import { Navbar } from '../../components/Navbar';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata = {
-  title: `Axonwall Architecture | ${RELEASE_TAG} System Design & Ring-0 Blueprint`,
+  title: `EluvixOS Architecture | ${RELEASE_TAG} System Design & Ring-0 Blueprint`,
   description:
-    `Detailed architectural blueprint of Axonwall ${RELEASE_TAG}: Lean Router/NGFW Core with 5 modular Core Roles & 59 opt-in Extension Plugins (64 total, 5 Curated Starter Packs & Air-Gapped Plugin Cache), 14 bidirectional /etc/axonwall/*.yaml files, Linux 6.12 LTS nftables & XDP data plane, NetFlow/IPFIX/sFlow Collector Studio, Topology Studio & NetBox/LibreNMS Triad, CO-RE BPF-LSM Ring-0 exploit guard, Blackbox eBPF Threat-LLM Harvester, 25-check Custom Hardened Kernels, ZFSBootMenu v3.1.0, Btrfs + Snapper Root & A/B Dual-Root boot, Coroot eBPF APM, Browser K9s, on-demand ai-copilot, offline docs-portal, and isolated MCP tactical leases.`,
+    `Detailed architectural blueprint of EluvixOS ${RELEASE_TAG}: Lean Router/NGFW Core with 5 modular Core Roles & 59 opt-in Extension Plugins (64 total, 5 Curated Starter Packs & Air-Gapped Plugin Cache), 14 bidirectional /etc/axonwall/*.yaml files, Linux 6.12 LTS nftables & XDP data plane, NetFlow/IPFIX/sFlow Collector Studio, Topology Studio & NetBox/LibreNMS Triad, CO-RE BPF-LSM Ring-0 exploit guard, Blackbox eBPF Threat-LLM Harvester, 25-check Custom Hardened Kernels, ZFSBootMenu v3.1.0, Btrfs + Snapper Root & A/B Dual-Root boot, Coroot eBPF APM, Browser K9s, on-demand ai-copilot, offline docs-portal, and isolated MCP tactical leases.`,
 };
 
 const YAML_DOMAINS = [
@@ -69,7 +69,7 @@ export default function StandaloneArchitecturePage() {
             </span>
           </h1>
           <p className="text-base sm:text-lg text-[var(--theme-text-muted)] max-w-3xl mx-auto leading-relaxed">
-            Axonwall {RELEASE_TAG} unifies a Lean Router/NGFW Core (5 modular Core Roles &amp; 59 opt-in Extension Plugins = 64 manifests, 5 Curated Starter Packs &amp; Air-Gapped Plugin Cache), 14 bidirectional{' '}
+            EluvixOS {RELEASE_TAG} unifies a Lean Router/NGFW Core (5 modular Core Roles &amp; 59 opt-in Extension Plugins = 64 manifests, 5 Curated Starter Packs &amp; Air-Gapped Plugin Cache), 14 bidirectional{' '}
             <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/*.yaml</code> files, lockless Linux 6.12 LTS
             nftables + Dual-Stack VLAN/LPM CIDR/SYN-Flood XDP packet processing, NetFlow/IPFIX/sFlow Analytics Studio, Custom Hardened Kernels, 5-hook CO-RE BPF-LSM &amp; Linux 6.9+{' '}
             <code className="text-[var(--theme-text)] font-mono">BPF_TOKEN_CREATE</code> mediation, pure UEFI ZFSBootMenu v3.1.0 &amp; in-kernel <strong className="text-cyan-300">Btrfs + Snapper Root</strong>,
@@ -91,7 +91,7 @@ export default function StandaloneArchitecturePage() {
                                            │ + Etckeeper /etc Git + Zod Schema Lock
                                            ▼
  ┌───────────────────────────────────────────────────────────────────────────────────┐
- │              Controller (TypeScript) & Privileged Go Daemon (axonwalld)           │
+ │              Controller (TypeScript) & Privileged Go Daemon (eluvixd)           │
  │       60s Commit-Confirm Watchdog • CSR mTLS HA Engine • Operator-CA Vault        │
  └──────┬──────────────────────────┬──────────────────────────┬──────────────────────┘
         ▼                          ▼                          ▼
@@ -212,7 +212,7 @@ export default function StandaloneArchitecturePage() {
                 <span>ZFSBootMenu, Btrfs + Snapper, A/B &amp; Edge UKI</span>
               </div>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                Choose pure UEFI ZFSBootMenu v3.1.0 (<code className="text-[var(--theme-text)]">axonwallctl zbm</code>), in-kernel Btrfs + Snapper Root (<code className="text-[var(--theme-text)]">@</code>/<code className="text-[var(--theme-text)]">@snapshots</code> + native RAID-1 + GRUB2 snapshot menu), mdadm RAID-1 A/B Dual-Root (<code className="text-[var(--theme-text)]">axon_root_a/b</code>) with LUKS2 TPM 2.0 PCR <code className="text-[var(--theme-text)]">0+2+7</code>,
+                Choose pure UEFI ZFSBootMenu v3.1.0 (<code className="text-[var(--theme-text)]">eluvixctl zbm</code>), in-kernel Btrfs + Snapper Root (<code className="text-[var(--theme-text)]">@</code>/<code className="text-[var(--theme-text)]">@snapshots</code> + native RAID-1 + GRUB2 snapshot menu), mdadm RAID-1 A/B Dual-Root (<code className="text-[var(--theme-text)]">axon_root_a/b</code>) with LUKS2 TPM 2.0 PCR <code className="text-[var(--theme-text)]">0+2+7</code>,
                 or the 7.1 MB stateless Edge UKI (<code className="text-[var(--theme-text)]">axonwall-satellite</code> PID 1).
               </p>
               <Link
@@ -307,7 +307,7 @@ export default function StandaloneArchitecturePage() {
             <div className="p-6 rounded-xl bg-[var(--theme-card)]/40 border border-cyan-500/30 space-y-3 md:col-span-2">
               <div className="flex items-center gap-2.5 font-bold text-[var(--theme-text)] text-base">
                 <Binary className="w-5 h-5 text-cyan-400" />
-                <span>Axonwall Blackbox: Opt-In eBPF Threat-LLM Harvester (<code className="text-cyan-300">ebpf-threat-harvester</code>)</span>
+                <span>EluvixOS Blackbox: Opt-In eBPF Threat-LLM Harvester (<code className="text-cyan-300">ebpf-threat-harvester</code>)</span>
               </div>
               <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                 Correlates TCX wire sketches &amp; L7 slices with <code className="text-[var(--theme-text)]">sched_process_exec</code>,{' '}
@@ -330,7 +330,7 @@ export default function StandaloneArchitecturePage() {
 
         {/* CTA Section */}
         <section className="p-8 rounded-2xl bg-gradient-to-r from-[var(--theme-accent)]/10 via-slate-900 to-sky-950/40 border border-[var(--theme-accent)]/30 text-center space-y-6">
-          <h2 className="text-3xl font-extrabold text-[var(--theme-text)]">Ready to deploy Axonwall {RELEASE_TAG}?</h2>
+          <h2 className="text-3xl font-extrabold text-[var(--theme-text)]">Ready to deploy EluvixOS {RELEASE_TAG}?</h2>
           <p className="text-sm text-[var(--theme-text)] max-w-xl mx-auto">
             Explore all 26 engineering guides, test the interactive Web Console sandbox, or download the RSA-4096 SHA-256 signed
             unified quad-edition ISO (NGFW, Minimal, Vault S3 &amp; K3s-Storage) with Custom Hardened Kernel, ZFSBootMenu &amp; Btrfs + Snapper support.
@@ -365,7 +365,7 @@ export default function StandaloneArchitecturePage() {
             <div className="w-6 h-6 rounded-lg bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 flex items-center justify-center text-[var(--theme-accent-hover)]">
               <Shield className="w-3.5 h-3.5" />
             </div>
-            <span className="font-bold text-[var(--theme-text)]">Axonwall</span>
+            <span className="font-bold text-[var(--theme-text)]">EluvixOS</span>
             <span>— Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM &amp; Autonomous AI SOC.</span>
           </div>
 
@@ -373,7 +373,7 @@ export default function StandaloneArchitecturePage() {
             <Link href="/" className="hover:text-[var(--theme-text)] transition">Home</Link>
             <Link href="/docs" className="hover:text-[var(--theme-text)] transition">Docs</Link>
             <Link href="/releases" className="hover:text-[var(--theme-text)] transition">Releases ({RELEASE_TAG})</Link>
-            <a href="https://github.com/axonwall/axonwall" className="hover:text-[var(--theme-text)] transition">GitHub</a>
+            <a href="https://github.com/Eluvixos/eluvixos" className="hover:text-[var(--theme-text)] transition">GitHub</a>
           </div>
         </div>
       </footer>

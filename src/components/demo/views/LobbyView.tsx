@@ -58,7 +58,7 @@ export function LobbyView({ services, onSelectView }: LobbyViewProps) {
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] mt-1">
-            Operational overview of Axonwall Linux appliance and nftables data plane. Figures below are
+            Operational overview of EluvixOS Linux appliance and nftables data plane. Figures below are
             simulated in your browser, not read from a live appliance.
           </p>
         </div>

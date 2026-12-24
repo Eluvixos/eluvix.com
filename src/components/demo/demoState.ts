@@ -1,5 +1,5 @@
 /**
- * Axonwall Web Console Demo State & Mock Dataset
+ * EluvixOS Web Console Demo State & Mock Dataset
  * Runs purely client-side in the browser for static site deployment.
  */
 
@@ -195,7 +195,7 @@ export const INITIAL_SERVICES: DemoServiceStatus[] = [
   { name: 'CrowdSec', unit: 'crowdsec.service', description: 'Collaborative Intrusion Detection Bouncer', status: 'active', memory: '64.2 MB', uptime: '14d 6h' },
   { name: 'BPF-LSM Guard', unit: 'axonwall-bpf-lsm.service', description: '5-Hook CO-RE Guard + Linux 6.9+ BPF_TOKEN Mediator', status: 'active', memory: '4.8 MB', uptime: '14d 6h' },
   { name: 'Coroot APM', unit: 'coroot-node-agent.service', description: 'Zero-Instrumentation eBPF + OpenZFS ARC/ZIL Telemetry', status: 'active', memory: '31.4 MB', uptime: '14d 6h' },
-  { name: 'Axonwalld', unit: 'axonwalld.service', description: 'Appliance Daemon, Port 2966 REST & 25-Tool MCP Server', status: 'active', memory: '28.9 MB', uptime: '14d 6h' },
+  { name: 'EluvixOSd', unit: 'eluvixd.service', description: 'Appliance Daemon, Port 2966 REST & 25-Tool MCP Server', status: 'active', memory: '28.9 MB', uptime: '14d 6h' },
 ];
 
 export const INITIAL_SATELLITES: DemoSatelliteNode[] = [

@@ -15,16 +15,16 @@ export function TerminalView() {
     {
       command: 'cat /etc/issue',
       output: `================================================================================
-Axonwall ${RELEASE_TAG} Appliance (Debian 13 Trixie)
+EluvixOS ${RELEASE_TAG} Appliance (Debian 13 Trixie)
 Web Console: https://192.168.100.1:2966
 Appliance Console: Login with administrator credentials
 ================================================================================`,
     },
     {
       command: 'axonwall status',
-      output: `[Axonwall System Report — ${RELEASE_TAG}]
+      output: `[EluvixOS System Report — ${RELEASE_TAG}]
 Appliance Hostname : axonwall-core
-OS Release         : Axonwall ${RELEASE_TAG} • Debian 13 (Trixie) Linux 6.12.10-amd64
+OS Release         : EluvixOS ${RELEASE_TAG} • Debian 13 (Trixie) Linux 6.12.10-amd64
 Web Management     : Listening on https://0.0.0.0:2966 [TLS 1.3]
 Data Plane Engine  : nftables 1.1.2 + XDP Fastpath + CO-RE BPF-LSM Guard
 Active Conntrack   : 2,419 / 2,000,000 states (0.12%)
@@ -52,15 +52,15 @@ Satellite Fleet    : 4 micro-edge nodes synchronized (v24)`,
       case '?':
         out = `Available Appliance Shell Commands:
   nft list ruleset          - Dump active Linux kernel nftables ruleset
-  axonwallctl status        - Display core system, HA, and Commit-Confirm health
+  eluvixctl status        - Display core system, HA, and Commit-Confirm health
   axonwall-config           - Launch 14-domain Neovim Super Configurator TUI
   axonwall-tui              - Launch 11-tab interactive terminal dashboard & NastyMap
   axonwall-hunt-rootkits    - Run 8-engine Malware Suite + 5-hook CO-RE BPF-LSM audit
-  axonwallctl ebpf overview - Inspect Dual-Stack VLAN XDP, BPF-LSM & BPF_TOKEN mounts
-  axonwallctl netflow       - Query IPFIX/NetFlow/sFlow telemetry, 95th-pct reports & fleet
-  axonwallctl harvester     - Inspect Blackbox Threat-LLM Harvester (status, episodes, export, ship)
-  axonwallctl kubeconfig    - Export non-root HA K3s credentials to ~/.kube/config
-  axonwallctl mcp status    - Inspect 16-scope / 25-tool MCP AI kill-switch & leases
+  eluvixctl ebpf overview - Inspect Dual-Stack VLAN XDP, BPF-LSM & BPF_TOKEN mounts
+  eluvixctl netflow       - Query IPFIX/NetFlow/sFlow telemetry, 95th-pct reports & fleet
+  eluvixctl harvester     - Inspect Blackbox Threat-LLM Harvester (status, episodes, export, ship)
+  eluvixctl kubeconfig    - Export non-root HA K3s credentials to ~/.kube/config
+  eluvixctl mcp status    - Inspect 16-scope / 25-tool MCP AI kill-switch & leases
   ip addr                   - List network interfaces and assigned IP subnets
   cat /etc/issue            - Display system issue banner
   uname -a                  - Print Linux kernel architecture and version
@@ -70,7 +70,7 @@ Satellite Fleet    : 4 micro-edge nodes synchronized (v24)`,
         break;
 
       case 'axonwall-config':
-        out = `[Axonwall Neovim Super Configurator ${RELEASE_TAG}]
+        out = `[EluvixOS Neovim Super Configurator ${RELEASE_TAG}]
 Loaded 14 Declarative YAML Domains (/etc/axonwall/*.yaml):
   [1] system.yaml          [6]  vpn.yaml             [11] virt.yaml
   [2] interfaces.yaml      [7]  security.yaml        [12] vigilante.yaml
@@ -81,7 +81,7 @@ Keymaps: <Tab> Switch Pane | <C-d> Live Diff | <C-s> Validate & Save | :AxonAppl
         break;
 
       case 'axonwall-tui':
-        out = `[Axonwall Interactive TUI Dashboard — ${RELEASE_TAG}]
+        out = `[EluvixOS Interactive TUI Dashboard — ${RELEASE_TAG}]
 Tabs: [1] Dashboard [2] Interfaces [3] Firewall [4] Routing [5] Services & PQ
       [6] Storage [7] Compute & SOC [8] Plugins [9] NastyMap [u] ZBM/Btrfs/Boot [0] System & Ops
 Tip: Run 'axonwall-tui --nastymap' over SSH for full interactive 6-view topology & Nmap simulator.`;
@@ -97,9 +97,9 @@ Tip: Run 'axonwall-tui --nastymap' over SSH for full interactive 6-view topology
 [PASS] Lynis Hardening Index   : 94 / 100 -> Report written to /var/lib/axonwall/rootkit-audit.json`;
         break;
 
-      case 'axonwallctl':
+      case 'eluvixctl':
         if (parts[1] === 'status' || parts[1] === 'ha-status') {
-          out = `[Axonwall 2-Host High Availability & Control Plane Status — ${RELEASE_TAG}]
+          out = `[EluvixOS 2-Host High Availability & Control Plane Status — ${RELEASE_TAG}]
 Local Node         : axonwall-fw01 (PRIMARY / MASTER • Boot Mode: ZFSBootMenu / Btrfs + Snapper)
 Commit-Confirm     : Confirmed (Bundle SHA-256: 9f8a4d2c • 0 pending rollback timers)
 Peer Node          : axonwall-fw02 (10.0.99.2 - HEALTHY, 0.28ms RTT)
@@ -108,17 +108,17 @@ VRRP VIPs          : WAN 203.0.113.10/24 (MASTER) | LAN 192.168.100.1/24 (MASTER
 conntrackd FTFW    : Synchronized (2,419 active flows mirrored)
 State Replication  : OpenLDAP syncrepl OK | SQLite OK | ZFS tank @ha-sync OK | K3s HA Ready (2/2)`;
         } else if (parts[1] === 'ebpf') {
-          out = `[Axonwall Ring-0 eBPF, Dual-Stack XDP & Linux 6.9+ BPF_TOKEN Status — ${RELEASE_TAG}]
+          out = `[EluvixOS Ring-0 eBPF, Dual-Stack XDP & Linux 6.9+ BPF_TOKEN Status — ${RELEASE_TAG}]
 XDP Engine         : Dual-Stack IPv4/IPv6 + 802.1Q/802.1ad QinQ (flow_map: 131K LRU | flow6_map: 65K LRU)
 XDP Blocklists     : 4 active monotonic TTL XDP_DROP bans (0 internal/management lockouts)
 CO-RE BPF-LSM      : 5/5 hooks attached (socket_bind, bpf, uring_sqpoll, bpf_token_create, bpf_token_cmd)
 BPF_TOKEN Mounts   : /run/axonwall/bpffs-tokens/{networking-safe, cgroup-observability, firewall-xdp-tc}
 Ring-0 Isolation   : kprobe, tracepoint, perf_event, tracing, struct_ops, lsm -> BLOCKED (-EPERM)`;
         } else if (parts[1] === 'harvester' || parts[1] === 'blackbox') {
-          out = `[Axonwall Blackbox: Extreme eBPF Threat-LLM Harvester — ${RELEASE_TAG}]
+          out = `[EluvixOS Blackbox: Extreme eBPF Threat-LLM Harvester — ${RELEASE_TAG}]
 Opt-In Mode        : adaptive (Tier-0 sketches + Canary Dark-Port / memfd escalation)
 Ring-0 eBPF Hooks  : ATTACHED (tc_harvester_ingress, tc_harvester_egress, tp_harvester_exec, tp_harvester_memfd)
-TLS Uprobe Guard   : uprobe/SSL_write DISABLED (axonwalld, sshd, eluvix, vault, k3s, containerd hardcoded excluded)
+TLS Uprobe Guard   : uprobe/SSL_write DISABLED (eluvixd, sshd, eluvix, vault, k3s, containerd hardcoded excluded)
 Oracle Corpus      : 142 Gold | 38 Silver | 1,240 Benign Sampled | 48 Pinned Gold
 Pre-Disk DLP Scrub : 19 secrets redacted prior to write | OpenZFS dataset tank/threat-corpus (zstd, 1.4 GiB / 10 GiB)`;
         } else if (parts[1] === 'kubeconfig') {
@@ -126,13 +126,13 @@ Pre-Disk DLP Scrub : 19 secrets redacted prior to write | OpenZFS dataset tank/t
 [axonwall-kubeconfig] Bound API server endpoint -> https://192.168.100.1:6443 (Floating LAN VIP)
 [axonwall-kubeconfig] Merged context 'axonwall-ha' into ~/.kube/config (mode 0600)`;
         } else if (parts[1] === 'mcp') {
-          out = `[Axonwall MCP Security AI Control — 16 Scopes • 14 Resources • 22 Tools]
+          out = `[EluvixOS MCP Security AI Control — 16 Scopes • 14 Resources • 22 Tools]
 Master Switch      : DISABLED (Default Safe-Off • /var/lib/axonwall/mcp-settings.json)
 Subsystem Coverage : Firewall + Ring-0 eBPF/BPF_TOKEN + KVM/LXC + K3s + OpenZFS NAS
 Active Leases      : 0 / 250 (table inet axonwall_mcp & XDP blocklists clean)
 Audit Hash Chain   : VERIFIED (/var/lib/axonwall/mcp-audit.jsonl)`;
         } else {
-          out = `Usage: axonwallctl <status | validate | diff | apply | confirm | rollback | kernel | ebpf | harvester | zbm | update | plugin | kubeconfig | mcp | cloudinit | config>`;
+          out = `Usage: eluvixctl <status | validate | diff | apply | confirm | rollback | kernel | ebpf | harvester | zbm | update | plugin | kubeconfig | mcp | cloudinit | config>`;
         }
         break;
 
@@ -176,9 +176,9 @@ Audit Hash Chain   : VERIFIED (/var/lib/axonwall/mcp-audit.jsonl)`;
 
       case 'axonwall':
         if (parts[1] === 'status') {
-          out = `[Axonwall System Report — ${RELEASE_TAG}]
+          out = `[EluvixOS System Report — ${RELEASE_TAG}]
 Appliance Hostname : axonwall-core
-OS Release         : Axonwall ${RELEASE_TAG} • Debian 13 (Trixie) Linux 6.12.10-amd64
+OS Release         : EluvixOS ${RELEASE_TAG} • Debian 13 (Trixie) Linux 6.12.10-amd64
 Web Management     : Listening on https://0.0.0.0:2966 [TLS 1.3]
 Data Plane Engine  : nftables 1.1.2 + XDP Fastpath + CO-RE BPF-LSM Guard
 Active Conntrack   : 2,419 / 2,000,000 states (0.12%)
@@ -213,7 +213,7 @@ Satellite Fleet    : 4 micro-edge nodes synchronized (v24)`;
       case 'cat':
         if (parts[1] === '/etc/issue') {
           out = `================================================================================
-Axonwall ${RELEASE_TAG} Appliance (Debian 13 Trixie)
+EluvixOS ${RELEASE_TAG} Appliance (Debian 13 Trixie)
 Web Console: https://192.168.100.1:2966
 Appliance Console: Login with administrator credentials
 ================================================================================`;
@@ -277,14 +277,14 @@ rtt min/avg/max/mdev = 3.980/4.040/4.120/0.052 ms`;
         <span className="text-[var(--theme-text-muted)] font-sans text-[11px]">Quick Commands:</span>
         {[
           'nft list ruleset',
-          'axonwallctl status',
-          'axonwallctl ebpf overview',
-          'axonwallctl harvester status',
+          'eluvixctl status',
+          'eluvixctl ebpf overview',
+          'eluvixctl harvester status',
           'axonwall-config',
           'axonwall-tui',
           'axonwall-hunt-rootkits',
-          'axonwallctl kubeconfig --vip',
-          'axonwallctl mcp status',
+          'eluvixctl kubeconfig --vip',
+          'eluvixctl mcp status',
         ].map((c) => (
           <button
             key={c}

@@ -109,14 +109,14 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     highlights: [
       'Instant import into Proxmox VE (qm importdisk) and libvirt/QEMU with VirtIO-SCSI, VirtIO-Net, and QEMU guest agent',
       'Background first-boot Slot-B synchronization establishes full A/B Dual-Root rollback parity without delaying first login',
-      'Zero-touch Cloud-Init reconciler (#cloud-config axonwall: including starter_packs:) + exportable seed ISOs via axonwallctl cloudinit export --iso',
+      'Zero-touch Cloud-Init reconciler (#cloud-config axonwall: including starter_packs:) + exportable seed ISOs via eluvixctl cloudinit export --iso',
     ],
   },
   {
     id: 'debian-deb',
     title: 'Standalone Debian / Ubuntu AMD64 Packages (.deb)',
     subtitle:
-      'Install Lean Core Axonwall on existing Debian 12/13 or Ubuntu 24.04 x86_64 hosts, or apply verified OTA ZBM, Btrfs + Snapper & A/B upgrades (companion axonwall-minimal, axonwall-vault & axonwall-k3s-storage .debs + axonwall-docs tarball also published)',
+      'Install Lean Core EluvixOS on existing Debian 12/13 or Ubuntu 24.04 x86_64 hosts, or apply verified OTA ZBM, Btrfs + Snapper & A/B upgrades (companion axonwall-minimal, axonwall-vault & axonwall-k3s-storage .debs + axonwall-docs tarball also published)',
     filename: `axonwall_${RELEASE_VERSION}_amd64.deb`,
     badge: 'DEBIAN 12/13 • UBUNTU 24.04',
     badgeColor: 'bg-[var(--theme-card)] text-[var(--theme-text)] border-[var(--theme-border)]',
@@ -126,8 +126,8 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     sigUrl: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`),
     highlights: [
       'Lean Router/NGFW Core (60 plugin manifests, 5 Curated Starter Packs & Air-Gapped Plugin Cache) + automatic v0.15.x upgrade preservation',
-      'Includes axonwalld, axonwall-controller, 29-tool mcp-ai-control, Next.js 16 axonwall-ui, axonwall-console, /bin/bash fallback & local POSIX UserManager',
-      'Used automatically by axonwall-update and axonwallctl update for RSA-4096 SHA-256 verified OTA upgrades across ZBM, Btrfs + Snapper & A/B slots',
+      'Includes eluvixd, axonwall-controller, 29-tool mcp-ai-control, Next.js 16 axonwall-ui, axonwall-console, /bin/bash fallback & local POSIX UserManager',
+      'Used automatically by axonwall-update and eluvixctl update for RSA-4096 SHA-256 verified OTA upgrades across ZBM, Btrfs + Snapper & A/B slots',
     ],
     extraAsset: {
       filename: `axonwall-docs-${RELEASE_VERSION}.tar.gz`,
@@ -174,7 +174,7 @@ export default function ReleasesPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-[var(--theme-text-muted)] leading-relaxed">
-            Every Axonwall release is built deterministically via GitHub Actions and published with 64-character SHA-256
+            Every EluvixOS release is built deterministically via GitHub Actions and published with 64-character SHA-256
             checksums and detached RSA-4096 SHA-256 cryptographic signatures (
             <code className="text-[var(--theme-text)] font-mono">.sha256.sig</code>) verified against{' '}
             <code className="text-[var(--theme-accent)] font-mono">/etc/axonwall/release-signing.pub</code>. Standard NGFW (Lean Core),
@@ -198,7 +198,7 @@ export default function ReleasesPage() {
               <ExternalLink className="w-4 h-4" /> View {RELEASE_TAG} on GitHub Releases
             </a>
             <a
-              href="https://github.com/axonwall/axonwall/releases/tag/rolling-latest"
+              href="https://github.com/Eluvixos/eluvixos/releases/tag/rolling-latest"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-card)] hover:bg-[var(--theme-card)] text-[var(--theme-text)] border border-[var(--theme-border)] transition flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
@@ -357,14 +357,14 @@ export default function ReleasesPage() {
               <span>1. Verify {RELEASE_TAG} SHA-256 &amp; RSA-4096 Signature</span>
             </div>
             <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-              Every {RELEASE_TAG} release artifact is signed with the Axonwall Release Signing Key. Verify both the SHA-256
+              Every {RELEASE_TAG} release artifact is signed with the EluvixOS Release Signing Key. Verify both the SHA-256
               digest and the detached RSA-4096 signature before flashing or booting:
             </p>
             <pre className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[11px] font-mono text-[var(--theme-text)] overflow-x-auto leading-relaxed">
 {`# Download ${RELEASE_TAG} ISO + checksum + detached signature
-curl -LO https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso
-curl -LO https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256
-curl -LO https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig
 
 # Verify SHA-256 checksum
 sha256sum -c axonwall-debian13-amd64.iso.sha256
@@ -396,8 +396,8 @@ qemu-system-x86_64 -enable-kvm -m 512M -smp 2 \\
 qm importdisk 9000 axonwall-debian13-amd64-cloud.qcow2 local-zfs
 
 # Install via official GPG-signed APT repository (Suites: trixie | rolling)
-curl -fsSL https://apt.axonwall.com/axonwall-archive-keyring.gpg | sudo tee /usr/share/keyrings/axonwall-archive-keyring.gpg >/dev/null
-curl -fsSL https://apt.axonwall.com/axonwall.sources | sudo tee /etc/apt/sources.list.d/axonwall.sources >/dev/null
+curl -fsSL https://apt.eluvix.com/axonwall-archive-keyring.gpg | sudo tee /usr/share/keyrings/axonwall-archive-keyring.gpg >/dev/null
+curl -fsSL https://apt.eluvix.com/axonwall.sources | sudo tee /etc/apt/sources.list.d/axonwall.sources >/dev/null
 sudo apt-get update && sudo apt-get install -y axonwall`}
             </pre>
           </div>
@@ -407,7 +407,7 @@ sudo apt-get update && sudo apt-get install -y axonwall`}
         <section className="space-y-8">
           <div className="border-b border-[var(--theme-border)] pb-4">
             <span className="text-xs font-semibold text-[var(--theme-accent)] uppercase tracking-wider">Release History</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] mt-1">What&apos;s New in Axonwall</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] mt-1">What&apos;s New in EluvixOS</h2>
           </div>
 
           <div className="space-y-6">
@@ -452,7 +452,7 @@ sudo apt-get update && sudo apt-get install -y axonwall`}
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <Logo size="sm" variant="icon" />
-            <span className="font-bold text-[var(--theme-text)] text-sm">Axonwall</span>
+            <span className="font-bold text-[var(--theme-text)] text-sm">EluvixOS</span>
             <span>— Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM &amp; Autonomous AI SOC.</span>
           </div>
           <div className="flex flex-wrap items-center gap-6">
@@ -460,7 +460,7 @@ sudo apt-get update && sudo apt-get install -y axonwall`}
             <Link href="/docs" className="hover:text-[var(--theme-text)] transition">Docs</Link>
             <Link href="/architecture" className="hover:text-[var(--theme-text)] transition">Architecture</Link>
             <Link href="/demo/" className="hover:text-[var(--theme-text)] transition">Live Demo</Link>
-            <a href="https://github.com/axonwall/axonwall/releases" className="hover:text-[var(--theme-text)] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]">
+            <a href="https://github.com/Eluvixos/eluvixos/releases" className="hover:text-[var(--theme-text)] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]">
               GitHub Releases
             </a>
           </div>

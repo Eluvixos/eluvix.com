@@ -150,7 +150,7 @@ export function DemoShell() {
           <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
           <span className="font-semibold text-[var(--theme-accent)]">LIVE INTERACTIVE SANDBOX</span>
           <span className="text-[var(--theme-text-muted)]">•</span>
-          <span className="hidden sm:inline">Simulated Axonwall {RELEASE_TAG} Appliance</span>
+          <span className="hidden sm:inline">Simulated EluvixOS {RELEASE_TAG} Appliance</span>
           <span className="text-[var(--theme-text-muted)] hidden sm:inline">•</span>
           <span className="font-mono text-[var(--theme-text-muted)]">Web Console Port 2966</span>
         </div>

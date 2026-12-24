@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import {
   BUILTIN_THEMES,
-  AxonwallTheme,
+  EluvixOSTheme,
   applyTheme,
   getStoredThemeId,
   getStoredCustomThemes,
@@ -39,7 +39,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   const [activeTab, setActiveTab] = useState<'presets' | 'custom' | 'import'>('presets');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeThemeId, setActiveThemeId] = useState<string>(DEFAULT_THEME_ID);
-  const [customThemes, setCustomThemes] = useState<AxonwallTheme[]>([]);
+  const [customThemes, setCustomThemes] = useState<EluvixOSTheme[]>([]);
   const [remoteUrl, setRemoteUrl] = useState('');
   const [remoteLoading, setRemoteLoading] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
@@ -135,7 +135,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
 
   const activeTheme = getThemeById(activeThemeId, customThemes);
 
-  const handleSelectTheme = (theme: AxonwallTheme) => {
+  const handleSelectTheme = (theme: EluvixOSTheme) => {
     setActiveThemeId(theme.id);
     applyTheme(theme);
     setTunedColors({
@@ -158,7 +158,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         const imported = importThemeFromJSON(content);
         const importedList = Array.isArray(imported) ? imported : [imported];
 
-        let updatedList: AxonwallTheme[] = [];
+        let updatedList: EluvixOSTheme[] = [];
         for (const t of importedList) {
           updatedList = saveCustomTheme(t);
         }
@@ -191,7 +191,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     setFeedbackMessage(null);
     try {
       const themes = await fetchThemesFromRemote(remoteUrl);
-      let updatedList: AxonwallTheme[] = [];
+      let updatedList: EluvixOSTheme[] = [];
       for (const t of themes) {
         updatedList = saveCustomTheme(t);
       }
@@ -217,7 +217,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   const handleSaveTunedTheme = () => {
     const name = customThemeName.trim() || `Custom ${activeTheme.name}`;
     const id = `custom-${Date.now()}`;
-    const newTheme: AxonwallTheme = {
+    const newTheme: EluvixOSTheme = {
       id,
       name,
       description: 'User-customized color palette',
@@ -263,7 +263,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
 
   const categories = [
     { id: 'all', label: 'All Themes' },
-    { id: 'axonwall', label: 'Axonwall' },
+    { id: 'axonwall', label: 'EluvixOS' },
     { id: 'solarized', label: 'Solarized' },
     { id: 'gruvbox', label: 'Gruvbox' },
     { id: 'catppuccin', label: 'Catppuccin' },

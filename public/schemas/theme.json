@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://axonwall.com/schemas/theme.json",
-  "title": "AxonwallTheme",
-  "description": "Schema for a single Axonwall & Winnegans Universal Theme Engine palette definition.",
+  "$id": "https://eluvix.com/schemas/theme.json",
+  "title": "EluvixOSTheme",
+  "description": "Schema for a single EluvixOS & Winnegans Universal Theme Engine palette definition.",
   "type": "object",
   "required": ["name", "colors"],
   "additionalProperties": false,
@@ -64,7 +64,7 @@
     },
     "colors": {
       "type": "object",
-      "description": "CSS color tokens injected into the Axonwall Web Console and documentation site.",
+      "description": "CSS color tokens injected into the EluvixOS Web Console and documentation site.",
       "required": ["bg", "text", "cardBg", "border", "accent"],
       "additionalProperties": false,
       "properties": {

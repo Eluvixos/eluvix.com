@@ -3,11 +3,11 @@ import './globals.css';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
-  title: 'Axonwall | Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC',
+  title: 'EluvixOS | Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC',
   description:
-    `Axonwall ${RELEASE_TAG}: Lean Router/NGFW Core Linux 6.12 LTS Firewall with 60 modular plugins & 5 Curated Starter Packs, multi-core nftables, Custom Hardened Kernels, CO-RE BPF-LSM Ring-0 exploit guard, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, 2-Host HA, OpenZFS NAS, K3s + Browser K9s, KVM/LXC, Vigilante Autonomous SOC, On-Demand AI Copilot, Offline Docs & Guardrailed MCP AI.`,
+    `EluvixOS ${RELEASE_TAG}: Lean Router/NGFW Core Linux 6.12 LTS Firewall with 60 modular plugins & 5 Curated Starter Packs, multi-core nftables, Custom Hardened Kernels, CO-RE BPF-LSM Ring-0 exploit guard, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, 2-Host HA, OpenZFS NAS, K3s + Browser K9s, KVM/LXC, Vigilante Autonomous SOC, On-Demand AI Copilot, Offline Docs & Guardrailed MCP AI.`,
   keywords: [
-    'Axonwall',
+    'EluvixOS',
     'Linux firewall',
     'nftables',
     'OPNsense alternative',
@@ -25,21 +25,21 @@ export const metadata: Metadata = {
     'MCP security AI',
     'Vigilante SOC',
   ],
-  authors: [{ name: 'Axonwall Core Team' }],
-  metadataBase: new URL('https://axonwall.com'),
+  authors: [{ name: 'Eluvix & EluvixOS Team' }],
+  metadataBase: new URL('https://eluvix.com'),
   openGraph: {
-    title: `Axonwall ${RELEASE_TAG} | Sovereign Linux NGFW, ZFS/Btrfs NAS, K3s, KVM & AI SOC`,
+    title: `EluvixOS ${RELEASE_TAG} | Sovereign Linux NGFW, ZFS/Btrfs NAS, K3s, KVM & AI SOC`,
     description:
       'Replace legacy BSD firewalls. Lean Router/NGFW Core (60 modular plugins & 5 Starter Packs), line-rate Linux nftables, 60s commit-confirm rollback, ZFSBootMenu, Btrfs + Snapper & A/B Dual-Root, Minimal Edition, CO-RE BPF-LSM Ring-0 defense, Post-Quantum Rosenpass VPN, and 5 modular converged roles.',
-    url: 'https://axonwall.com',
-    siteName: 'Axonwall',
+    url: 'https://eluvix.com',
+    siteName: 'EluvixOS',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: `Axonwall ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
+        alt: `EluvixOS ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
       },
     ],
     locale: 'en_US',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Axonwall ${RELEASE_TAG} | Sovereign Linux NGFW & Converged Security OS`,
+    title: `EluvixOS ${RELEASE_TAG} | Sovereign Linux NGFW & Converged Security OS`,
     description:
       'Wire-speed Linux nftables, CO-RE BPF-LSM Ring-0 defense, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, Browser K9s, 2-Host HA, KVM/LXC, K3s, and Guardrailed MCP AI.',
     images: [
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `Axonwall ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
+        alt: `EluvixOS ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
       },
     ],
   },

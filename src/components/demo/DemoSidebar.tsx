@@ -133,7 +133,7 @@ export function DemoSidebar({
           <Logo className="w-8 h-8" />
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-sm tracking-tight text-[var(--theme-text)]">Axonwall</span>
+              <span className="font-bold text-sm tracking-tight text-[var(--theme-text)]">EluvixOS</span>
               <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]">
                 SANDBOX
               </span>

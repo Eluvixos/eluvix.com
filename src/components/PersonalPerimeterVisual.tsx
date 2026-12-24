@@ -129,10 +129,10 @@ export const PersonalPerimeterVisual: React.FC = () => {
             )}
           </div>
 
-          {/* Center Column: The Axonwall Fortress Gate */}
+          {/* Center Column: The EluvixOS Fortress Gate */}
           <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-[var(--theme-card)] border-2 border-[var(--theme-accent)]/50 shadow-2xl shadow-black/50 relative text-center space-y-4">
             <div className="absolute -top-3 px-3 py-0.5 rounded-full bg-[var(--theme-accent)] text-[var(--theme-bg)] font-mono text-[10px] font-extrabold uppercase tracking-wider">
-              Axonwall Sentry Gate
+              EluvixOS Sentry Gate
             </div>
 
             <div className="w-16 h-16 rounded-2xl bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 flex items-center justify-center text-[var(--theme-accent-hover)] shadow-lg shadow-[var(--theme-accent)]/20">

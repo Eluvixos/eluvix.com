@@ -83,7 +83,7 @@ export const CostSavingsCalculator: React.FC = () => {
           How Much Are You Burning on Firewalls?
         </h2>
         <p className="text-sm sm:text-base text-[var(--theme-text-muted)] leading-relaxed">
-          Big Tech firewall vendors trap you in recurring renewal cycles, charge artificial fees per VPN user, and brick working hardware with artificial End-of-Life deadlines. Axonwall liberates your budget.
+          Big Tech firewall vendors trap you in recurring renewal cycles, charge artificial fees per VPN user, and brick working hardware with artificial End-of-Life deadlines. EluvixOS liberates your budget.
         </p>
       </div>
 
@@ -178,7 +178,7 @@ export const CostSavingsCalculator: React.FC = () => {
         {/* Big Savings Highlight */}
         <div className="relative z-10 my-8 p-6 rounded-2xl bg-gradient-to-r from-[var(--theme-accent)]/15 via-[var(--theme-card)] to-[var(--theme-ring)]/15 border border-[var(--theme-accent)]/40 text-center space-y-2">
           <div className="text-xs uppercase font-mono tracking-wider text-[var(--theme-accent-hover)] font-semibold">
-            Estimated {years}-Year Total Savings with Axonwall
+            Estimated {years}-Year Total Savings with EluvixOS
           </div>
           <div className="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[var(--theme-accent-hover)] via-[var(--theme-accent)] to-[var(--theme-ring)] font-mono">
             ${netSavings.toLocaleString()}
@@ -230,12 +230,12 @@ export const CostSavingsCalculator: React.FC = () => {
             </ul>
           </div>
 
-          {/* Axonwall Column */}
+          {/* EluvixOS Column */}
           <div className="p-6 rounded-2xl bg-[var(--theme-card)]/90 border-2 border-[var(--theme-accent)]/50 shadow-xl shadow-black/30 space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-mono uppercase text-[var(--theme-accent-hover)] font-bold">Axonwall Model</span>
-                <h3 className="text-lg font-bold text-[var(--theme-text)]">Axonwall Linux & nftables</h3>
+                <span className="text-[11px] font-mono uppercase text-[var(--theme-accent-hover)] font-bold">EluvixOS Model</span>
+                <h3 className="text-lg font-bold text-[var(--theme-text)]">EluvixOS Linux & nftables</h3>
               </div>
               <div className="text-2xl font-bold font-mono text-[var(--theme-accent-hover)]">
                 ${axonwallTotal.toLocaleString()}
@@ -283,7 +283,7 @@ export const CostSavingsCalculator: React.FC = () => {
             </div>
           </div>
           <a
-            href="https://github.com/axonwall/axonwall/releases"
+            href="https://github.com/Eluvixos/eluvixos/releases"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] font-semibold transition shrink-0"
           >
             Start Saving Today <ArrowRight className="w-3.5 h-3.5" />
