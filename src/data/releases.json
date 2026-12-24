@@ -1,10 +1,20 @@
 [
   {
+    "version": "0.28.1",
+    "date": "2026-12-24",
+    "tag": "Feature Release",
+    "highlights": [
+      "Dual-Protocol Proxmox Backup Vault: unversioned --pbs-bucket S3 support with scoped pbs-s3-writer credentials, embedded Proxmox Backup Server (:8007) on dedicated ZFS dataset vaultdata/pbs with append-only pve-writer@pbs!ingest token, and daily ZFS WORM snapshot holds (axonwall-vault-zfs-hold.timer).",
+      "EluvixOS Packaging & Release Pipeline Fixes: aligned .deb, ISO, Alpine, Docker, and offline docs bundle builders to apps/eluvixos/.next/standalone and eluvix.com, bundled eluvixctl/eluvixos-tui runtime modules and eluvixos-archive-keyring.gpg, and restored 71/71 D-M9 .deb build checks.",
+      "First Signed EluvixOS APT Release: publishes signed per-edition .deb packages for apt.eluvix.com."
+    ]
+  },
+  {
     "version": "0.28.0",
     "date": "2026-12-24",
     "tag": "Inaugural Split Release",
     "highlights": [
-      "Unified Eluvix & EluvixOS Ecosystem: sovereign multimodal AI router (Eluvixrouter/eluvix) paired with EluvixOS (Eluvixos/eluvixos) \u2014 ZFS/Btrfs storage, K3s, OpenLDAP, HAProxy Edge TLS, and modular plugins.",
+      "Unified Eluvix & EluvixOS Ecosystem: sovereign multimodal AI router (Eluvixrouter/eluvix) paired with EluvixOS (Eluvixos/eluvixos) — ZFS/Btrfs storage, K3s, OpenLDAP, HAProxy Edge TLS, and modular plugins.",
       "Axonwall Studio & Standalone UKI API v1: build and manage Zero-Shell Axonwall Edge UKIs over the mTLS OpenAPI v1 (/api/v1/*) with live configurator UI, CLI (eluvixctl uki), and opt-in eBPF threat harvester.",
       "Zero-Downtime Migration from Axonwall Host OS: eluvixctl migrate-from-axonwall [--dry-run], dual ELUVIXOS_*/AXONWALL_* env vars, automatic /etc/axonwall fallback, systemd Alias= units, and axonwallctl compatibility symlink.",
       "Dedicated EluvixOS Companion Repositories: Eluvixos/plugins, Eluvixos/charts (oci://ghcr.io/eluvixos/charts), Eluvixos/example_plugins, Eluvixos/apt (apt.eluvix.com), Eluvixos/docs (docs.eluvix.com), and Eluvixos/spec."
