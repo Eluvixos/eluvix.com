@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.29.0",
+    "date": "2026-12-24",
+    "tag": "Feature Release",
+    "highlights": [
+      "Myelin v0.1.0 Provisioner & Official ImageManifests: pinned static myelin-linux-amd64 (SHA-256 verified) into .deb, Debian ISO, and Alpine ISO builders alongside official eluvixos-server and eluvixos-vault ImageManifests (/etc/eluvixos/myelin/).",
+      "Eluvix Appliance Workflow Naming: renamed ISO release workflow to Build Eluvix Appliance ISOs and core daemon build step to Compile Eluvixd Core Daemon.",
+      "Automated APT Publishing: wired AXONWALL_APT_DISPATCH_TOKEN so every tagged and rolling release immediately dispatches Eluvixos/apt for apt.eluvix.com."
+    ]
+  },
+  {
     "version": "0.28.2",
     "date": "2026-12-24",
     "tag": "Patch Release",
