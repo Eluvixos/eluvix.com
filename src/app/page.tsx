@@ -1083,19 +1083,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition text-center flex items-center justify-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5" /> axonwall-debian13-amd64.iso
+                  <Download className="w-3.5 h-3.5" /> eluvixos-debian13-amd64.iso
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30"
                 >
                   .sig
@@ -1164,19 +1164,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64-cloud.qcow2`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-[var(--theme-text)] transition text-center flex items-center justify-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5" /> axonwall-debian13-amd64-cloud.qcow2
+                  <Download className="w-3.5 h-3.5" /> eluvixos-debian13-amd64-cloud.qcow2
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64-cloud.qcow2.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64-cloud.qcow2.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64-cloud.qcow2.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-purple-300 border border-purple-500/30"
                 >
                   .sig
@@ -1196,8 +1196,8 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-[var(--theme-text)]">Standalone AMD64 Package (.deb)</h3>
                 <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
                   Install the Lean Router/NGFW Core daemon, controller, Web UI, Neovim TUI, and{' '}
-                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 64 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
-                  <code className="text-[var(--theme-text)]">axonwall-vault</code>, <code className="text-[var(--theme-text)]">axonwall-k3s-storage</code>, and <code className="text-[var(--theme-text)]">axonwall-docs</code> assets also published).
+                  <code className="text-[var(--theme-text)]">axonwall-opshell</code>—plus on-demand access to all 64 plugins &amp; Starter Packs (companion <code className="text-[var(--theme-text)]">eluvixos-minimal</code>,{' '}
+                  <code className="text-[var(--theme-text)]">eluvixos-vault</code>, <code className="text-[var(--theme-text)]">eluvixos-beaver</code>, <code className="text-[var(--theme-text)]">eluvixos-k3s-storage</code>, and <code className="text-[var(--theme-text)]">eluvixos-docs</code> assets also published).
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">
                   APT Repo: <a href="https://apt.eluvix.com" className="text-[var(--theme-accent-hover)] hover:underline">apt.eluvix.com</a> (<code className="text-[var(--theme-text)]">trixie</code> / <code className="text-[var(--theme-text)]">rolling</code>) · SHA-256 &amp; RSA-4096 signatures in {RELEASE_TAG}
@@ -1205,19 +1205,19 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos_${RELEASE_VERSION}_amd64.deb`}
                   className="flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold bg-[var(--theme-border)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)] transition text-center flex items-center justify-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" /> axonwall_{RELEASE_VERSION}_amd64.deb
+                  <Download className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" /> eluvixos_{RELEASE_VERSION}_amd64.deb
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos_${RELEASE_VERSION}_amd64.deb.sha256`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] border border-[var(--theme-border)]"
                 >
                   .sha256
                 </a>
                 <a
-                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`}
+                  href={`https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos_${RELEASE_VERSION}_amd64.deb.sha256.sig`}
                   className="py-2.5 px-2.5 rounded-lg text-[11px] font-mono bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30"
                 >
                   .sig

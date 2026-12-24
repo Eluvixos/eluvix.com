@@ -55,14 +55,14 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     title: 'Unified Bare-Metal NGFW + Minimal + Vault + K3s Storage ISO (Debian 13)',
     subtitle:
       'Bootable UEFI/BIOS Live/Installer ISO for bare-metal x86_64 servers, routers, and mini-PCs — select Standard NGFW, Minimal Reduced Attack Surface, Immutable Vault S3, or Barebones K3s + Storage Edition at boot or in the TUI installer',
-    filename: 'axonwall-debian13-amd64.iso',
+    filename: 'eluvixos-debian13-amd64.iso',
     size: '~1.9 GiB',
     badge: 'RECOMMENDED • NGFW + MINIMAL + VAULT + K3S',
     badgeColor: 'bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] text-[var(--theme-accent)] border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]',
     icon: HardDrive,
-    downloadUrl: releaseAssetUrl('axonwall-debian13-amd64.iso'),
-    sha256Url: releaseAssetUrl('axonwall-debian13-amd64.iso.sha256'),
-    sigUrl: releaseAssetUrl('axonwall-debian13-amd64.iso.sha256.sig'),
+    downloadUrl: releaseAssetUrl('eluvixos-debian13-amd64.iso'),
+    sha256Url: releaseAssetUrl('eluvixos-debian13-amd64.iso.sha256'),
+    sigUrl: releaseAssetUrl('eluvixos-debian13-amd64.iso.sha256.sig'),
     highlights: [
       'Lean Router/NGFW Core defaults (core-firewall active; 5 Starter Packs via [P] -> starter-packs.seed) + Quad-edition GRUB/ISOLINUX & 5-step TUI (axonwall, minimal, vault, k3s-storage)',
       'Edge-to-Central-Analytics Telemetry Offload (Prometheus Remote-Write, VictoriaLogs NDJSON/gzip & IPFIX PEN 62999), K3s Analytics Stack (axonwall-analytics Helm chart), and Hardened WAN Headscale Invites with Port Knocking',
@@ -97,15 +97,15 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     title: 'Cloud & Hypervisor QCOW2 Appliance Image',
     subtitle:
       'Cloud-Init ready disk image for KVM/QEMU, Proxmox VE, OpenStack, Hetzner, AWS, and GCP with background Slot-B first-boot sync',
-    filename: 'axonwall-debian13-amd64-cloud.qcow2',
+    filename: 'eluvixos-debian13-amd64-cloud.qcow2',
     badge: 'KVM • PROXMOX VE • OPENSTACK',
     badgeColor: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
     icon: Cloud,
-    downloadUrl: releaseAssetUrl('axonwall-debian13-amd64-cloud.qcow2'),
+    downloadUrl: releaseAssetUrl('eluvixos-debian13-amd64-cloud.qcow2'),
     sha256Url:
-      releaseAssetUrl('axonwall-debian13-amd64-cloud.qcow2.sha256'),
+      releaseAssetUrl('eluvixos-debian13-amd64-cloud.qcow2.sha256'),
     sigUrl:
-      releaseAssetUrl('axonwall-debian13-amd64-cloud.qcow2.sha256.sig'),
+      releaseAssetUrl('eluvixos-debian13-amd64-cloud.qcow2.sha256.sig'),
     highlights: [
       'Instant import into Proxmox VE (qm importdisk) and libvirt/QEMU with VirtIO-SCSI, VirtIO-Net, and QEMU guest agent',
       'Background first-boot Slot-B synchronization establishes full A/B Dual-Root rollback parity without delaying first login',
@@ -116,24 +116,24 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     id: 'debian-deb',
     title: 'Standalone Debian / Ubuntu AMD64 Packages (.deb)',
     subtitle:
-      'Install Lean Core EluvixOS on existing Debian 12/13 or Ubuntu 24.04 x86_64 hosts, or apply verified OTA ZBM, Btrfs + Snapper & A/B upgrades (companion axonwall-minimal, axonwall-vault & axonwall-k3s-storage .debs + axonwall-docs tarball also published)',
-    filename: `axonwall_${RELEASE_VERSION}_amd64.deb`,
+      'Install Lean Core EluvixOS on existing Debian 12/13 or Ubuntu 24.04 x86_64 hosts, or apply verified OTA ZBM, Btrfs + Snapper & A/B upgrades (companion eluvixos-minimal, eluvixos-vault, eluvixos-beaver & eluvixos-k3s-storage .debs + eluvixos-docs tarball also published)',
+    filename: `eluvixos_${RELEASE_VERSION}_amd64.deb`,
     badge: 'DEBIAN 12/13 • UBUNTU 24.04',
     badgeColor: 'bg-[var(--theme-card)] text-[var(--theme-text)] border-[var(--theme-border)]',
     icon: Server,
-    downloadUrl: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb`),
-    sha256Url: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256`),
-    sigUrl: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256.sig`),
+    downloadUrl: releaseAssetUrl(`eluvixos_${RELEASE_VERSION}_amd64.deb`),
+    sha256Url: releaseAssetUrl(`eluvixos_${RELEASE_VERSION}_amd64.deb.sha256`),
+    sigUrl: releaseAssetUrl(`eluvixos_${RELEASE_VERSION}_amd64.deb.sha256.sig`),
     highlights: [
       'Lean Router/NGFW Core (60 plugin manifests, 5 Curated Starter Packs & Air-Gapped Plugin Cache) + automatic v0.15.x upgrade preservation',
       'Includes eluvixd, axonwall-controller, 29-tool mcp-ai-control, Next.js 16 axonwall-ui, axonwall-console, /bin/bash fallback & local POSIX UserManager',
       'Used automatically by axonwall-update and eluvixctl update for RSA-4096 SHA-256 verified OTA upgrades across ZBM, Btrfs + Snapper & A/B slots',
     ],
     extraAsset: {
-      filename: `axonwall-docs-${RELEASE_VERSION}.tar.gz`,
+      filename: `eluvixos-docs-${RELEASE_VERSION}.tar.gz`,
       size: '~1.1 MB offline docs-portal bundle',
       downloadUrl:
-        releaseAssetUrl(`axonwall-docs-${RELEASE_VERSION}.tar.gz`),
+        releaseAssetUrl(`eluvixos-docs-${RELEASE_VERSION}.tar.gz`),
     },
   },
 ];
@@ -362,18 +362,18 @@ export default function ReleasesPage() {
             </p>
             <pre className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[11px] font-mono text-[var(--theme-text)] overflow-x-auto leading-relaxed">
 {`# Download ${RELEASE_TAG} ISO + checksum + detached signature
-curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso
-curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256
-curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256.sig
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso.sha256
+curl -LO https://github.com/Eluvixos/eluvixos/releases/download/${RELEASE_TAG}/eluvixos-debian13-amd64.iso.sha256.sig
 
 # Verify SHA-256 checksum
-sha256sum -c axonwall-debian13-amd64.iso.sha256
+sha256sum -c eluvixos-debian13-amd64.iso.sha256
 
 # Verify detached RSA-4096 SHA-256 signature (.sha256.sig)
 openssl dgst -sha256 \\
-  -verify /etc/axonwall/release-signing.pub \\
-  -signature axonwall-debian13-amd64.iso.sha256.sig \\
-  axonwall-debian13-amd64.iso.sha256`}
+  -verify /etc/eluvixos/release-signing.pub \\
+  -signature eluvixos-debian13-amd64.iso.sha256.sig \\
+  eluvixos-debian13-amd64.iso.sha256`}
             </pre>
           </div>
 
@@ -393,12 +393,12 @@ qemu-system-x86_64 -enable-kvm -m 512M -smp 2 \\
   -device i6300esb -watchdog-action reset -nographic
 
 # Import Cloud QCOW2 into Proxmox VE (Slot-B syncs on first boot)
-qm importdisk 9000 axonwall-debian13-amd64-cloud.qcow2 local-zfs
+qm importdisk 9000 eluvixos-debian13-amd64-cloud.qcow2 local-zfs
 
 # Install via official GPG-signed APT repository (Suites: trixie | rolling)
-curl -fsSL https://apt.eluvix.com/axonwall-archive-keyring.gpg | sudo tee /usr/share/keyrings/axonwall-archive-keyring.gpg >/dev/null
-curl -fsSL https://apt.eluvix.com/axonwall.sources | sudo tee /etc/apt/sources.list.d/axonwall.sources >/dev/null
-sudo apt-get update && sudo apt-get install -y axonwall`}
+curl -fsSL https://apt.eluvix.com/eluvixos-archive-keyring.gpg | sudo tee /usr/share/keyrings/eluvixos-archive-keyring.gpg >/dev/null
+curl -fsSL https://apt.eluvix.com/eluvixos.sources | sudo tee /etc/apt/sources.list.d/eluvixos.sources >/dev/null
+sudo apt-get update && sudo apt-get install -y eluvixos`}
             </pre>
           </div>
         </section>
