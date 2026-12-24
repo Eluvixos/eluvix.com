@@ -107,7 +107,7 @@ export function DocsLayoutShell({
             Releases
           </Link>
           <a
-            href="https://github.com/axonwall/axonwall"
+            href="https://github.com/Eluvixos/eluvixos"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] hover:border-[var(--theme-border)]"
