@@ -3,43 +3,43 @@ import './globals.css';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
-  title: 'EluvixOS | Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC',
+  title: 'Eluvix | Sovereign Personal AI, AI Router & EluvixOS Appliance',
   description:
-    `EluvixOS ${RELEASE_TAG}: Lean Router/NGFW Core Linux 6.12 LTS Firewall with 60 modular plugins & 5 Curated Starter Packs, multi-core nftables, Custom Hardened Kernels, CO-RE BPF-LSM Ring-0 exploit guard, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, 2-Host HA, OpenZFS NAS, K3s + Browser K9s, KVM/LXC, Vigilante Autonomous SOC, On-Demand AI Copilot, Offline Docs & Guardrailed MCP AI.`,
+    `Eluvix Sovereign Stack (${RELEASE_TAG}): Eluvix Personal & Executive AI (/eluvix), Eluvix Router L7 AI Gateway & Visual Node Routing Editor (/router), and EluvixOS Linux 6.12 LTS converged security appliance (/os) — paired with Axonwall UEFI UKI firewalls and Billama 4.1 billing.`,
   keywords: [
+    'Eluvix',
+    'Eluvix Router',
     'EluvixOS',
+    'sovereign AI',
+    'personal AI secretary',
+    'Switchyard AI router',
     'Linux firewall',
     'nftables',
-    'OPNsense alternative',
-    'pfSense alternative',
     'open source NGFW',
     'ZFSBootMenu',
     'Btrfs Snapper',
     'OpenZFS NAS',
-    'WireGuard',
-    'Rosenpass post-quantum VPN',
-    'BPF-LSM',
-    'Coroot eBPF',
     'K3s',
     'KVM hypervisor',
     'MCP security AI',
-    'Vigilante SOC',
+    'Axonwall',
+    'Billama',
   ],
-  authors: [{ name: 'Eluvix & EluvixOS Team' }],
+  authors: [{ name: 'Eluvix Team' }],
   metadataBase: new URL('https://eluvix.com'),
   openGraph: {
-    title: `EluvixOS ${RELEASE_TAG} | Sovereign Linux NGFW, ZFS/Btrfs NAS, K3s, KVM & AI SOC`,
+    title: `Eluvix | Sovereign Personal AI, AI Router & EluvixOS`,
     description:
-      'Replace legacy BSD firewalls. Lean Router/NGFW Core (60 modular plugins & 5 Starter Packs), line-rate Linux nftables, 60s commit-confirm rollback, ZFSBootMenu, Btrfs + Snapper & A/B Dual-Root, Minimal Edition, CO-RE BPF-LSM Ring-0 defense, Post-Quantum Rosenpass VPN, and 5 modular converged roles.',
+      'One sovereign stack: Eluvix Personal AI (local-first executive assistant), Eluvix Router (Switchyard L7 gateway & DLP), and EluvixOS (Linux 6.12 LTS NGFW, OpenZFS NAS, K3s, KVM & AI SOC).',
     url: 'https://eluvix.com',
-    siteName: 'EluvixOS',
+    siteName: 'Eluvix',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: `EluvixOS ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
+        alt: 'Eluvix — Sovereign Personal AI, AI Router & EluvixOS Appliance',
       },
     ],
     locale: 'en_US',
@@ -47,15 +47,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `EluvixOS ${RELEASE_TAG} | Sovereign Linux NGFW & Converged Security OS`,
+    title: 'Eluvix | Sovereign Personal AI, AI Router & EluvixOS',
     description:
-      'Wire-speed Linux nftables, CO-RE BPF-LSM Ring-0 defense, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, Browser K9s, 2-Host HA, KVM/LXC, K3s, and Guardrailed MCP AI.',
+      'Local-first Personal AI (/eluvix), Sovereign AI Router (/router), and Linux 6.12 LTS Converged Security OS (/os).',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `EluvixOS ${RELEASE_TAG} — Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC`,
+        alt: 'Eluvix — Sovereign Personal AI, AI Router & EluvixOS Appliance',
       },
     ],
   },
