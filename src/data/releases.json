@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.31.1",
+    "date": "2026-12-25",
+    "tag": "Patch Release",
+    "highlights": [
+      "Complete EluvixOS rebrand across README, docs, eluvix.com, live installer, firstboot, Web Console, CLI/TUI, MCP, daemon, and packaging (preserving Axonwall strictly for the Zero-Shell UEFI UKI and pure-Go dataplane)"
+    ]
+  },
+  {
     "version": "0.31.0",
     "date": "2026-12-25",
     "tag": "Feature Release",
