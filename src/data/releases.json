@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.31.0",
+    "date": "2026-12-25",
+    "tag": "Feature Release",
+    "highlights": [
+      "Security audit run 1 remediation across eluvixd, controller, web UI, UKI satellite, packaging, and Helm charts",
+      "Complete EluvixOS installer, boot menu, service, and UI rebranding plus idempotent Axonwall-to-EluvixOS migration bridge",
+      "Hosted Edge UKI cold-boot reliability: automatic haRestartPolicy=always normalization and virsh autostart --disable to prevent tmpfs boot-asset races",
+      "Fixed 90-184% axonwalld idle CPU loop by caching SHA-256 digests of large bundled binaries (k3s) with Stat_t TOCTOU verification",
+      "Fixed ApplyBundle s.mu deadlock in schedulePostApplyForwardingProbe and isolated netns resolv.conf for forwarding probes under Tailscale",
+      "Clean Btrfs and fresh-install defaults: omit OpenEBS ZFS manifest when OpenEBS is disabled, disable conflicting clamav-freshclam-once/named units, and bound k3s TimeoutStopSec"
+    ]
+  },
+  {
     "version": "0.30.0",
     "date": "2026-12-24",
     "tag": "Feature Release",
