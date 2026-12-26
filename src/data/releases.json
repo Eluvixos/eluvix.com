@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.33.0",
+    "date": "2026-12-26",
+    "tag": "Feature Release",
+    "highlights": [
+      "Large-disk (>=128 GiB) ZFS+ZBM and Btrfs+Snapper guided split defaults (EFI + 4-16G swap + 64G system root + remainder ZFS tank)",
+      "Interactive Partition Table Editor in the live TUI installer (resize, add/delete, edit FS/label/mount, reorder, and switch remainder/tank type)",
+      "Debian and Alpine axonwall-install parity for CUSTOM_PARTITION_SPEC, swap/cryptswap, and split tail tank creation"
+    ]
+  },
+  {
     "version": "0.32.0",
     "date": "2026-12-25",
     "tag": "Feature Release",
