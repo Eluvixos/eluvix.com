@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.32.0",
+    "date": "2026-12-25",
+    "tag": "Feature Release",
+    "highlights": [
+      "Merged all 22 open Dependabot updates across npm, Go, Docker, Docker Compose, Helm, and GitHub Actions (including @xyflow/react 13.1.0 migration, js-yaml 5.6.1, lucide-react 1.94.0, age-encryption 0.4.0, ws 8.23.4, clickhouse-go/v2 2.53.0, and x/crypto 0.62.0)"
+    ]
+  },
+  {
     "version": "0.31.1",
     "date": "2026-12-25",
     "tag": "Patch Release",
