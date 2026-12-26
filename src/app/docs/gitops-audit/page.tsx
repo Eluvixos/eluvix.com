@@ -1,5 +1,5 @@
 // Renderer for a docs guide: the MDX lives in the docs submodule
-// (axonwall/docs, src/content/docs/). This page only wires the MDX into
+// (eluvix.com/docs, src/content/docs/). This page only wires the MDX into
 // the site shell with the guide's metadata. Do not hand-edit the
 // metadata here — edit the guide in the docs repo.
 import type { Metadata } from 'next';
@@ -8,8 +8,8 @@ import { RELEASE_TAG } from '@/lib/release';
 import Guide from '@docs/content/docs/gitops-audit.mdx';
 
 export const metadata: Metadata = {
-  title: 'GitOps Configuration Versioning & Etckeeper /etc Audit | Axonwall Documentation',
-  description: `Git-backed declarative YAML configuration versioning (/var/lib/axonwall/gitops), unified diff inspection, 1-click rollback, and Etckeeper /etc host configuration auditing (etckeeper-audit plugin) in Axonwall ${RELEASE_TAG}.`,
+  title: 'GitOps Configuration Versioning & Etckeeper /etc Audit | EluvixOS Documentation',
+  description: `Git-backed declarative YAML configuration versioning (/var/lib/axonwall/gitops), unified diff inspection, 1-click rollback, and Etckeeper /etc host configuration auditing (etckeeper-audit plugin) in EluvixOS ${RELEASE_TAG}.`,
   alternates: { canonical: canonicalDocsUrl('/gitops-audit') },
 };
 

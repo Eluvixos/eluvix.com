@@ -23,7 +23,7 @@ export interface NavManifest {
   sections: NavSection[];
 }
 
-/** Href for a nav entry on axonwall.com (`/docs` is the home page). */
+/** Href for a nav entry on eluvix.com (`/docs` is the home page). */
 export function siteEntryHref(entry: NavEntry): string {
   const base = entry.slug === '' ? '/docs' : `/docs/${entry.slug}`;
   return entry.anchor ? `${base}#${entry.anchor}` : base;

@@ -78,7 +78,7 @@ export function DocsLayoutShell({
           <Link href="/" className="flex items-center gap-3 group">
             <Logo variant="badge" size="sm" showSubtext={false} />
             <div className="flex items-baseline gap-2">
-              <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition">Axonwall</span>
+              <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition">EluvixOS</span>
               <span className="text-xs font-semibold text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20">
                 Docs
               </span>
@@ -107,7 +107,7 @@ export function DocsLayoutShell({
             Releases
           </Link>
           <a
-            href="https://github.com/axonwall/axonwall"
+            href="https://github.com/Eluvixos/eluvixos"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] hover:border-[var(--theme-border)]"

@@ -1,5 +1,5 @@
 // Renderer for a docs guide: the MDX lives in the docs submodule
-// (axonwall/docs, src/content/docs/). This page only wires the MDX into
+// (eluvix.com/docs, src/content/docs/). This page only wires the MDX into
 // the site shell with the guide's metadata. Do not hand-edit the
 // metadata here — edit the guide in the docs repo.
 import type { Metadata } from 'next';
@@ -8,8 +8,8 @@ import { RELEASE_TAG } from '@/lib/release';
 import Guide from '@docs/content/docs/themes.mdx';
 
 export const metadata: Metadata = {
-  title: 'Theme Customization & Repositories | Axonwall Documentation',
-  description: 'Comprehensive guide for authoring custom themes, hosting multi-theme Git repositories, and importing color palettes in Axonwall and Winnegans.',
+  title: 'Theme Customization & Repositories | EluvixOS Documentation',
+  description: 'Comprehensive guide for authoring custom themes, hosting multi-theme Git repositories, and importing color palettes in EluvixOS and Winnegans.',
   alternates: { canonical: canonicalDocsUrl('/themes') },
 };
 

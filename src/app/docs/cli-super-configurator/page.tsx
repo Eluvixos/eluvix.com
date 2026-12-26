@@ -1,5 +1,5 @@
 // Renderer for a docs guide: the MDX lives in the docs submodule
-// (axonwall/docs, src/content/docs/). This page only wires the MDX into
+// (eluvix.com/docs, src/content/docs/). This page only wires the MDX into
 // the site shell with the guide's metadata. Do not hand-edit the
 // metadata here — edit the guide in the docs repo.
 import type { Metadata } from 'next';
@@ -8,8 +8,8 @@ import { RELEASE_TAG } from '@/lib/release';
 import Guide from '@docs/content/docs/cli-super-configurator.mdx';
 
 export const metadata: Metadata = {
-  title: 'Neovim Super Configurator, axonwall-tui, axonwallctl & ZSH Workstation | Axonwall Documentation',
-  description: `Configure every Axonwall ${RELEASE_TAG} subsystem from SSH or serial console using the 14-domain Neovim Super Configurator (axonwall-config), standalone axonwall-tui + Btrfs Snapper + NastyMap simulator, axonwallctl CLI (including plugins, starter packs, cache-status & netflow), and opt-in ZSH workstation.`,
+  title: 'Neovim Super Configurator, axonwall-tui, axonwallctl & ZSH Workstation | EluvixOS Documentation',
+  description: `Configure every EluvixOS ${RELEASE_TAG} subsystem from SSH or serial console using the 14-domain Neovim Super Configurator (axonwall-config), standalone axonwall-tui + Btrfs Snapper + NastyMap simulator, axonwallctl CLI (including plugins, starter packs, cache-status & netflow), and opt-in ZSH workstation.`,
   alternates: { canonical: canonicalDocsUrl('/cli-super-configurator') },
 };
 

@@ -1,5 +1,5 @@
 // Renderer for a docs guide: the MDX lives in the docs submodule
-// (axonwall/docs, src/content/docs/). This page only wires the MDX into
+// (eluvix.com/docs, src/content/docs/). This page only wires the MDX into
 // the site shell with the guide's metadata. Do not hand-edit the
 // metadata here — edit the guide in the docs repo.
 import type { Metadata } from 'next';
@@ -8,8 +8,8 @@ import { RELEASE_TAG } from '@/lib/release';
 import Guide from '@docs/content/docs/deployment-guides-midrange-cluster.mdx';
 
 export const metadata: Metadata = {
-  title: 'Midrange Multi-Host Cluster Setup Guide (Config + vUKI, Vault & K3s/Storage Fleet) | Axonwall Documentation',
-  description: 'Step-by-step setup guide for a midrange Axonwall deployment: one host for configuration and virtualized Edge UKI (zeus), one dedicated Vault host for S3 Compliance WORM backups, and many Barebones K3s + Storage hosts.',
+  title: 'Midrange Multi-Host Cluster Setup Guide (Config + vUKI, Vault & K3s/Storage Fleet) | EluvixOS Documentation',
+  description: 'Step-by-step setup guide for a midrange EluvixOS deployment: one host for configuration and virtualized Edge UKI (zeus), one dedicated Vault host for S3 Compliance WORM backups, and many Barebones K3s + Storage hosts.',
   alternates: { canonical: canonicalDocsUrl('/deployment-guides/midrange-cluster') },
 };
 

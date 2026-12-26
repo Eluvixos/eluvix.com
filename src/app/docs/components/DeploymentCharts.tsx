@@ -197,7 +197,7 @@ export function HomelabPacketFlowSvg() {
           viewBox="0 0 920 340"
           className="w-full min-w-[700px] h-auto"
           role="img"
-          aria-label="Home-lab all-in-one Axonwall bridge and Hosted Edge UKI topology diagram"
+          aria-label="Home-lab all-in-one EluvixOS bridge and Hosted Edge UKI topology diagram"
         >
           <title>Home-Lab All-in-One L2/L3 Packet Flow</title>
           <desc>
@@ -304,12 +304,12 @@ export function MidrangeArchitectureSvg() {
           3 Physical Fault Domains • S3 Compliance WORM
         </span>
       </div>
-      <div tabIndex={0} role="region" aria-label="Midrange multi-host Axonwall architecture diagram" className="overflow-x-auto">
+      <div tabIndex={0} role="region" aria-label="Midrange multi-host EluvixOS architecture diagram" className="overflow-x-auto">
         <svg
           viewBox="0 0 920 380"
           className="w-full min-w-[700px] h-auto"
           role="img"
-          aria-label="Midrange Axonwall architecture showing primary config host with virtual UKI zeus, vault backup server, and multiple K3s storage hosts"
+          aria-label="Midrange EluvixOS architecture showing primary config host with virtual UKI zeus, vault backup server, and multiple K3s storage hosts"
         >
           <title>Midrange Cluster Architecture</title>
           <desc>
@@ -406,11 +406,11 @@ export function DatacenterHaArchitectureSvg() {
           viewBox="0 0 940 470"
           className="w-full min-w-[720px] h-auto"
           role="img"
-          aria-label="Production data center Axonwall HA diagram with two bare-metal edge UKIs, two HA configuration masters, one isolated vault, and many K3s storage hosts"
+          aria-label="Production data center EluvixOS HA diagram with two bare-metal edge UKIs, two HA configuration masters, one isolated vault, and many K3s storage hosts"
         >
           <title>Production Data Center 4-Zone HA Architecture</title>
           <desc>
-            Zone 1 perimeter has dual bare-metal UKIs zeus-01 (10.0.0.3 Active) and zeus-02 (10.0.0.4 Standby) sharing WAN MAC on VLAN 4000 and LAN Gateway VIP 10.0.0.1/24. Zone 2 behind the firewalls has two Axonwall Configuration Masters (10.0.0.11 and 10.0.0.12) sharing Hub VIP 10.0.0.2/24 and synced over 10.0.99.1/30 to 10.0.99.2/30. Zone 3 hosts VLAN-isolated Vault (10.11.30.20:8333). Zone 4 hosts multi-node K3s control/worker and NVMe-oF Mayastor/ZFS storage cluster (10.11.20.31..3M).
+            Zone 1 perimeter has dual bare-metal UKIs zeus-01 (10.0.0.3 Active) and zeus-02 (10.0.0.4 Standby) sharing WAN MAC on VLAN 4000 and LAN Gateway VIP 10.0.0.1/24. Zone 2 behind the firewalls has two EluvixOS Configuration Masters (10.0.0.11 and 10.0.0.12) sharing Hub VIP 10.0.0.2/24 and synced over 10.0.99.1/30 to 10.0.99.2/30. Zone 3 hosts VLAN-isolated Vault (10.11.30.20:8333). Zone 4 hosts multi-node K3s control/worker and NVMe-oF Mayastor/ZFS storage cluster (10.11.20.31..3M).
           </desc>
 
           {/* ZONE 1: Perimeter Bare-Metal UKIs */}
@@ -436,7 +436,7 @@ export function DatacenterHaArchitectureSvg() {
           {/* ZONE 2: Dual HA Configuration Masters Behind Firewall */}
           <rect x="20" y="142" width="900" height="122" rx="12" fill="#064e3b" fillOpacity="0.32" stroke="#10b981" strokeWidth="1.5" />
           <text x="36" y="162" fill="#34d399" fontSize="11.5" fontWeight="bold" fontFamily="sans-serif">
-            ZONE 2: INTERNAL CONTROL PLANE — Dual Full Axonwall Configuration Masters in HA (Behind zeus, No WAN Exposure | Hub VIP 10.0.0.2/24)
+            ZONE 2: INTERNAL CONTROL PLANE — Dual Full EluvixOS Configuration Masters in HA (Behind zeus, No WAN Exposure | Hub VIP 10.0.0.2/24)
           </text>
 
           <rect x="44" y="174" width="350" height="78" rx="8" fill="#0f172a" stroke="#10b981" strokeWidth="1.5" />
@@ -470,7 +470,7 @@ export function DatacenterHaArchitectureSvg() {
           <text x="36" y="333" fill="#f8fafc" fontSize="11" fontWeight="bold" fontFamily="monospace">
             vault-01 (10.11.30.20:8333)
           </text>
-          <text x="36" y="353" fill="#fde68a" fontSize="9.5" fontFamily="monospace">• Axonwall Vault Edition (Zero Web UI / Zero K3s)</text>
+          <text x="36" y="353" fill="#fde68a" fontSize="9.5" fontFamily="monospace">• EluvixOS Vault Edition (Zero Web UI / Zero K3s)</text>
           <text x="36" y="370" fill="#e2e8f0" fontSize="9.5" fontFamily="monospace">• SeaweedFS 4.48 + Object Lock COMPLIANCE (30d+)</text>
           <text x="36" y="387" fill="#e2e8f0" fontSize="9.5" fontFamily="monospace">• Firewall allows ONLY TCP 8333 from backup jobs</text>
           <text x="36" y="404" fill="#e2e8f0" fontSize="9.5" fontFamily="monospace">• SSH (TCP 22) restricted to Bastion/OOB IPMI Mgmt</text>

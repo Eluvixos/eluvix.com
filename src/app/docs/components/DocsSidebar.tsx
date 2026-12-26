@@ -184,7 +184,7 @@ export function DocsSidebar({ nav, onClose }: DocsSidebarProps) {
 
       {/* Footer Status */}
       <div className="p-3 border-t border-[var(--theme-border)]/80 text-[11px] text-[var(--theme-text-muted)] flex items-center justify-between">
-        <span className="font-mono">Axonwall {RELEASE_TAG}</span>
+        <span className="font-mono">EluvixOS {RELEASE_TAG}</span>
         <span className="text-[var(--theme-accent-hover)] font-medium">{guideCount} Guides</span>
       </div>
     </aside>

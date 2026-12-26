@@ -181,7 +181,7 @@ const DOCS_ITEMS: DropdownItem[] = [
   },
   {
     title: 'Neovim Super Configurator & CLI',
-    desc: 'Form-driven Lua TUI (axonwall-config), axonwall-opshell & Etckeeper Git diffs',
+    desc: 'Form-driven Lua TUI (eluvixctl / axonwall-config), axonwall-opshell & Etckeeper Git diffs',
     href: '/docs/cli-super-configurator',
     icon: Terminal,
     badge: 'TUI',
@@ -205,7 +205,7 @@ const EXPLORE_ITEMS: DropdownItem[] = [
   },
   {
     title: 'System Architecture Blueprint',
-    desc: '5 core roles, 12 /etc/axonwall/*.yaml files, BPF-LSM Ring-0 & data plane design',
+    desc: '5 core roles, 14 /etc/eluvixos/*.yaml files, BPF-LSM Ring-0 & data plane design',
     href: '/architecture',
     icon: Lock,
   },
