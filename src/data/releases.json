@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.34.2",
+    "date": "2026-12-26",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(hosted-edge): eliminate upgrade MAC collisions, legacy path rejections & add deadman rollback"
+    ]
+  },
+  {
     "version": "0.34.0",
     "date": "2026-12-26",
     "tag": "Feature Release",
