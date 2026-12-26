@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.34.0",
+    "date": "2026-12-26",
+    "tag": "Feature Release",
+    "highlights": [
+      "Zero-FS pure-Go AXNVLT01 Edge Vault satellite parity with dual A/B superblocks, idle-I/O QoS, and VRRP-aware bulk throttling",
+      "Host-encrypted @eluvixos/lib/edge-vault client (HKDF-SHA256 + AES-256-GCM + Ed25519 signing) and Hub-only mode-0600 keyring",
+      "Admin-audited /api/v1/fleet/edge-vault* endpoints, eluvixctl uki vault CLI, and Axonwall Studio EdgeVaultPanel for per-node/per-tier quotas"
+    ]
+  },
+  {
     "version": "0.33.0",
     "date": "2026-12-26",
     "tag": "Feature Release",
