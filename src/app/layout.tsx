@@ -3,8 +3,8 @@ import './globals.css';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
-  title: `Eluvix | P100 Sovereign Personal AI, Router & EluvixOS ${RELEASE_TAG}`,
-  description: `Eluvix Broadcast Teletext Index (${RELEASE_TAG}): Eluvix Personal & Executive AI (:3590), Eluvix Router L7 AI Gateway (:3588), and EluvixOS 5-Role Linux 6.12 LTS Appliance — enforcing x-eluvix-model-ceiling: local-only by default.`,
+  title: `Eluvix | Sovereign Personal AI, Router & EluvixOS (${RELEASE_TAG})`,
+  description: `Eluvix Sovereign AI Stack (${RELEASE_TAG}): Eluvix Personal & Executive AI (:3590), Eluvix Router L7 AI Gateway (:3588), and EluvixOS 5-Role Linux 6.12 LTS Appliance — enforcing x-eluvix-model-ceiling: local-only by default.`,
   keywords: [
     'Eluvix',
     'Eluvix Router',
@@ -147,12 +147,12 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased bg-[#000000] text-[#f3f2f2] font-mono">
+      <body className="antialiased bg-[#07070d] text-[#f2edd9]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-[#f7f715] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#000000]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-[#e2b857] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07070d]"
         >
-          SKIP TO CONTENT
+          Skip to content
         </a>
         {children}
       </body>

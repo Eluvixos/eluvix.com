@@ -1,12 +1,85 @@
 @import "tailwindcss";
 
-/*
- * Eluvix Broadcast Teletext Magazine Token System
- * World: broadcast-programming-teletext-service (seed:ef1af51b70e32930)
- *
- * Site pages always render the strict flat-black Teletext palette.
- * Custom themes from src/lib/themes.ts are strictly scoped to /demo.
- */
+@font-face {
+  font-family: 'Libertinus Serif';
+  src: url('/fonts/LibertinusSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libertinus Serif';
+  src: url('/fonts/LibertinusSerif-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libertinus Serif';
+  src: url('/fonts/LibertinusSerif-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --color-theme-bg: var(--theme-bg);
   --color-theme-text: var(--theme-text);
@@ -17,33 +90,26 @@
   --color-theme-accent-hover: var(--theme-accent-hover);
   --color-theme-ring: var(--theme-ring);
   --color-theme-hover: color-mix(in srgb, var(--theme-accent) 16%, var(--theme-card));
-  --color-teletext-black: #000000;
-  --color-teletext-panel: #090909;
-  --color-teletext-blue: #0808f4;
-  --color-teletext-yellow: #f7f715;
-  --color-teletext-white: #f3f2f2;
-  --color-teletext-cyan: #00e5ff;
-  --color-teletext-green: #00d455;
-  --color-teletext-red: #d90404;
 }
 
 @layer base {
   :root {
-    --theme-bg: #000000;
-    --theme-surface: #090909;
-    --theme-card: #090909;
-    --theme-card-bg: #090909;
-    --theme-text: #f3f2f2;
-    --theme-text-muted: #c8c8c8;
-    --theme-border: #3a3a3a;
-    --theme-accent: #f7f715;
-    --theme-accent-hover: #00e5ff;
-    --theme-ring: #f7f715;
-    --theme-selection-bg: #f7f715;
-    --theme-selection-text: #000000;
-    --theme-reader-bg: #000000;
-    --theme-reader-text: #f3f2f2;
-    --theme-reader-coord: #00e5ff;
+    color-scheme: dark;
+    --theme-bg: #07070d;
+    --theme-surface: #0b0d17;
+    --theme-card: #0b0d17;
+    --theme-card-bg: #0b0d17;
+    --theme-text: #f2edd9;
+    --theme-text-muted: #9e9684;
+    --theme-border: #2a2419;
+    --theme-accent: #e2b857;
+    --theme-accent-hover: #28e5ff;
+    --theme-ring: #28e5ff;
+    --theme-selection-bg: rgba(226, 184, 87, 0.28);
+    --theme-selection-text: #f8f5ea;
+    --theme-reader-bg: #07070d;
+    --theme-reader-text: #f2edd9;
+    --theme-reader-coord: #28e5ff;
 
     --background: var(--theme-bg);
     --foreground: var(--theme-text);
@@ -52,110 +118,108 @@
     --card: var(--theme-card);
     --border: var(--theme-border);
 
-    --tt-black: #000000;
-    --tt-panel: #090909;
-    --tt-blue: #0808f4;
-    --tt-blue-hi: #2979ff;
-    --tt-yellow: #f7f715;
-    --tt-white: #f3f2f2;
-    --tt-cyan: #00e5ff;
-    --tt-green: #00d455;
-    --tt-red: #d90404;
-
-    --font-teletext: "JetBrainsMono NF", "Adwaita Mono", "Liberation Mono", "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: 'Libertinus Serif', Georgia, serif;
+    --font-sans: 'Source Sans 3', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-teletext: var(--font-mono);
   }
 }
 
 html {
-  scroll-padding-top: 6rem;
-  background: #000000;
-  color: #f3f2f2;
+  scroll-padding-top: 5rem;
+  background: #07070d;
+  color: #f2edd9;
+  scrollbar-color: #2f3b52 #07070d;
+  scrollbar-width: thin;
 }
 
 :focus-visible {
-  outline: 2px solid var(--theme-ring, #f7f715);
+  outline: 1px solid var(--theme-ring, #28e5ff);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--theme-selection-bg, #f7f715);
-  color: var(--theme-selection-text, #000000);
+  background: var(--theme-selection-bg, rgba(226, 184, 87, 0.28));
+  color: var(--theme-selection-text, #f8f5ea);
+}
+
+a {
+  text-underline-offset: 4px;
 }
 
 body {
-  background-color: var(--theme-bg, #000000);
-  color: var(--theme-text, #f3f2f2);
-  font-family: var(--font-teletext);
-  font-variant-numeric: tabular-nums;
+  background-color: var(--theme-bg, #07070d);
+  color: var(--theme-text, #f2edd9);
+  font-family: var(--font-sans);
+  caret-color: #28e5ff;
   margin: 0;
   padding: 0;
   min-height: 100vh;
 }
 
-/* Pure CSS Teletext Block Mosaic Patterns (zero gradients/glow) */
-.tt-mosaic-green {
-  background-color: #000000;
-  background-image:
-    linear-gradient(45deg, #00d455 25%, transparent 25%),
-    linear-gradient(-45deg, #00d455 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #00d455 75%),
-    linear-gradient(-45deg, transparent 75%, #00d455 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.tt-mosaic-yellow {
-  background-color: #000000;
-  background-image:
-    linear-gradient(45deg, #f7f715 25%, transparent 25%),
-    linear-gradient(-45deg, #f7f715 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #f7f715 75%),
-    linear-gradient(-45deg, transparent 75%, #f7f715 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+::-webkit-scrollbar-track {
+  background: #07070d;
 }
 
-.tt-mosaic-cyan {
-  background-color: #000000;
-  background-image:
-    linear-gradient(45deg, #00e5ff 25%, transparent 25%),
-    linear-gradient(-45deg, #00e5ff 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #00e5ff 75%),
-    linear-gradient(-45deg, transparent 75%, #00e5ff 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+::-webkit-scrollbar-thumb {
+  background: #232c40;
+  border: 1px solid rgba(40, 229, 255, 0.16);
 }
 
-.tt-mosaic-white {
-  background-color: #000000;
-  background-image:
-    linear-gradient(45deg, #f3f2f2 25%, transparent 25%),
-    linear-gradient(-45deg, #f3f2f2 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #f3f2f2 75%),
-    linear-gradient(-45deg, transparent 75%, #f3f2f2 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+::-webkit-scrollbar-thumb:hover {
+  background: #33425f;
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pcb-ground {
+  background-color: #06070f;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 50% 42%, rgba(7, 9, 18, 0.38) 0%, rgba(6, 7, 15, 0.88) 78%, rgba(5, 5, 10, 0.96) 100%),
+    url('/plates/vellum-ground.png');
+  background-size: 100% 100%, 420px 420px;
+  background-repeat: no-repeat, repeat;
+}
+
+.astrolabe-spin {
+  animation: eluvix-orbit 120s linear infinite;
+}
+
+@keyframes eluvix-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Preserve utility classes referenced by legacy subpages */
+.tt-mosaic-green,
+.tt-mosaic-yellow,
+.tt-mosaic-cyan,
+.tt-mosaic-white,
 .tt-checker-band {
-  background-color: #000000;
-  background-image:
-    linear-gradient(45deg, #f3f2f2 25%, transparent 25%),
-    linear-gradient(-45deg, #f3f2f2 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #f3f2f2 75%),
-    linear-gradient(-45deg, transparent 75%, #f3f2f2 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  background-color: #0b0d17;
+  border-top: 1px solid rgba(226, 184, 87, 0.25);
 }
 
-/* Strip any inherited glow/blur utilities on non-demo Teletext pages */
-.tt-site * {
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-
-/* Honor reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .astrolabe-spin {
+    animation: none;
+  }
   *,
   *::before,
   *::after {
@@ -166,35 +230,36 @@ body {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* MDX guide content (Teletext Read Register)                         */
-/* ------------------------------------------------------------------ */
+/* MDX guide content */
 .mdx-content {
   line-height: 1.7;
   max-width: 72ch;
 }
 
 .mdx-content h1 {
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--theme-accent);
+  color: #f2edd9;
   margin: 0 0 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--theme-accent);
+  border-bottom: 1px solid rgba(226, 184, 87, 0.45);
 }
 
 .mdx-content h2 {
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--theme-accent);
+  color: #f2edd9;
   margin: 2rem 0 0.75rem;
 }
 
 .mdx-content h3 {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--theme-accent-hover);
+  color: #e2b857;
   margin: 1.5rem 0 0.5rem;
 }
 
@@ -204,15 +269,13 @@ body {
 }
 
 .mdx-content a {
-  color: var(--theme-accent-hover);
+  color: #28e5ff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .mdx-content a:hover {
-  background: var(--theme-accent-hover);
-  color: #000000;
-  text-decoration: none;
+  color: #e2b857;
 }
 
 .mdx-content ul,
@@ -235,17 +298,17 @@ body {
 }
 
 .mdx-content code {
-  font-family: var(--font-teletext);
+  font-family: var(--font-mono);
   font-size: 0.875em;
-  background: #111111;
-  color: var(--theme-accent-hover);
-  border: 1px solid #3a3a3a;
+  background: #0d101d;
+  color: #e2b857;
+  border: 1px solid #2a2419;
   padding: 0.1rem 0.35rem;
 }
 
 .mdx-content pre {
-  background: #090909;
-  border: 2px solid #3a3a3a;
+  background: #0b0d17;
+  border: 1px solid #2a2419;
   padding: 1rem;
   overflow-x: auto;
 }
@@ -254,7 +317,7 @@ body {
   background: transparent;
   border: 0;
   padding: 0;
-  color: var(--theme-text);
+  color: #f2edd9;
 }
 
 .mdx-content table {
@@ -266,13 +329,14 @@ body {
 
 .mdx-content th,
 .mdx-content td {
-  border: 2px solid #3a3a3a;
+  border: 1px solid #2a2419;
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 
 .mdx-content th {
-  background: #0808f4;
-  color: #ffffff;
-  font-weight: 700;
+  background: #0f1220;
+  color: #e2b857;
+  font-family: var(--font-mono);
+  font-weight: 600;
 }

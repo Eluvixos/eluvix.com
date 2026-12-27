@@ -4,48 +4,36 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { RELEASE_TAG, RELEASE_DATE } from '@/lib/release';
-import { TeletextClock } from './TeletextHomeClient';
+import { Logo } from './Logo';
 
 const NAV_PAGES = [
-  { page: '100', label: 'HOME', href: '/' },
-  { page: '200', label: 'ELUVIX', href: '/eluvix' },
-  { page: '300', label: 'ROUTER', href: '/router' },
-  { page: '400', label: 'OS', href: '/os' },
-  { page: '500', label: 'DOCS', href: '/docs' },
-  { page: '600', label: 'ARCH', href: '/architecture' },
-  { page: '900', label: 'RELEASES', href: '/releases' },
+  { label: 'Eluvix AI', href: '/eluvix' },
+  { label: 'Router', href: '/router' },
+  { label: 'EluvixOS', href: '/os' },
+  { label: 'Architecture', href: '/architecture' },
+  { label: 'Docs', href: '/docs' },
+  { label: 'Releases', href: '/releases' },
 ];
 
 export const FASTEXT_BAR = [
-  { label: 'RED: CEILING', href: '/#ceiling', bg: 'bg-[#d90404]', fg: 'text-[#ffffff]' },
-  { label: 'GREEN: 200 ELUVIX', href: '/eluvix', bg: 'bg-[#00d455]', fg: 'text-[#000000]' },
-  { label: 'YELLOW: 300 ROUTER', href: '/router', bg: 'bg-[#f7f715]', fg: 'text-[#000000]' },
-  { label: 'CYAN: 400 OS', href: '/os', bg: 'bg-[#00e5ff]', fg: 'text-[#000000]' },
+  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[#0b0d17]', fg: 'text-[#28e5ff]' },
+  { label: 'Router :3588', href: '/router', bg: 'bg-[#0b0d17]', fg: 'text-[#e2b857]' },
+  { label: 'EluvixOS', href: '/os', bg: 'bg-[#0b0d17]', fg: 'text-[#f2edd9]' },
+  { label: 'Live Demo', href: '/demo/', bg: 'bg-[#e2b857]', fg: 'text-[#07070d]' },
 ];
-
-function pageCodeForPath(pathname: string): string {
-  if (pathname.startsWith('/eluvix')) return 'P200';
-  if (pathname.startsWith('/router')) return 'P300';
-  if (pathname.startsWith('/os')) return 'P400';
-  if (pathname.startsWith('/docs')) return 'P500';
-  if (pathname.startsWith('/architecture')) return 'P600';
-  if (pathname.startsWith('/releases')) return 'P900';
-  return 'P100';
-}
 
 export function FastextBar({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#000000] px-2 py-1.5 ${className}`}
+      className={`grid grid-cols-2 sm:grid-cols-4 border-t border-[#2a2419] bg-[#06070d] ${className}`}
       role="navigation"
-      aria-label="Fastext quick keys"
+      aria-label="Quick navigation"
     >
       {FASTEXT_BAR.map((item) => (
         <Link
           key={item.label}
           href={item.href}
-          className={`${item.bg} ${item.fg} px-2 py-1.5 text-center text-xs sm:text-sm font-black tracking-[0.05em] uppercase whitespace-nowrap hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f2f2]`}
+          className={`${item.bg} ${item.fg} px-3 py-2 text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-[#2a2419] last:border-r-0 hover:bg-[#111626] transition-colors whitespace-nowrap`}
         >
           {item.label}
         </Link>
@@ -57,7 +45,6 @@ export function FastextBar({ className = '' }: { className?: string }) {
 export function Navbar() {
   const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
-  const currentPage = pageCodeForPath(pathname);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -68,132 +55,117 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#000000] tt-site">
-      {/* Primary Blue Broadcast Header Bar */}
-      <div className="bg-[#0808f4] text-[#f3f2f2] px-3 sm:px-5 h-12 flex items-center justify-between gap-4 font-mono">
-        <div className="flex items-center gap-3 sm:gap-5 min-w-0">
-          <Link
-            href="/"
-            className="flex items-center gap-3 sm:gap-4 min-w-0 hover:underline decoration-2 underline-offset-4"
+    <header className="sticky top-0 z-50 w-full h-[64px] relative overflow-hidden bg-[#060812]">
+      <img
+        src="/plates/masthead.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[72%] bg-gradient-to-b from-[#050711]/95 via-[#060814]/82 to-transparent pointer-events-none"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] flex h-[48px] items-center justify-between px-4 md:px-10 gap-4">
+        <Link
+          href="/"
+          className="transition-opacity hover:opacity-90 shrink-0"
+          aria-label="Eluvix home"
+        >
+          <Logo size="md" />
+        </Link>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[12px] tracking-[0.06em] font-mono text-[#d8d0bc]"
+        >
+          {NAV_PAGES.map((item) => {
+            const active = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`transition-colors ${
+                  active ? 'text-[#28e5ff]' : 'hover:text-[#28e5ff]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-4 shrink-0">
+          <a
+            href="https://github.com/Eluvixos/router"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center text-[12px] font-mono tracking-[0.04em] text-[#d8d0bc] hover:text-[#28e5ff] transition-colors"
           >
-            <span className="font-black text-base sm:text-xl tracking-wider text-[#f3f2f2] shrink-0">
-              {currentPage}
-            </span>
-            <span className="font-black text-base sm:text-xl tracking-[0.06em] text-[#f7f715] uppercase truncate">
-              ELUVIX TELETEXT
-            </span>
+            GitHub
+          </a>
+          <Link
+            href="/demo/"
+            className="inline-flex items-center justify-center border border-[#e2b857]/75 bg-[#070812]/80 hover:bg-[#e2b857] hover:text-[#07070d] px-3.5 py-1.5 text-[11px] font-mono font-medium tracking-[0.06em] text-[#f2edd9] transition-colors whitespace-nowrap"
+          >
+            Launch Simulator
           </Link>
-          <span className="hidden lg:inline font-bold text-sm text-[#f3f2f2] uppercase">
-            {RELEASE_DATE}
-          </span>
-          <span className="hidden md:inline font-black text-sm text-[#f7f715]">
-            {RELEASE_TAG}
-          </span>
-        </div>
-
-        {/* Right: compact page directory (lg+) + UTC Clock + Mobile Toggle */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Primary pages">
-            {NAV_PAGES.map((item) => {
-              const active =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.page}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`px-2 py-1 text-xs font-black tracking-wider uppercase ${
-                    active
-                      ? 'bg-[#f7f715] text-[#000000]'
-                      : 'text-[#f3f2f2] hover:bg-[#000000] hover:text-[#00e5ff]'
-                  }`}
-                >
-                  {item.page} {item.label}
-                </Link>
-              );
-            })}
-            <Link
-              href="/demo/"
-              className="ml-1 px-2 py-1 text-xs font-black tracking-wider uppercase bg-[#000000] text-[#00e5ff] hover:bg-[#f7f715] hover:text-[#000000]"
-            >
-              [DEMO]
-            </Link>
-          </nav>
-
-          <div className="hidden sm:block text-base sm:text-lg">
-            <TeletextClock />
-          </div>
-
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            aria-controls="teletext-mobile-drawer"
-            className="xl:hidden p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center bg-[#000000] text-[#f7f715] cursor-pointer"
+            aria-controls="eluvix-mobile-drawer"
+            className="lg:hidden p-1.5 flex items-center justify-center border border-[#2a2419] bg-[#070812]/85 text-[#e2b857] cursor-pointer"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Top Fastext Color-Key Bar */}
-      <FastextBar className="border-b-2 border-[#000000]" />
-
-      {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
         <div
-          id="teletext-mobile-drawer"
-          className="xl:hidden bg-[#000000] border-b-4 border-[#f7f715] px-4 py-4 font-mono"
+          id="eluvix-mobile-drawer"
+          className="fixed inset-x-0 top-[64px] z-50 lg:hidden bg-[#060812] border-b border-[#e2b857]/35 px-5 py-5 font-mono"
         >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {NAV_PAGES.map((item) => {
-              const active =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.page}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`px-3 py-2.5 text-xs font-black uppercase border-2 ${
-                    active
-                      ? 'bg-[#f7f715] text-[#000000] border-[#f7f715]'
-                      : 'bg-[#090909] text-[#f3f2f2] border-[#3a3a3a] hover:border-[#00e5ff] hover:text-[#00e5ff]'
-                  }`}
-                >
-                  {item.page} {item.label}
-                </Link>
-              );
-            })}
-            <Link
-              href="/demo/"
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-2.5 text-xs font-black uppercase border-2 bg-[#0808f4] text-[#f7f715] border-[#00e5ff] hover:bg-[#f7f715] hover:text-[#000000]"
-            >
-              [DEMO] CONSOLE
-            </Link>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {NAV_PAGES.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2.5 text-xs uppercase border border-[#2a2419] bg-[#0b0d17] text-[#f2edd9] hover:border-[#28e5ff] hover:text-[#28e5ff] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
-          <div className="mt-3 pt-3 border-t-2 border-[#3a3a3a] flex flex-wrap gap-4 text-xs text-[#c8c8c8]">
+          <div className="mt-4 pt-3 border-t border-[#2a2419] flex flex-wrap gap-5 text-xs text-[#9e9684]">
             <a
-              href="https://github.com/Eluvixos/eluvixos"
+              href="https://github.com/Eluvixos/router"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00e5ff] hover:underline"
+              className="hover:text-[#28e5ff]"
             >
-              GITHUB: Eluvixos/eluvixos
+              Eluvixos/router
+            </a>
+            <a
+              href="https://github.com/Eluvixos/eluvix"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#28e5ff]"
+            >
+              Eluvixos/eluvix
             </a>
             <a
               href="https://axonwall.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00d455] hover:underline"
+              className="hover:text-[#e2b857]"
             >
-              PERIMETER: axonwall.com
+              axonwall.com
             </a>
           </div>
         </div>

@@ -1,87 +1,54 @@
 import React from 'react';
 
 interface LogoProps {
-  variant?: 'full' | 'icon' | 'badge';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
+  showText?: boolean;
   showSubtext?: boolean;
+  variant?: 'full' | 'icon';
+  size?: 'sm' | 'md' | 'lg';
 }
 
-/**
- * Eluvix Broadcast Teletext wordmark and block emblem.
- * Strictly flat colors, zero gradients, zero rounded corners.
- */
-export const Logo: React.FC<LogoProps> = ({
+export function Logo({
+  className = '',
+  showText = true,
   variant = 'full',
   size = 'md',
-  className = '',
-  showSubtext = true,
-}) => {
+}: LogoProps) {
   const iconSizes = {
-    sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-12 h-12',
-    xl: 'w-16 h-16',
+    sm: 'w-6 h-6',
+    md: 'w-7 h-7',
+    lg: 'w-10 h-10',
   };
 
   const textSizes = {
-    sm: 'text-base',
-    md: 'text-lg',
-    lg: 'text-2xl',
-    xl: 'text-3xl',
+    sm: 'text-base tracking-[0.22em]',
+    md: 'text-lg tracking-[0.24em]',
+    lg: 'text-2xl tracking-[0.22em]',
   };
 
-  const BlockMark = (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="w-full h-full"
-    >
-      <rect x="0" y="0" width="32" height="32" fill="#0808f4" />
-      <rect x="2" y="2" width="28" height="28" fill="#000000" />
-      {/* Teletext 2x3 mosaic 'E' in yellow */}
-      <rect x="6" y="6" width="18" height="4" fill="#f7f715" />
-      <rect x="6" y="10" width="5" height="4" fill="#f7f715" />
-      <rect x="6" y="14" width="14" height="4" fill="#00e5ff" />
-      <rect x="6" y="18" width="5" height="4" fill="#f7f715" />
-      <rect x="6" y="22" width="18" height="4" fill="#f7f715" />
-      {/* Fastext status dot */}
-      <rect x="21" y="14" width="4" height="4" fill="#00d455" />
-      <rect x="21" y="22" width="4" height="4" fill="#f60808" />
-    </svg>
-  );
-
-  if (variant === 'icon') {
-    return (
-      <div className={`relative shrink-0 flex items-center justify-center ${iconSizes[size]} ${className}`}>
-        {BlockMark}
-      </div>
-    );
-  }
+  const shouldShowText = showText && variant !== 'icon';
 
   return (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
-      <div className={`relative shrink-0 flex items-center justify-center ${iconSizes[size]}`}>
-        {BlockMark}
+      <div className={`relative ${iconSizes[size]} shrink-0 flex items-center justify-center`}>
+        <svg viewBox="0 0 40 40" className="w-full h-full" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" stroke="#e2b857" strokeWidth="1.2" strokeOpacity="0.85" />
+          <polygon points="20,4 36,20 20,36 4,20" stroke="#e2b857" strokeWidth="1.2" />
+          <polygon points="20,10 30,20 20,30 10,20" stroke="#28e5ff" strokeWidth="1" strokeOpacity="0.85" />
+          <path d="M20 2V7M20 33V38M2 20H7M33 20H38" stroke="#e2b857" strokeWidth="1.2" />
+          <circle cx="20" cy="20" r="2.2" fill="#28e5ff" />
+        </svg>
       </div>
-      <div className="flex flex-col leading-none">
-        <div className="flex items-center gap-2">
-          <span className={`font-black tracking-[0.06em] text-[#f7f715] uppercase ${textSizes[size]}`}>
-            ELUVIX
-          </span>
-          {variant === 'badge' && (
-            <span className="bg-[#f7f715] text-[#000000] px-1.5 py-0.5 text-[10px] font-black tracking-wider">
-              P100
-            </span>
-          )}
-        </div>
-        {showSubtext && (
-          <span className="text-[10px] font-bold tracking-[0.12em] text-[#00e5ff] uppercase mt-1">
-            SOVEREIGN TELETEXT
-          </span>
-        )}
-      </div>
+
+      {shouldShowText && (
+        <span
+          className={`font-display font-bold uppercase text-[#f2edd9] leading-none ${textSizes[size]}`}
+        >
+          ELUVIX
+        </span>
+      )}
     </div>
   );
-};
+}
+
+export default Logo;
