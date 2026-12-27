@@ -55,19 +55,8 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full h-[64px] relative overflow-hidden bg-[#060812]">
-      <img
-        src="/plates/masthead.png"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[72%] bg-gradient-to-b from-[#050711]/95 via-[#060814]/82 to-transparent pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] flex h-[48px] items-center justify-between px-4 md:px-10 gap-4">
+    <header className="sticky top-0 z-50 w-full h-[54px] bg-[#07070d]/95 backdrop-blur-sm border-b border-[#e2b857]/35">
+      <div className="mx-auto max-w-[1440px] flex h-[54px] items-center justify-between px-4 md:px-10 gap-4">
         <Link
           href="/"
           className="transition-opacity hover:opacity-90 shrink-0"
@@ -128,7 +117,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="eluvix-mobile-drawer"
-          className="fixed inset-x-0 top-[64px] z-50 lg:hidden bg-[#060812] border-b border-[#e2b857]/35 px-5 py-5 font-mono"
+          className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[#07070d] border-b border-[#e2b857]/35 px-5 py-5 font-mono"
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {NAV_PAGES.map((item) => (

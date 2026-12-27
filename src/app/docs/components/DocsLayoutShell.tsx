@@ -60,19 +60,9 @@ export function DocsLayoutShell({
 
   return (
     <div className="min-h-screen bg-[#07070d] text-[#f2edd9] flex flex-col">
-      {/* Cyberpunk Docs Header matching main masthead */}
-      <header className="sticky top-0 z-40 h-[64px] relative overflow-hidden bg-[#060812] shrink-0">
-        <img
-          src="/plates/masthead.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[72%] bg-gradient-to-b from-[#050711]/95 via-[#060814]/82 to-transparent pointer-events-none"
-        />
-        <div className="relative z-10 h-[48px] flex items-center px-4 sm:px-6 justify-between gap-4">
+      {/* Docs Header matching main masthead */}
+      <header className="sticky top-0 z-40 h-[54px] bg-[#07070d]/95 backdrop-blur-sm border-b border-[#e2b857]/35 shrink-0">
+        <div className="h-[54px] flex items-center px-4 sm:px-6 justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               ref={hamburgerRef}
