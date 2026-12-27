@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
 /*
- * Theme token utilities (Tailwind v4 `@theme inline`).
- * These map the runtime `--theme-*` variables set by `applyTheme()` to
- * Tailwind utilities, so components use `bg-theme-card`, `text-theme-text`,
- * `border-theme-border`, `bg-theme-accent/10`, etc. and actually follow
- * the active theme. Opacity modifiers work because the values stay as
- * `var()` references resolved at runtime.
+ * Eluvix Broadcast Teletext Magazine Token System
+ * World: broadcast-programming-teletext-service (seed:ef1af51b70e32930)
+ *
+ * Site pages always render the strict flat-black Teletext palette.
+ * Custom themes from src/lib/themes.ts are strictly scoped to /demo.
  */
 @theme inline {
   --color-theme-bg: var(--theme-bg);
@@ -17,86 +16,145 @@
   --color-theme-accent: var(--theme-accent);
   --color-theme-accent-hover: var(--theme-accent-hover);
   --color-theme-ring: var(--theme-ring);
-  --color-theme-hover: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-card));
+  --color-theme-hover: color-mix(in srgb, var(--theme-accent) 16%, var(--theme-card));
+  --color-teletext-black: #000000;
+  --color-teletext-panel: #090909;
+  --color-teletext-blue: #0808f4;
+  --color-teletext-yellow: #f7f715;
+  --color-teletext-white: #f3f2f2;
+  --color-teletext-cyan: #00e5ff;
+  --color-teletext-green: #00d455;
+  --color-teletext-red: #f60808;
 }
 
 @layer base {
   :root {
-    --background: var(--theme-bg, #080c14);
-    --foreground: var(--theme-text, #f1f5f9);
-    --primary: var(--theme-accent, #10b981);
-    --primary-hover: var(--theme-accent-hover, #059669);
-    --card: var(--theme-card, #0e1526);
-    --border: var(--theme-border, #1e293b);
+    --theme-bg: #000000;
+    --theme-surface: #090909;
+    --theme-card: #090909;
+    --theme-card-bg: #090909;
+    --theme-text: #f3f2f2;
+    --theme-text-muted: #c8c8c8;
+    --theme-border: #3a3a3a;
+    --theme-accent: #f7f715;
+    --theme-accent-hover: #00e5ff;
+    --theme-ring: #f7f715;
+    --theme-selection-bg: #f7f715;
+    --theme-selection-text: #000000;
+    --theme-reader-bg: #000000;
+    --theme-reader-text: #f3f2f2;
+    --theme-reader-coord: #00e5ff;
+
+    --background: var(--theme-bg);
+    --foreground: var(--theme-text);
+    --primary: var(--theme-accent);
+    --primary-hover: var(--theme-accent-hover);
+    --card: var(--theme-card);
+    --border: var(--theme-border);
+
+    --tt-black: #000000;
+    --tt-panel: #090909;
+    --tt-blue: #0808f4;
+    --tt-blue-hi: #2979ff;
+    --tt-yellow: #f7f715;
+    --tt-white: #f3f2f2;
+    --tt-cyan: #00e5ff;
+    --tt-green: #00d455;
+    --tt-red: #f60808;
+
+    --font-teletext: "JetBrainsMono NF", "Adwaita Mono", "Liberation Mono", "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
-/* Anchor targets must clear the sticky 64px header (docs sidebar links). */
 html {
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 6rem;
+  background: #000000;
+  color: #f3f2f2;
 }
 
-/* Visible keyboard focus everywhere. Components must not remove the
-   outline without supplying an equivalent ring. */
 :focus-visible {
-  outline: 2px solid var(--theme-ring, #06b6d4);
+  outline: 2px solid var(--theme-ring, #f7f715);
   outline-offset: 2px;
 }
 
-/* Selection follows the active theme instead of hard-coded colors. */
 ::selection {
-  background: var(--theme-selection-bg, #064e3b);
-  color: var(--theme-selection-text, #a7f3d0);
+  background: var(--theme-selection-bg, #f7f715);
+  color: var(--theme-selection-text, #000000);
 }
 
 body {
-  background-color: var(--theme-bg, #080c14);
-  color: var(--theme-text, #f1f5f9);
-  transition: background-color 0.2s ease, color 0.2s ease;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--theme-bg, #000000);
+  color: var(--theme-text, #f3f2f2);
+  font-family: var(--font-teletext);
+  font-variant-numeric: tabular-nums;
   margin: 0;
   padding: 0;
   min-height: 100vh;
 }
 
-/* Custom background glow effects */
-.radial-glow {
-  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--theme-accent, #10b981) 18%, transparent) 0%, transparent 65%);
+/* Pure CSS Teletext Block Mosaic Patterns (zero gradients/glow) */
+.tt-mosaic-green {
+  background-color: #000000;
+  background-image:
+    linear-gradient(45deg, #00d455 25%, transparent 25%),
+    linear-gradient(-45deg, #00d455 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #00d455 75%),
+    linear-gradient(-45deg, transparent 75%, #00d455 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
 
-.radial-subtle {
-  background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+.tt-mosaic-yellow {
+  background-color: #000000;
+  background-image:
+    linear-gradient(45deg, #f7f715 25%, transparent 25%),
+    linear-gradient(-45deg, #f7f715 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f7f715 75%),
+    linear-gradient(-45deg, transparent 75%, #f7f715 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
 
-.cyber-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+.tt-mosaic-cyan {
+  background-color: #000000;
+  background-image:
+    linear-gradient(45deg, #00e5ff 25%, transparent 25%),
+    linear-gradient(-45deg, #00e5ff 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #00e5ff 75%),
+    linear-gradient(-45deg, transparent 75%, #00e5ff 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
 
-.cyber-grid-dense {
-  background-size: 16px 16px;
-  background-image: 
-    linear-gradient(to right, color-mix(in srgb, var(--theme-accent, #10b981) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--theme-accent, #10b981) 5%, transparent) 1px, transparent 1px);
+.tt-mosaic-white {
+  background-color: #000000;
+  background-image:
+    linear-gradient(45deg, #f3f2f2 25%, transparent 25%),
+    linear-gradient(-45deg, #f3f2f2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f3f2f2 75%),
+    linear-gradient(-45deg, transparent 75%, #f3f2f2 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
-  }
+.tt-checker-band {
+  background-color: #000000;
+  background-image:
+    linear-gradient(45deg, #f3f2f2 25%, transparent 25%),
+    linear-gradient(-45deg, #f3f2f2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f3f2f2 75%),
+    linear-gradient(-45deg, transparent 75%, #f3f2f2 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
 
-.animate-glow {
-  animation: pulseGlow 3s infinite ease-in-out;
+/* Strip any inherited glow/blur utilities on non-demo Teletext pages */
+.tt-site * {
+  box-shadow: none !important;
+  text-shadow: none !important;
 }
 
-/* Honor users who prefer reduced motion: kill continuous animation and
-   transitions rather than forcing vestibular-triggering motion on them. */
+/* Honor reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -109,60 +167,63 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* MDX guide content (rendered from the docs submodule).              */
-/* Adapted from the docs repo's .mdx-content block, with the docs     */
-/* site's zinc/sky palette swapped for the site's --theme-* vars so   */
-/* the rendered guides follow the active theme.                       */
+/* MDX guide content (Teletext Read Register)                         */
 /* ------------------------------------------------------------------ */
-
 .mdx-content {
   line-height: 1.7;
+  max-width: 72ch;
 }
 
 .mdx-content h1 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--theme-accent);
   margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--theme-accent);
 }
 
 .mdx-content h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--theme-accent);
   margin: 2rem 0 0.75rem;
 }
 
 .mdx-content h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--theme-accent-hover);
   margin: 1.5rem 0 0.5rem;
 }
 
 .mdx-content p {
   margin: 0.75rem 0;
-  color: var(--theme-text-muted);
+  color: var(--theme-text);
 }
 
 .mdx-content a {
   color: var(--theme-accent-hover);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .mdx-content a:hover {
-  color: var(--theme-accent);
+  background: var(--theme-accent-hover);
+  color: #000000;
+  text-decoration: none;
 }
 
 .mdx-content ul,
 .mdx-content ol {
   margin: 0.75rem 0;
   padding-left: 1.5rem;
-  color: var(--theme-text-muted);
+  color: var(--theme-text);
 }
 
 .mdx-content ul {
-  list-style: disc;
+  list-style: square;
 }
 
 .mdx-content ol {
@@ -170,20 +231,30 @@ body {
 }
 
 .mdx-content li {
-  margin: 0.25rem 0;
+  margin: 0.3rem 0;
 }
 
 .mdx-content code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-teletext);
   font-size: 0.875em;
-  background: var(--theme-card);
-  border-radius: 0.375rem;
-  padding: 0.125rem 0.375rem;
+  background: #111111;
+  color: var(--theme-accent-hover);
+  border: 1px solid #3a3a3a;
+  padding: 0.1rem 0.35rem;
+}
+
+.mdx-content pre {
+  background: #090909;
+  border: 2px solid #3a3a3a;
+  padding: 1rem;
+  overflow-x: auto;
 }
 
 .mdx-content pre code {
   background: transparent;
+  border: 0;
   padding: 0;
+  color: var(--theme-text);
 }
 
 .mdx-content table {
@@ -195,12 +266,13 @@ body {
 
 .mdx-content th,
 .mdx-content td {
-  border: 1px solid var(--theme-border);
+  border: 2px solid #3a3a3a;
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 
 .mdx-content th {
-  background: var(--theme-card);
-  font-weight: 600;
+  background: #0808f4;
+  color: #ffffff;
+  font-weight: 700;
 }

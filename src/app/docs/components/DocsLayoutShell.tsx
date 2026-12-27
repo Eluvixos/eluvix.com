@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Shield, Menu, X, ExternalLink, Github, ArrowLeft } from 'lucide-react';
 import { DocsSidebar } from './DocsSidebar';
 import { Logo } from '../../../components/Logo';
-import { ThemeSwitcher } from '../../../components/ThemeSwitcher';
 import type { NavManifest } from './navTypes';
 
 /**
@@ -60,14 +59,14 @@ export function DocsLayoutShell({
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] flex flex-col selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[var(--theme-bg)]/90 border-b border-[var(--theme-border)]/80 h-16 shrink-0 flex items-center px-4 sm:px-8 justify-between">
-        <div className="flex items-center gap-4">
+    <div className="min-h-screen bg-[#000000] text-[#f3f2f2] flex flex-col font-mono tt-site">
+      {/* Top Teletext Docs Header */}
+      <header className="sticky top-0 z-40 bg-[#0808f4] border-b-2 border-[#000000] h-14 shrink-0 flex items-center px-4 sm:px-6 justify-between">
+        <div className="flex items-center gap-3">
           <button
             ref={hamburgerRef}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-lg text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)] transition"
+            className="md:hidden p-2 bg-[#000000] text-[#f7f715] cursor-pointer"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileOpen}
             aria-controls="docs-mobile-drawer"
@@ -75,42 +74,41 @@ export function DocsLayoutShell({
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <Link href="/" className="flex items-center gap-3 group">
-            <Logo variant="badge" size="sm" showSubtext={false} />
-            <div className="flex items-baseline gap-2">
-              <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition">EluvixOS</span>
-              <span className="text-xs font-semibold text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20">
-                Docs
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <Logo variant="icon" size="sm" showSubtext={false} />
+            <div className="flex items-center gap-2">
+              <span className="font-black text-base text-[#f3f2f2] tracking-wider">P500</span>
+              <span className="font-black text-base text-[#f7f715] tracking-wider uppercase">
+                ELUVIX DOCS
               </span>
             </div>
           </Link>
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-medium">
-          <ThemeSwitcher />
+        <div className="flex items-center gap-2 text-xs font-black uppercase">
           <Link
             href="/"
-            className="hidden sm:flex items-center gap-1.5 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-2.5 py-1.5 rounded-lg hover:bg-[var(--theme-border)]/50"
+            className="hidden sm:flex items-center gap-1.5 text-[#f3f2f2] hover:bg-[#000000] hover:text-[#f7f715] px-2.5 py-1.5"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
+            <ArrowLeft className="w-3.5 h-3.5" /> 100 HOME
           </Link>
           <Link
             href="/architecture"
-            className="hidden sm:inline-block text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-2.5 py-1.5 rounded-lg hover:bg-[var(--theme-border)]/50"
+            className="hidden sm:inline-block text-[#f3f2f2] hover:bg-[#000000] hover:text-[#00e5ff] px-2.5 py-1.5"
           >
-            Architecture
+            600 ARCH
           </Link>
           <Link
             href="/releases"
-            className="hidden sm:inline-block text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-2.5 py-1.5 rounded-lg hover:bg-[var(--theme-border)]/50"
+            className="hidden sm:inline-block text-[#f3f2f2] hover:bg-[#000000] hover:text-[#00d455] px-2.5 py-1.5"
           >
-            Releases
+            900 RELEASES
           </Link>
           <a
             href="https://github.com/Eluvixos/eluvixos"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] hover:border-[var(--theme-border)]"
+            className="flex items-center gap-1.5 bg-[#000000] text-[#00e5ff] hover:bg-[#f7f715] hover:text-[#000000] px-2.5 py-1.5"
           >
             <Github className="w-4 h-4" />
             <span className="hidden sm:inline">GitHub</span>
@@ -121,7 +119,7 @@ export function DocsLayoutShell({
       {/* Main Container */}
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
         {/* Desktop Sidebar */}
-        <div className="hidden md:block w-72 shrink-0 sticky top-16 h-[calc(100vh-4rem)]">
+        <div className="hidden md:block w-72 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)]">
           <DocsSidebar nav={nav} />
         </div>
 
@@ -129,7 +127,7 @@ export function DocsLayoutShell({
         {mobileOpen && (
           <div className="fixed inset-0 z-50 md:hidden flex">
             <div
-              className="fixed inset-0 bg-[var(--theme-bg)]/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/80"
               onClick={() => setMobileOpen(false)}
             />
             <div
@@ -139,14 +137,14 @@ export function DocsLayoutShell({
               aria-modal="true"
               aria-label="Documentation menu"
               tabIndex={-1}
-              className="relative z-10 w-4/5 max-w-sm h-full bg-[var(--theme-bg)] border-r border-[var(--theme-border)] shadow-2xl flex flex-col"
+              className="relative z-10 w-4/5 max-w-sm h-full bg-[#000000] border-r-2 border-[#f7f715] flex flex-col"
             >
-              <div className="flex items-center justify-between p-4 border-b border-[var(--theme-border)]">
-                <span className="font-bold text-sm text-[var(--theme-text)]">Documentation Menu</span>
+              <div className="flex items-center justify-between p-4 border-b-2 border-[#3a3a3a]">
+                <span className="font-black text-sm text-[#f7f715] uppercase">P500 Index</span>
                 <button
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="p-1.5 rounded text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]"
+                  className="p-1.5 bg-[#090909] text-[#f3f2f2] hover:text-[#f7f715]"
                 >
                   <X className="w-5 h-5" />
                 </button>

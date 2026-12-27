@@ -1,361 +1,314 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Bot,
-  Cpu,
-  ExternalLink,
-  Layers,
-  Lock,
-  Network,
-  Server,
-  Shield,
-  Sparkles,
-  Terminal,
-  Zap,
-  CheckCircle2,
-  Database,
-  Boxes,
-  ShieldAlert,
-} from 'lucide-react';
-import { Navbar } from '../components/Navbar';
+import { Navbar, FastextBar } from '../components/Navbar';
+import { CeilingRevealStrip } from '../components/TeletextHomeClient';
 import { RELEASE_TAG } from '@/lib/release';
 
-const PILLARS = [
-  {
-    id: 'eluvix',
-    name: 'Eluvix',
-    subtitle: 'Personal & Executive AI',
-    badge: ':3590 · Standalone',
-    href: '/eluvix',
-    repo: 'https://github.com/Eluvixos/eluvix',
-    icon: Bot,
-    accent: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-    cardHover: 'hover:border-emerald-500/50',
-    desc: 'Local-first executive assistant and Secretary Mode 2.0 daemon. Manages briefings, calendar conflict resolution, reminders, approvals, and sovereign SQLite memory (`eluvix-brain.db`).',
-    highlights: [
-      'Strict `local-only` privacy ceiling by default',
-      'Per-task autonomy defaults & approval workflows',
-      'Zero outbound probes when `modelCeiling === local-only`',
-      'Runs cleanly against any Eluvix Router endpoint',
-    ],
-  },
-  {
-    id: 'router',
-    name: 'Eluvix Router',
-    subtitle: 'Sovereign L7 AI Gateway',
-    badge: ':3588 · Switchyard',
-    href: '/router',
-    repo: 'https://github.com/Eluvixos/router',
-    icon: Sparkles,
-    accent: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
-    cardHover: 'hover:border-cyan-500/50',
-    desc: 'High-throughput TypeScript AI routing engine featuring the Eluvix Visual Node Routing Editor, Switchyard L7 load balancer, PrivacyGuard DLP, and 8 autonomous agent harnesses.',
-    highlights: [
-      'Enforces `x-eluvix-model-ceiling` tightening headers',
-      'PrefixRadixTree KV-cache routing & ETTC SLO balancing',
-      'Local/LAN engines (vLLM, Ollama, RamaLama, ComfyUI)',
-      'Optional Billama 4.1 config marketplace proxy',
-    ],
-  },
-  {
-    id: 'os',
-    name: 'EluvixOS',
-    subtitle: 'Linux 6.12 LTS Security Appliance',
-    badge: `${RELEASE_TAG} · 5 Core Roles`,
-    href: '/os',
-    repo: 'https://github.com/Eluvixos/eluvixos',
-    icon: Server,
-    accent: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
-    cardHover: 'hover:border-indigo-500/50',
-    desc: 'Converged sovereign infrastructure OS uniting multi-core nftables firewalling, OpenZFS NAS, K3s Kubernetes, KVM/LXC virtualization, and Vigilante autonomous SOC.',
-    highlights: [
-      '5 modular roles: firewall, NAS, K3s, virt & vigilante',
-      'ZFSBootMenu, Btrfs + Snapper & 60s commit-confirm',
-      'CO-RE BPF-LSM Ring-0 guard & Post-Quantum Rosenpass',
-      'Turnkey host for Eluvix Router and Personal AI',
-    ],
-  },
-];
-
-const COMPANIONS = [
-  {
-    name: 'Axonwall',
-    badge: 'Pure-Go UEFI UKI',
-    href: 'https://axonwall.com',
-    icon: Cpu,
-    desc: 'Dedicated single-file UEFI UKI edge firewall with pure-Go (`CGO_ENABLED=0`) PID 1 `/init` and zero shell attack surface (`CONFIG_MODULES=n`). Runs at the perimeter in front of EluvixOS.',
-    cta: 'Visit axonwall.com',
-  },
-  {
-    name: 'Billama 4.1',
-    badge: 'Billing & Marketplace',
-    href: 'https://billama.net',
-    icon: Layers,
-    desc: 'Multi-tenant Prisma billing engine, metered app entitlements, config marketplace, and sovereign GPU clearinghouse — sharing ETTC, PrefixRadixTree, and modality classifiers with Eluvix Router.',
-    cta: 'Visit billama.net',
-  },
+const STACK_FLOW = [
+  { code: '01', name: 'ELUVIX AI', detail: ':3590 · Secretary Mode', color: 'text-[#00d455]', border: 'border-[#00d455]' },
+  { code: '02', name: 'ELUVIX ROUTER', detail: ':3588 · DLP & Switchyard', color: 'text-[#f7f715]', border: 'border-[#f7f715]' },
+  { code: '03', name: 'COMPUTE POOL', detail: 'vLLM · Ollama · RamaLama', color: 'text-[#00e5ff]', border: 'border-[#00e5ff]' },
+  { code: '04', name: 'ELUVIXOS', detail: `nftables · ZFS · K3s · KVM`, color: 'text-[#f3f2f2]', border: 'border-[#f3f2f2]' },
+  { code: '05', name: 'AXONWALL UKI', detail: 'Go PID 1 Edge Perimeter', color: 'text-[#00d455]', border: 'border-[#3a3a3a]' },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] flex flex-col">
+    <div className="min-h-screen bg-[#000000] text-[#f3f2f2] flex flex-col font-mono tt-site">
       <Navbar />
 
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden border-b border-[var(--theme-border)] py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10 px-3.5 py-1 text-xs font-mono font-semibold text-[var(--theme-accent-hover)] mb-6">
-                <Shield className="w-3.5 h-3.5" />
-                <span>Sovereign Stack Unification · {RELEASE_TAG}</span>
+      <main id="main-content" className="flex-1 flex flex-col">
+        {/* Hero Mosaic Frame — matches approved Option 2 Broadcast Mosaic */}
+        <section className="px-2 sm:px-3 pt-2 pb-2 flex flex-col gap-2">
+          {/* Red Privacy Ceiling Alert Strip */}
+          <CeilingRevealStrip />
+
+          {/* 3-Column Broadcast Mosaic */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-x-4 border-b-0 border-[#000000]">
+            {/* Column 1: 200 ELUVIX :3590 */}
+            <article className="bg-[#090909] flex flex-col border-l-4 border-[#00d455]">
+              <div className="h-3 tt-mosaic-green" aria-hidden="true" />
+              <div className="px-4 sm:px-5 pt-4 pb-3 border-b-2 border-[#00d455]">
+                <h1 className="sr-only">
+                  Eluvix Sovereign Stack {RELEASE_TAG}: Personal AI, Router, and EluvixOS
+                </h1>
+                <h2 className="text-2xl sm:text-3xl font-black tracking-[0.02em] leading-none">
+                  <span className="text-[#00d455]">200</span>{' '}
+                  <span className="text-[#f7f715]">ELUVIX</span>{' '}
+                  <span className="text-[#00e5ff]">:3590</span>
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm font-bold text-[#f3f2f2] uppercase tracking-[0.04em]">
+                  PERSONAL &amp; EXECUTIVE AI DAEMON
+                </p>
               </div>
-
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-                One sovereign stack for{' '}
-                <span className="text-[var(--theme-accent)]">Personal AI</span>,{' '}
-                <span className="text-cyan-400">Routing</span>, and{' '}
-                <span className="text-indigo-400">Infrastructure</span>.
-              </h1>
-
-              <p className="mt-6 text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-2xl">
-                Run a local-first executive assistant, route tokens across sovereign GPUs with
-                deterministic DLP, and operate the hardened Linux 6.12 LTS appliance underneath —
-                protected at the edge by Axonwall UKIs and optionally metered with Billama 4.1.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="h-2.5 tt-mosaic-green opacity-80" aria-hidden="true" />
+              <ul className="px-4 sm:px-5 py-4 space-y-2.5 text-xs sm:text-sm text-[#f3f2f2] flex-1 leading-snug">
+                <li>• RUNNING LOCAL DAEMON ON PORT <span className="text-[#00e5ff] font-bold">:3590</span></li>
+                <li>• SECRETARY MODE 2.0, CALENDAR &amp; APPROVALS</li>
+                <li>• SOVEREIGN SQLITE MEMORY (<span className="text-[#00e5ff]">eluvix-brain.db</span>)</li>
+                <li>• ZERO OUTBOUND PROBES WHEN <span className="text-[#f7f715]">LOCAL-ONLY</span></li>
+                <li>
+                  • STATUS:{' '}
+                  <span className="text-[#00e5ff] font-bold">ACTIVE [LOCAL ONLY]</span>
+                </li>
+              </ul>
+              <div className="px-4 sm:px-5 pb-4 pt-2 flex items-center justify-between text-xs font-black">
                 <Link
                   href="/eluvix"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--theme-accent)] px-5 py-3 text-sm font-semibold text-slate-950 hover:opacity-90 transition"
+                  className="text-[#00d455] hover:bg-[#00d455] hover:text-[#000000] px-2 py-1 uppercase"
                 >
-                  <Bot className="w-4 h-4" />
-                  Explore Eluvix AI
+                  [200] OPEN ELUVIX &rarr;
                 </Link>
+                <a
+                  href="https://github.com/Eluvixos/eluvix"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#c8c8c8] hover:text-[#f7f715] uppercase"
+                >
+                  GITHUB
+                </a>
+              </div>
+              <div className="h-3 tt-mosaic-green" aria-hidden="true" />
+            </article>
+
+            {/* Column 2: 300 ROUTER :3588 */}
+            <article className="bg-[#090909] flex flex-col border-l-4 border-[#f7f715]">
+              <div className="h-3 tt-mosaic-yellow" aria-hidden="true" />
+              <div className="px-4 sm:px-5 pt-4 pb-3 border-b-2 border-[#f7f715]">
+                <h2 className="text-2xl sm:text-3xl font-black tracking-[0.02em] leading-none">
+                  <span className="text-[#f7f715]">300 ROUTER</span>{' '}
+                  <span className="text-[#00e5ff]">:3588</span>
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm font-bold text-[#f3f2f2] uppercase tracking-[0.04em]">
+                  L7 AI GATEWAY &amp; PRIVACYGUARD
+                </p>
+              </div>
+              <div className="h-2.5 tt-mosaic-yellow opacity-80" aria-hidden="true" />
+              <ul className="px-4 sm:px-5 py-4 space-y-2.5 text-xs sm:text-sm text-[#f3f2f2] flex-1 leading-snug">
+                <li>• RUNNING L7 GATEWAY ON PORT <span className="text-[#00e5ff] font-bold">:3588</span></li>
+                <li>• SWITCHYARD &amp; VISUAL NODE ROUTING EDITOR</li>
+                <li>• PRIVACYGUARD DLP INSPECTION &amp; TOKENIZING</li>
+                <li>• PREFIXRADIXTREE KV-CACHE &amp; ETTC BALANCING</li>
+                <li>
+                  • STATUS:{' '}
+                  <span className="text-[#00e5ff] font-bold">SECURED [ZERO LEAKS]</span>
+                </li>
+              </ul>
+              <div className="px-4 sm:px-5 pb-4 pt-2 flex items-center justify-between text-xs font-black">
                 <Link
                   href="/router"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-3 text-sm font-semibold hover:border-cyan-500/50 transition"
+                  className="text-[#f7f715] hover:bg-[#f7f715] hover:text-[#000000] px-2 py-1 uppercase"
                 >
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
-                  Eluvix Router
+                  [300] OPEN ROUTER &rarr;
                 </Link>
+                <a
+                  href="https://github.com/Eluvixos/router"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#c8c8c8] hover:text-[#f7f715] uppercase"
+                >
+                  GITHUB
+                </a>
+              </div>
+              <div className="h-3 tt-mosaic-white" aria-hidden="true" />
+            </article>
+
+            {/* Column 3: 400 ELUVIXOS v0.34.2 */}
+            <article className="bg-[#090909] flex flex-col border-l-4 border-r-4 border-[#00e5ff]">
+              <div className="h-3 tt-mosaic-cyan" aria-hidden="true" />
+              <div className="px-4 sm:px-5 pt-4 pb-3 border-b-2 border-[#00e5ff]">
+                <h2 className="text-2xl sm:text-3xl font-black tracking-[0.02em] leading-none">
+                  <span className="text-[#00d455]">400</span>{' '}
+                  <span className="text-[#f7f715]">ELUVIXOS</span>{' '}
+                  <span className="text-[#f3f2f2]">{RELEASE_TAG}</span>
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm font-bold text-[#f3f2f2] uppercase tracking-[0.04em]">
+                  5-ROLE LINUX 6.12 LTS APPLIANCE
+                </p>
+              </div>
+              <div className="h-2.5 tt-mosaic-cyan opacity-80" aria-hidden="true" />
+              <ul className="px-4 sm:px-5 py-4 space-y-2.5 text-xs sm:text-sm text-[#f3f2f2] flex-1 leading-snug">
+                <li>• 1. NFTABLES FIREWALL <span className="text-[#00d455] font-bold">[SHIELDED]</span></li>
+                <li>• 2. OPENZFS NAS <span className="text-[#00d455] font-bold">[ENCRYPTED]</span></li>
+                <li>• 3. K3S LIGHTWEIGHT KUBERNETES</li>
+                <li>• 4. KVM/LXC HYPERVISOR</li>
+                <li>• 5. VIGILANTE SOC MONITOR</li>
+                <li>
+                  • STATUS:{' '}
+                  <span className="text-[#00e5ff] font-bold">IMMUTABLE [{RELEASE_TAG}]</span>
+                </li>
+              </ul>
+              <div className="px-4 sm:px-5 pb-4 pt-2 flex items-center justify-between text-xs font-black">
                 <Link
                   href="/os"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-3 text-sm font-semibold hover:border-indigo-500/50 transition"
+                  className="text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#000000] px-2 py-1 uppercase"
                 >
-                  <Server className="w-4 h-4 text-indigo-400" />
-                  EluvixOS Appliance
+                  [400] OPEN ELUVIXOS &rarr;
                 </Link>
+                <a
+                  href="https://github.com/Eluvixos/eluvixos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#c8c8c8] hover:text-[#f7f715] uppercase"
+                >
+                  GITHUB
+                </a>
               </div>
-            </div>
+              <div className="h-3 tt-mosaic-white" aria-hidden="true" />
+            </article>
           </div>
-        </section>
 
-        {/* Three Pillars Grid */}
-        <section className="py-20 border-b border-[var(--theme-border)]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-12">
-              <h2 className="text-3xl font-bold tracking-tight">Three Pillars. Clean Boundaries.</h2>
-              <p className="mt-3 text-[var(--theme-text-muted)] max-w-2xl">
-                Each layer lives in its own focused repository with explicit HTTP contracts and
-                strict security boundaries — deploy one pillar or run the entire stack together.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.id}
-                    className={`rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-6 flex flex-col justify-between transition ${pillar.cardHover}`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className={`w-11 h-11 rounded-xl border flex items-center justify-center ${pillar.accent}`}>
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--theme-border)] text-[var(--theme-text-muted)]">
-                          {pillar.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-bold">{pillar.name}</h3>
-                      <p className="text-xs font-mono text-[var(--theme-text-muted)] mt-1 mb-4">
-                        {pillar.subtitle}
-                      </p>
-                      <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed mb-5">
-                        {pillar.desc}
-                      </p>
-
-                      <ul className="space-y-2 mb-6">
-                        {pillar.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-xs text-[var(--theme-text)]/90">
-                            <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--theme-accent)] mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-4 border-t border-[var(--theme-border)] flex items-center justify-between text-xs font-medium">
-                      <Link
-                        href={pillar.href}
-                        className="inline-flex items-center gap-1.5 text-[var(--theme-accent)] hover:underline"
-                      >
-                        Learn more <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <a
-                        href={pillar.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]"
-                      >
-                        GitHub <ExternalLink className="w-3 h-3" />
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Architecture Flow */}
-        <section className="py-20 border-b border-[var(--theme-border)]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10">
-              <h2 className="text-3xl font-bold tracking-tight">How the Stack Connects</h2>
-              <p className="mt-3 text-[var(--theme-text-muted)] max-w-2xl">
-                Requests flow downward from your personal assistant through deterministic routing
-                and privacy enforcement onto sovereign compute, guarded at the network perimeter.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
-              {[
-                { label: 'Eluvix AI', detail: ':3590 · Secretary Mode', icon: Bot },
-                { label: 'Eluvix Router', detail: ':3588 · DLP & Switchyard', icon: Network },
-                { label: 'Compute Pool', detail: 'vLLM · Ollama · Cloud', icon: Zap },
-                { label: 'EluvixOS', detail: 'nftables · ZFS · K3s · KVM', icon: Server },
-                { label: 'Axonwall UKI', detail: 'Go PID 1 Edge Perimeter', icon: Lock },
-              ].map((step, idx) => {
-                const Icon = step.icon;
-                return (
-                  <div
-                    key={step.label}
-                    className="rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-4 flex flex-col gap-2 relative"
-                  >
-                    <div className="flex items-center justify-between">
-                      <Icon className="w-5 h-5 text-[var(--theme-accent)]" />
-                      <span className="text-[10px] font-mono text-[var(--theme-text-muted)]">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <div className="font-semibold text-sm">{step.label}</div>
-                    <div className="text-xs font-mono text-[var(--theme-text-muted)]">
-                      {step.detail}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Companion Ecosystem */}
-        <section className="py-20 border-b border-[var(--theme-border)]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10">
-              <h2 className="text-3xl font-bold tracking-tight">Companion Ecosystem</h2>
-              <p className="mt-3 text-[var(--theme-text-muted)] max-w-2xl">
-                Purpose-built sibling projects that handle minimal UEFI edge perimeters and
-                optional multi-tenant billing without bloating the core Eluvix repositories.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {COMPANIONS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.name}
-                    className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-6 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="inline-flex items-center gap-2.5">
-                          <Icon className="w-5 h-5 text-[var(--theme-accent)]" />
-                          <h3 className="text-xl font-bold">{item.name}</h3>
-                        </div>
-                        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--theme-border)] text-[var(--theme-text-muted)]">
-                          {item.badge}
-                        </span>
-                      </div>
-                      <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                    <div className="mt-5 pt-4 border-t border-[var(--theme-border)]">
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--theme-accent)] hover:underline"
-                      >
-                        {item.cta} <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Quick Links Footer CTA */}
-        <section className="py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <h2 className="text-2xl font-bold">Ready to inspect the architecture or docs?</h2>
-              <p className="text-sm text-[var(--theme-text-muted)] mt-1">
-                Browse the full technical documentation, live console demos, and release artifacts.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
+          {/* Primary Yellow CTA Band with Checker Mosaic Flanks */}
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-0 border-2 border-[#3a3a3a] bg-[#000000]">
+            <div className="hidden md:block tt-checker-band min-h-[56px]" aria-hidden="true" />
+            <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-3 bg-[#000000] border-x-2 border-[#f3f2f2]">
               <Link
-                href="/docs"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--theme-accent)]/50 transition"
+                href="/os"
+                className="bg-[#f7f715] text-[#000000] px-5 sm:px-7 py-2.5 text-sm sm:text-xl font-black tracking-[0.04em] uppercase hover:bg-[#00e5ff]"
               >
-                <Terminal className="w-4 h-4 text-[var(--theme-accent)]" />
-                Documentation
+                [400] EXPLORE ELUVIXOS {RELEASE_TAG}
               </Link>
               <Link
-                href="/releases"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--theme-accent)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition"
+                href="/demo/"
+                className="bg-[#000000] text-[#f3f2f2] border-2 border-[#f3f2f2] px-4 py-2.5 text-sm sm:text-lg font-black tracking-[0.05em] uppercase hover:bg-[#f3f2f2] hover:text-[#000000]"
               >
-                <Boxes className="w-4 h-4" />
-                Releases ({RELEASE_TAG})
+                [DEMO]
               </Link>
+            </div>
+            <div className="hidden md:block tt-checker-band min-h-[56px]" aria-hidden="true" />
+          </div>
+
+          {/* 400 CORE ROLES Strip */}
+          <div className="bg-[#090909] border-2 border-[#3a3a3a] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg sm:text-xl font-black text-[#f7f715] tracking-[0.04em] uppercase">
+              400 CORE ROLES
+            </h2>
+            <p className="text-xs sm:text-sm font-bold text-[#f3f2f2] tracking-[0.04em] uppercase">
+              • NFTABLES FIREWALL • OPENZFS NAS • K3S • KVM/LXC • VIGILANTE SOC
+            </p>
+          </div>
+        </section>
+
+        {/* Below-the-fold Teletext Page 410: How the Stack Connects */}
+        <section className="px-2 sm:px-3 py-8 border-t-2 border-[#3a3a3a]">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+              <h2 className="text-xl sm:text-2xl font-black text-[#f7f715] uppercase tracking-[0.04em]">
+                410 HOW THE STACK CONNECTS
+              </h2>
+              <span className="text-xs text-[#00e5ff] uppercase font-bold">
+                EXPLICIT HTTP CONTRACTS · STRICT BOUNDARIES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {STACK_FLOW.map((step) => (
+                <div
+                  key={step.code}
+                  className={`bg-[#090909] border-2 ${step.border} p-4 flex flex-col gap-1.5`}
+                >
+                  <div className="flex items-center justify-between text-xs font-black">
+                    <span className={step.color}>{step.code}</span>
+                    <span className="text-[#c8c8c8]">LAYER</span>
+                  </div>
+                  <div className="text-base font-black text-[#f3f2f2] tracking-wide">
+                    {step.name}
+                  </div>
+                  <div className="text-xs text-[#c8c8c8]">{step.detail}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Below-the-fold Teletext Page 420: Companion Ecosystem (light cross-links) */}
+        <section className="px-2 sm:px-3 py-8 border-t-2 border-[#3a3a3a]">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+              <h2 className="text-xl sm:text-2xl font-black text-[#f7f715] uppercase tracking-[0.04em]">
+                420 COMPANION ECOSYSTEM
+              </h2>
+              <span className="text-xs text-[#c8c8c8] uppercase">
+                SEPARATE REPOSITORIES · CLEAN INTERFACES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-[#090909] border-2 border-[#00d455] p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="text-lg font-black text-[#00d455] uppercase">
+                      AXONWALL EDGE UKI
+                    </h3>
+                    <span className="bg-[#00d455] text-[#000000] px-2 py-0.5 text-[11px] font-black uppercase">
+                      CGO_ENABLED=0
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#f3f2f2] leading-relaxed">
+                    Dedicated single-file UEFI UKI edge firewall with pure-Go PID 1{' '}
+                    <code className="text-[#00e5ff]">/init</code> and zero shell attack surface (
+                    <code className="text-[#00e5ff]">CONFIG_MODULES=n</code>). Runs at the perimeter
+                    in front of EluvixOS.
+                  </p>
+                </div>
+                <a
+                  href="https://axonwall.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-black text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#000000] px-2 py-1 self-start uppercase"
+                >
+                  VISIT AXONWALL.COM &rarr;
+                </a>
+              </div>
+
+              <div className="bg-[#090909] border-2 border-[#00e5ff] p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="text-lg font-black text-[#00e5ff] uppercase">
+                      BILLAMA 4.1 BILLING
+                    </h3>
+                    <span className="bg-[#00e5ff] text-[#000000] px-2 py-0.5 text-[11px] font-black uppercase">
+                      OPTIONAL
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#f3f2f2] leading-relaxed">
+                    Multi-tenant Prisma billing engine, metered app entitlements, config
+                    marketplace, and sovereign GPU clearinghouse — sharing ETTC and PrefixRadixTree
+                    classifiers with Eluvix Router.
+                  </p>
+                </div>
+                <a
+                  href="https://billama.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-black text-[#f7f715] hover:bg-[#f7f715] hover:text-[#000000] px-2 py-1 self-start uppercase"
+                >
+                  VISIT BILLAMA.NET &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--theme-border)] py-8 text-xs text-[var(--theme-text-muted)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-[var(--theme-accent)]" />
-            <span>Eluvix Sovereign Stack — Open-source AI, Routing &amp; Linux Infrastructure</span>
+      {/* Footer */}
+      <footer className="border-t-2 border-[#3a3a3a] bg-[#000000] pt-4">
+        <div className="max-w-7xl mx-auto px-4 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#c8c8c8]">
+          <div>
+            <span className="text-[#f7f715] font-black">ELUVIX</span> — OPEN-SOURCE AI, ROUTING
+            &amp; LINUX INFRASTRUCTURE ({RELEASE_TAG})
           </div>
-          <div className="flex items-center gap-5">
-            <Link href="/eluvix" className="hover:text-[var(--theme-text)]">Eluvix</Link>
-            <Link href="/router" className="hover:text-[var(--theme-text)]">Router</Link>
-            <Link href="/os" className="hover:text-[var(--theme-text)]">EluvixOS</Link>
-            <a href="https://axonwall.com" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--theme-text)]">Axonwall</a>
-            <a href="https://billama.net" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--theme-text)]">Billama</a>
+          <div className="flex flex-wrap items-center gap-4 uppercase font-bold">
+            <Link href="/eluvix" className="text-[#00d455] hover:underline">200 ELUVIX</Link>
+            <Link href="/router" className="text-[#f7f715] hover:underline">300 ROUTER</Link>
+            <Link href="/os" className="text-[#00e5ff] hover:underline">400 OS</Link>
+            <Link href="/docs" className="text-[#f3f2f2] hover:underline">500 DOCS</Link>
+            <Link href="/releases" className="text-[#f3f2f2] hover:underline">900 RELEASES</Link>
+            <a href="https://axonwall.com" target="_blank" rel="noopener noreferrer" className="text-[#c8c8c8] hover:text-[#00d455]">
+              AXONWALL
+            </a>
           </div>
         </div>
+        <FastextBar />
       </footer>
     </div>
   );

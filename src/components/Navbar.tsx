@@ -1,658 +1,200 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import {
-  ChevronDown,
-  Layers,
-  Zap,
-  Cpu,
-  EyeOff,
-  FileText,
-  ShieldAlert,
-  ArrowRightLeft,
-  Terminal,
-  Sparkles,
-  Server,
-  Download,
-  ExternalLink,
-  Menu,
-  X,
-  KeyRound,
-  Bug,
-  Database,
-  Lock,
-  Boxes,
-  Bot,
-  Users,
-  Binary,
-} from 'lucide-react';
-import { Logo } from './Logo';
-import { ThemeSwitcher } from './ThemeSwitcher';
-import { RELEASE_TAG } from '@/lib/release';
+import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
+import { RELEASE_TAG, RELEASE_DATE } from '@/lib/release';
+import { TeletextClock } from './TeletextHomeClient';
 
-interface DropdownItem {
-  title: string;
-  desc: string;
-  href: string;
-  icon: any;
-  badge?: string;
-  external?: boolean;
+const NAV_PAGES = [
+  { page: '100', label: 'HOME', href: '/' },
+  { page: '200', label: 'ELUVIX', href: '/eluvix' },
+  { page: '300', label: 'ROUTER', href: '/router' },
+  { page: '400', label: 'OS', href: '/os' },
+  { page: '500', label: 'DOCS', href: '/docs' },
+  { page: '600', label: 'ARCH', href: '/architecture' },
+  { page: '900', label: 'RELEASES', href: '/releases' },
+];
+
+export const FASTEXT_BAR = [
+  { label: 'RED: CEILING', href: '/#ceiling', bg: 'bg-[#f60808]', fg: 'text-[#ffffff]' },
+  { label: 'GREEN: 200 ELUVIX', href: '/eluvix', bg: 'bg-[#00d455]', fg: 'text-[#000000]' },
+  { label: 'YELLOW: 300 ROUTER', href: '/router', bg: 'bg-[#f7f715]', fg: 'text-[#000000]' },
+  { label: 'CYAN: 400 OS', href: '/os', bg: 'bg-[#00e5ff]', fg: 'text-[#000000]' },
+];
+
+function pageCodeForPath(pathname: string): string {
+  if (pathname.startsWith('/eluvix')) return 'P200';
+  if (pathname.startsWith('/router')) return 'P300';
+  if (pathname.startsWith('/os')) return 'P400';
+  if (pathname.startsWith('/docs')) return 'P500';
+  if (pathname.startsWith('/architecture')) return 'P600';
+  if (pathname.startsWith('/releases')) return 'P900';
+  return 'P100';
 }
 
-const PRODUCT_ITEMS: DropdownItem[] = [
-  {
-    title: 'Eluvix (Personal AI)',
-    desc: 'Standalone local-first executive assistant, Secretary Mode 2.0, calendar & approvals',
-    href: '/eluvix',
-    icon: Bot,
-    badge: ':3590',
-  },
-  {
-    title: 'Eluvix Router',
-    desc: 'Switchyard L7 AI gateway, Visual Node Routing Editor, DLP & 8 agent harnesses',
-    href: '/router',
-    icon: Sparkles,
-    badge: ':3588',
-  },
-  {
-    title: 'EluvixOS Appliance',
-    desc: '5 modular core roles: core-firewall, core-nas, core-k3s, core-virt & core-vigilante',
-    href: '/os',
-    icon: Server,
-    badge: 'OS',
-  },
-  {
-    title: 'Axonwall Edge UKIs',
-    desc: 'Pure-Go (CGO_ENABLED=0) PID 1 firewall & zero-shell UEFI UKI builder',
-    href: 'https://axonwall.com',
-    icon: Cpu,
-    badge: 'UKI',
-    external: true,
-  },
-  {
-    title: 'Billama 4.1 Billing',
-    desc: 'Optional metered entitlements, config marketplace & sovereign GPU clearing',
-    href: 'https://billama.net',
-    icon: Layers,
-    badge: 'Billing',
-    external: true,
-  },
-  {
-    title: 'Vigilante Autonomous SOC & SOAR',
-    desc: 'Autonomous containment, honeynet deception mesh, PCAP forensics & data lake',
-    href: '/docs/vigilante-cyber-ops',
-    icon: ShieldAlert,
-    badge: 'SOC',
-  },
-  {
-    title: 'Post-Quantum Rosenpass VPN',
-    desc: 'Classic McEliece 460896 + ML-KEM-512 (Kyber-512) hybrid WireGuard PSK rotation',
-    href: '/docs/post-quantum-rosenpass',
-    icon: KeyRound,
-    badge: 'PQ-KEM',
-  },
-  {
-    title: 'Unified OpenLDAP & OIDC SSO',
-    desc: 'OpenLDAP lightweight tier + FreeIPA enterprise super mode, RBAC & RADIUS',
-    href: '/docs/identity-openldap-sso',
-    icon: Users,
-    badge: 'SSO',
-  },
-];
-
-const DOCS_ITEMS: DropdownItem[] = [
-  {
-    title: `Documentation Hub (${RELEASE_TAG})`,
-    desc: 'All 26 technical guides: Btrfs + Snapper, Minimal Edition, Blackbox Harvester, KSPP kernels, Browser K9s & API',
-    href: '/docs',
-    icon: FileText,
-    badge: '26 Guides',
-  },
-  {
-    title: 'Blackbox Threat-LLM Harvester',
-    desc: 'Opt-in Ring-0 TCX/tracepoint flight recorder, DLP scrubber & SFT/Parquet exporter',
-    href: '/docs/threat-harvester',
-    icon: Binary,
-    badge: 'eBPF+LLM',
-  },
-  {
-    title: 'Custom Hardened Kernels & Studio',
-    desc: 'Hardware-locked localmodconfig builds, 25-check audit & ZBM safe staging',
-    href: '/docs/custom-kernel',
-    icon: Lock,
-    badge: 'KSPP',
-  },
-  {
-    title: 'MCP Security AI & Guardrails',
-    desc: 'Model Context Protocol kill switch, table inet axonwall_mcp & TTL tactical leases',
-    href: '/docs/mcp-ai-control',
-    icon: Bot,
-    badge: 'New',
-  },
-  {
-    title: 'Vigilante Autonomous SOC',
-    desc: 'SOAR active containment, deception mesh, PCAP forensics & 12 SOC packages',
-    href: '/docs/vigilante-cyber-ops',
-    icon: ShieldAlert,
-    badge: 'New',
-  },
-  {
-    title: 'KVM & LXC Hypervisor',
-    desc: 'QEMU/KVM VMs, LXC containers, VFIO passthrough, Cloud-Init & Hosted Edge UKI',
-    href: '/docs/kvm-lxc-hypervisor',
-    icon: Boxes,
-    badge: 'New',
-  },
-  {
-    title: 'OpenLDAP & Enterprise SSO',
-    desc: 'OpenLDAP syncrepl or FreeIPA super mode (spike-gated), OIDC/SAML SSO & FreeRADIUS',
-    href: '/docs/identity-openldap-sso',
-    icon: Users,
-    badge: 'SSO',
-  },
-  {
-    title: 'Eluvix Sovereign AI Router',
-    desc: 'Switchyard 4-tier routing, reversible PII/secret tokenization & agent harnesses',
-    href: '/docs/eluvix-ai-router',
-    icon: Sparkles,
-    badge: 'AI',
-  },
-  {
-    title: 'Super-Slim Edge NGFW (UEFI UKI)',
-    desc: 'Single-file EFI UKI, pure-Go PID 1, Cloud-Init, Dual-Stack IPv6 & Edge HA',
-    href: '/docs/edge-uki-ngfw',
-    icon: Cpu,
-    badge: 'UKI',
-  },
-  {
-    title: 'Ghost-in-the-Ring & BPF-LSM Guard',
-    desc: 'CVE-2026-31431 Copy Fail block, io_uring lockdown, PMU LBR & 6 malware engines',
-    href: '/docs/ghost-in-the-ring-rootkits',
-    icon: Bug,
-    badge: 'Ring-0',
-  },
-  {
-    title: 'ZFSBootMenu, Btrfs + Snapper & 2-Host HA',
-    desc: 'UEFI ZFS Boot Environments, Btrfs + Snapper Root RAID-1, Minimal edition & 2-Host HA cluster',
-    href: '/docs/installer-raid-zfs',
-    icon: Database,
-    badge: 'ZBM/Btrfs',
-  },
-  {
-    title: 'Neovim Super Configurator & CLI',
-    desc: 'Form-driven Lua TUI (eluvixctl / axonwall-config), axonwall-opshell & Etckeeper Git diffs',
-    href: '/docs/cli-super-configurator',
-    icon: Terminal,
-    badge: 'TUI',
-  },
-];
-
-const EXPLORE_ITEMS: DropdownItem[] = [
-  {
-    title: `Releases & Downloads (${RELEASE_TAG})`,
-    desc: 'Unified NGFW + Minimal + Vault + K3s-Storage ISO, Edge UKI (.efi), Cloud QCOW2 & .deb',
-    href: '/releases',
-    icon: Download,
-    badge: RELEASE_TAG,
-  },
-  {
-    title: 'Live Web Console Demo',
-    desc: 'Full-featured interactive appliance sandbox running in your browser',
-    href: '/demo/',
-    icon: Sparkles,
-    badge: 'Sandbox',
-  },
-  {
-    title: 'System Architecture Blueprint',
-    desc: '5 core roles, 14 /etc/eluvixos/*.yaml files, BPF-LSM Ring-0 & data plane design',
-    href: '/architecture',
-    icon: Lock,
-  },
-  {
-    title: 'Hardware Appliances',
-    desc: 'Turnkey 1U/2U rackmount and fanless mini-desktop appliances with port 2966',
-    href: '/#appliances',
-    icon: Server,
-  },
-  {
-    title: 'GitHub Repository',
-    desc: 'Open-source GPLv2 source code, issues, PRs, and community roadmap',
-    href: 'https://github.com/Eluvixos/eluvixos',
-    icon: ExternalLink,
-    external: true,
-  },
-];
-
-type MenuId = 'product' | 'docs' | 'explore';
+export function FastextBar({ className = '' }: { className?: string }) {
+  return (
+    <div
+      className={`grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#000000] px-2 py-1.5 ${className}`}
+      role="navigation"
+      aria-label="Fastext quick keys"
+    >
+      {FASTEXT_BAR.map((item) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          className={`${item.bg} ${item.fg} px-2 py-1.5 text-center text-xs sm:text-sm font-black tracking-[0.05em] uppercase whitespace-nowrap hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3f2f2]`}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export function Navbar() {
-  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
-  const triggerRefs = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
-  const panelRefs = useRef<Partial<Record<MenuId, HTMLDivElement | null>>>({});
-  const openMenuRef = useRef<MenuId | null>(null);
-  openMenuRef.current = openMenu;
+  const pathname = usePathname() || '/';
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const currentPage = pageCodeForPath(pathname);
 
-  // Close dropdown on outside click or Escape key (Escape returns focus to the trigger)
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setOpenMenu(null);
-      }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMobileOpen(false);
     }
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        const wasOpen = openMenuRef.current;
-        setOpenMenu(null);
-        setMobileMenuOpen(false);
-        if (wasOpen) {
-          triggerRefs.current[wasOpen]?.focus();
-        }
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const toggleDropdown = (menu: MenuId) => {
-    setOpenMenu((prev) => (prev === menu ? null : menu));
-  };
-
-  // Arrow-key navigation between the links inside an open dropdown panel.
-  const handlePanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href]'));
-    if (items.length === 0) return;
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowDown') {
-      nextIndex = currentIndex + 1 >= items.length ? 0 : currentIndex + 1;
-    } else if (event.key === 'ArrowUp') {
-      nextIndex = currentIndex - 1 < 0 ? items.length - 1 : currentIndex - 1;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = items.length - 1;
-    }
-    if (nextIndex === null) return;
-    event.preventDefault();
-    items[nextIndex].focus();
-  };
-
-  // ArrowDown on a trigger opens its menu and moves focus to the first item.
-  const handleTriggerKeyDown = (menu: MenuId) => (event: React.KeyboardEvent) => {
-    if (event.key !== 'ArrowDown') return;
-    event.preventDefault();
-    if (openMenu !== menu) {
-      setOpenMenu(menu);
-    }
-    requestAnimationFrame(() => {
-      panelRefs.current[menu]?.querySelector<HTMLElement>('a[href]')?.focus();
-    });
-  };
-
   return (
-    <header className="sticky top-0 z-50 bg-[var(--theme-bg)]/95 border-b border-[var(--theme-border)]/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" ref={navRef}>
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <Logo variant="badge" size="sm" showSubtext={false} />
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition-colors">
-              EluvixOS
-            </span>
-            <span className="hidden sm:inline text-[10px] text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 font-semibold">
-              Linux + nftables
-            </span>
-          </div>
-        </Link>
-
-        {/* Center: Simplified Dropdown Menus */}
-        <nav className="hidden md:flex items-center gap-1 sm:gap-2">
-          {/* Dropdown 1: Product / Platform */}
-          <div className="relative">
-            <button
-              id="nav-trigger-product"
-              ref={(el) => {
-                triggerRefs.current.product = el;
-              }}
-              onClick={() => toggleDropdown('product')}
-              onKeyDown={handleTriggerKeyDown('product')}
-              aria-expanded={openMenu === 'product'}
-              aria-haspopup="true"
-              aria-controls="nav-menu-product"
-              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
-                openMenu === 'product'
-                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
-                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
-              }`}
-            >
-              <span>Platform</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'product' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
-                }`}
-              />
-            </button>
-
-            {openMenu === 'product' && (
-              <div
-                id="nav-menu-product"
-                ref={(el) => {
-                  panelRefs.current.product = el;
-                }}
-                role="menu"
-                aria-labelledby="nav-trigger-product"
-                onKeyDown={handlePanelKeyDown}
-                className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
-              >
-                {PRODUCT_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={() => setOpenMenu(null)}
-                      role="menuitem"
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] group-hover:bg-[var(--theme-accent)] group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-[var(--theme-accent-hover)] transition-colors">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
-                          {item.desc}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Dropdown 2: Documentation */}
-          <div className="relative">
-            <button
-              id="nav-trigger-docs"
-              ref={(el) => {
-                triggerRefs.current.docs = el;
-              }}
-              onClick={() => toggleDropdown('docs')}
-              onKeyDown={handleTriggerKeyDown('docs')}
-              aria-expanded={openMenu === 'docs'}
-              aria-haspopup="true"
-              aria-controls="nav-menu-docs"
-              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
-                openMenu === 'docs'
-                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
-                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
-              }`}
-            >
-              <span>Documentation</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'docs' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
-                }`}
-              />
-            </button>
-
-            {openMenu === 'docs' && (
-              <div
-                id="nav-menu-docs"
-                ref={(el) => {
-                  panelRefs.current.docs = el;
-                }}
-                role="menu"
-                aria-labelledby="nav-trigger-docs"
-                onKeyDown={handlePanelKeyDown}
-                className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
-              >
-                {DOCS_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={() => setOpenMenu(null)}
-                      role="menuitem"
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-cyan-300 transition-colors">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
-                          {item.desc}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Dropdown 3: Explore & Demo */}
-          <div className="relative">
-            <button
-              id="nav-trigger-explore"
-              ref={(el) => {
-                triggerRefs.current.explore = el;
-              }}
-              onClick={() => toggleDropdown('explore')}
-              onKeyDown={handleTriggerKeyDown('explore')}
-              aria-expanded={openMenu === 'explore'}
-              aria-haspopup="true"
-              aria-controls="nav-menu-explore"
-              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
-                openMenu === 'explore'
-                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
-                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
-              }`}
-            >
-              <span>Explore</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'explore' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
-                }`}
-              />
-            </button>
-
-            {openMenu === 'explore' && (
-              <div
-                id="nav-menu-explore"
-                ref={(el) => {
-                  panelRefs.current.explore = el;
-                }}
-                role="menu"
-                aria-labelledby="nav-trigger-explore"
-                onKeyDown={handlePanelKeyDown}
-                className="absolute left-0 mt-2 w-80 p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
-              >
-                {EXPLORE_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isExternal = item.external;
-                  const Comp = isExternal ? 'a' : Link;
-                  const extraProps = isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-                  return (
-                    <Comp
-                      key={item.title}
-                      href={item.href}
-                      onClick={() => setOpenMenu(null)}
-                      role="menuitem"
-                      {...(extraProps as any)}
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-indigo-300 transition-colors">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
-                          {item.desc}
-                        </div>
-                      </div>
-                    </Comp>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Direct link: Releases */}
+    <header className="sticky top-0 z-50 bg-[#000000] tt-site">
+      {/* Primary Blue Broadcast Header Bar */}
+      <div className="bg-[#0808f4] text-[#f3f2f2] px-3 sm:px-5 h-12 flex items-center justify-between gap-4 font-mono">
+        <div className="flex items-center gap-3 sm:gap-5 min-w-0">
           <Link
-            href="/releases"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60 transition-colors"
+            href="/"
+            className="flex items-center gap-3 sm:gap-4 min-w-0 hover:underline decoration-2 underline-offset-4"
           >
-            <Download className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" />
-            <span>Releases</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
-              {RELEASE_TAG}
+            <span className="font-black text-base sm:text-xl tracking-wider text-[#f3f2f2] shrink-0">
+              {currentPage}
+            </span>
+            <span className="font-black text-base sm:text-xl tracking-[0.06em] text-[#f7f715] uppercase truncate">
+              ELUVIX TELETEXT
             </span>
           </Link>
-        </nav>
+          <span className="hidden lg:inline font-bold text-sm text-[#f3f2f2] uppercase">
+            {RELEASE_DATE}
+          </span>
+          <span className="hidden md:inline font-black text-sm text-[#f7f715]">
+            {RELEASE_TAG}
+          </span>
+        </div>
 
-        {/* Right Actions: Theme Switcher & Order Button at the end */}
-        <div className="flex items-center gap-3">
-          <ThemeSwitcher />
+        {/* Right: compact page directory (lg+) + UTC Clock + Mobile Toggle */}
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Primary pages">
+            {NAV_PAGES.map((item) => {
+              const active =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.page}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-2 py-1 text-xs font-black tracking-wider uppercase ${
+                    active
+                      ? 'bg-[#f7f715] text-[#000000]'
+                      : 'text-[#f3f2f2] hover:bg-[#000000] hover:text-[#00e5ff]'
+                  }`}
+                >
+                  {item.page} {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/demo/"
+              className="ml-1 px-2 py-1 text-xs font-black tracking-wider uppercase bg-[#000000] text-[#00e5ff] hover:bg-[#f7f715] hover:text-[#000000]"
+            >
+              [DEMO]
+            </Link>
+          </nav>
 
-          {/* Order Button at the end */}
-          <Link
-            href="/#appliances"
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition shadow-lg shadow-black/60 flex items-center gap-1.5"
-          >
-            <Server className="w-3.5 h-3.5" />
-            <span>Order</span>
-          </Link>
+          <div className="hidden sm:block text-base sm:text-lg">
+            <TeletextClock />
+          </div>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)] transition-colors"
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
+            aria-expanded={mobileOpen}
+            aria-controls="teletext-mobile-drawer"
+            className="xl:hidden p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center bg-[#000000] text-[#f7f715] cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div id="mobile-nav-drawer" className="md:hidden border-t border-[var(--theme-border)] bg-[var(--theme-card)]/95 backdrop-blur-xl px-4 py-4 max-h-[82vh] overflow-y-auto space-y-4 duration-150">
-          <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
-              Platform
-            </span>
-            {PRODUCT_ITEMS.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
-              >
-                <span>{item.title}</span>
-                {item.badge && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
-                    {item.badge}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
+      {/* Top Fastext Color-Key Bar */}
+      <FastextBar className="border-b-2 border-[#000000]" />
 
-          <div className="space-y-1 border-t border-[var(--theme-border)]/60 pt-3">
-            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
-              Documentation
-            </span>
-            {DOCS_ITEMS.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
-              >
-                <span>{item.title}</span>
-                {item.badge && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    {item.badge}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-
-          <div className="space-y-1 border-t border-[var(--theme-border)]/60 pt-3">
-            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
-              Explore &amp; Demo
-            </span>
-            {EXPLORE_ITEMS.map((item) => {
-              const Comp = item.external ? 'a' : Link;
-              const extra = item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+      {/* Mobile / Tablet Drawer */}
+      {mobileOpen && (
+        <div
+          id="teletext-mobile-drawer"
+          className="xl:hidden bg-[#000000] border-b-4 border-[#f7f715] px-4 py-4 font-mono"
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {NAV_PAGES.map((item) => {
+              const active =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(item.href);
               return (
-                <Comp
-                  key={item.title}
+                <Link
+                  key={item.page}
                   href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  {...(extra as any)}
-                  className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-3 py-2.5 text-xs font-black uppercase border-2 ${
+                    active
+                      ? 'bg-[#f7f715] text-[#000000] border-[#f7f715]'
+                      : 'bg-[#090909] text-[#f3f2f2] border-[#3a3a3a] hover:border-[#00e5ff] hover:text-[#00e5ff]'
+                  }`}
                 >
-                  <span>{item.title}</span>
-                  {item.badge && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
-                      {item.badge}
-                    </span>
-                  )}
-                </Comp>
+                  {item.page} {item.label}
+                </Link>
               );
             })}
-          </div>
-
-          <div className="pt-2 border-t border-[var(--theme-border)]">
             <Link
-              href="/#appliances"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] flex items-center justify-center gap-2 shadow-lg shadow-black/60"
+              href="/demo/"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs font-black uppercase border-2 bg-[#0808f4] text-[#f7f715] border-[#00e5ff] hover:bg-[#f7f715] hover:text-[#000000]"
             >
-              <Server className="w-4 h-4" />
-              <span>Order Appliance</span>
+              [DEMO] CONSOLE
             </Link>
+          </div>
+          <div className="mt-3 pt-3 border-t-2 border-[#3a3a3a] flex flex-wrap gap-4 text-xs text-[#c8c8c8]">
+            <a
+              href="https://github.com/Eluvixos/eluvixos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#00e5ff] hover:underline"
+            >
+              GITHUB: Eluvixos/eluvixos
+            </a>
+            <a
+              href="https://axonwall.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#00d455] hover:underline"
+            >
+              PERIMETER: axonwall.com
+            </a>
           </div>
         </div>
       )}

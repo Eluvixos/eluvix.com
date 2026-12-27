@@ -1,0 +1,58 @@
+{
+  "name": "Eluvix Broadcast Teletext Magazine",
+  "site": "eluvix.com",
+  "world": "broadcast-programming-teletext-service",
+  "seed": "seed:ef1af51b70e32930",
+  "sourceOfTruth": "src/app/globals.css",
+  "tokens": {
+    "colors": {
+      "teletextBlack": "#000000",
+      "teletextPanel": "#090909",
+      "teletextBlue": "#0808f4",
+      "teletextBlueHi": "#2979ff",
+      "teletextYellow": "#f7f715",
+      "teletextWhite": "#f3f2f2",
+      "textMuted": "#c8c8c8",
+      "border": "#3a3a3a",
+      "teletextCyan": "#00e5ff",
+      "teletextGreen": "#00d455",
+      "teletextRed": "#f60808"
+    },
+    "fontFamily": {
+      "teletext": "\"JetBrainsMono NF\", \"Adwaita Mono\", \"Liberation Mono\", \"DejaVu Sans Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "fontVariantNumeric": "tabular-nums",
+    "radius": "0px",
+    "elevation": "none",
+    "mosaicUtilities": [
+      ".tt-mosaic-green",
+      ".tt-mosaic-yellow",
+      ".tt-mosaic-cyan",
+      ".tt-mosaic-white",
+      ".tt-checker-band"
+    ]
+  },
+  "navigation": {
+    "pages": [
+      { "code": "P100", "label": "HOME", "href": "/" },
+      { "code": "P200", "label": "ELUVIX", "href": "/eluvix" },
+      { "code": "P300", "label": "ROUTER", "href": "/router" },
+      { "code": "P400", "label": "OS", "href": "/os" },
+      { "code": "P500", "label": "DOCS", "href": "/docs" },
+      { "code": "P600", "label": "ARCH", "href": "/architecture" },
+      { "code": "P900", "label": "RELEASES", "href": "/releases" }
+    ],
+    "fastext": [
+      { "label": "RED: CEILING", "href": "/#ceiling", "bg": "#f60808", "fg": "#ffffff" },
+      { "label": "GREEN: 200 ELUVIX", "href": "/eluvix", "bg": "#00d455", "fg": "#000000" },
+      { "label": "YELLOW: 300 ROUTER", "href": "/router", "bg": "#f7f715", "fg": "#000000" },
+      { "label": "CYAN: 400 OS", "href": "/os", "bg": "#00e5ff", "fg": "#000000" }
+    ]
+  },
+  "rules": {
+    "zeroRoundedCorners": true,
+    "zeroGlowOrGradients": true,
+    "themeSwitchingScope": "/demo",
+    "signatureComponents": ["TeletextClock", "FastextBar", "CeilingRevealStrip"]
+  }
+}
