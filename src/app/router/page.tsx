@@ -65,18 +65,24 @@ export default function RouterPage() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
+            href="https://router.eluvix.com"
+            className="inline-flex items-center gap-2 bg-[#e2b857] hover:bg-[#f0cc74] px-5 py-2.5 text-sm font-semibold text-[#07070d] transition-colors"
+          >
+            Open router.eluvix.com <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
             href="https://github.com/Eluvixos/router"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 border border-[#28e5ff]/55 bg-[#0b0d17] px-5 py-2.5 text-sm font-semibold text-[#28e5ff] hover:bg-[#28e5ff]/10 transition-colors"
           >
             View on GitHub <ExternalLink className="w-4 h-4" />
           </a>
           <Link
             href="/docs/eluvix-ai-router"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-2.5 text-sm font-semibold hover:border-cyan-500/50 transition"
+            className="inline-flex items-center gap-2 border border-[#2a2419] bg-[#0b0d17] px-5 py-2.5 text-sm font-semibold text-[#f2edd9] hover:border-[#e2b857]/60 transition-colors"
           >
-            Read Router Docs <ArrowRight className="w-4 h-4 text-cyan-400" />
+            Read Router Docs <ArrowRight className="w-4 h-4 text-[#e2b857]" />
           </Link>
         </div>
 

@@ -315,6 +315,12 @@ export default function HomePage() {
               <Link href="/router" className="hover:text-[#28e5ff] transition-colors">
                 Router
               </Link>
+              <a
+                href="https://router.eluvix.com"
+                className="text-[#e2b857] hover:text-[#28e5ff] transition-colors"
+              >
+                router.eluvix.com
+              </a>
               <Link href="/os" className="hover:text-[#28e5ff] transition-colors">
                 EluvixOS
               </Link>

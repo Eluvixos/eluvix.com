@@ -69,16 +69,16 @@ export default function EluvixPage() {
             href="https://github.com/Eluvixos/eluvix"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--theme-accent)] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 bg-[#e2b857] hover:bg-[#f0cc74] px-5 py-2.5 text-sm font-semibold text-[#07070d] transition-colors"
           >
             View on GitHub <ExternalLink className="w-4 h-4" />
           </a>
-          <Link
-            href="/router"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-2.5 text-sm font-semibold hover:border-cyan-500/50 transition"
+          <a
+            href="https://router.eluvix.com"
+            className="inline-flex items-center gap-2 border border-[#28e5ff]/55 bg-[#0b0d17] px-5 py-2.5 text-sm font-semibold text-[#28e5ff] hover:bg-[#28e5ff]/10 transition-colors"
           >
-            Pair with Eluvix Router <ArrowRight className="w-4 h-4 text-cyan-400" />
-          </Link>
+            Pair with router.eluvix.com <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-14">
