@@ -41,16 +41,18 @@ export default function RouterPage() {
     <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] flex flex-col">
       <Navbar />
       <main className="flex-1 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] mb-8"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Eluvix Sovereign Stack
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Eluvix Sovereign Stack
+          </Link>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-400 mb-4">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Eluvixos/router · Port :3588</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Eluvixos/router · Port :3588</span>
+          </div>
         </div>
 
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">

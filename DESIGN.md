@@ -20,7 +20,7 @@ Source of truth: [`src/app/globals.css`](src/app/globals.css).
 | Border Gray | `--theme-border` | `#3a3a3a` | Structural 1px/2px panel and table rules |
 | Teletext Cyan | `--tt-cyan` / `--theme-accent-hover` | `#00e5ff` | Links, inline code, `h3` headings, `[DEMO]` key, `P400` fastext key |
 | Teletext Green | `--tt-green` / `--color-teletext-green` | `#00d455` | Status badges, `P200` fastext key, mosaic accent |
-| Teletext Red | `--tt-red` / `--color-teletext-red` | `#f60808` | Ceiling alert strip (`x-eluvix-model-ceiling`), `RED: CEILING` fastext key |
+| Teletext Red | `--tt-red` / `--color-teletext-red` | `#d90404` | Ceiling alert strip (`x-eluvix-model-ceiling`), `RED: CEILING` fastext key |
 
 ## Typography
 
@@ -60,9 +60,9 @@ A `[DEMO]` link routes to `/demo/`.
 ## Signature Components
 
 - **Fastext Color-Key Bar (`FastextBar`):** 4-key responsive grid (`grid-cols-2 sm:grid-cols-4`) on `#000000`:
-  - `RED: CEILING` → `/#ceiling` (`#f60808` / `#ffffff`)
+  - `RED: CEILING` → `/#ceiling` (`#d90404` / `#ffffff`)
   - `GREEN: 200 ELUVIX` → `/eluvix` (`#00d455` / `#000000`)
   - `YELLOW: 300 ROUTER` → `/router` (`#f7f715` / `#000000`)
   - `CYAN: 400 OS` → `/os` (`#00e5ff` / `#000000`)
-- **Ceiling Reveal Strip (`CeilingRevealStrip`):** Full-width `#f60808` interactive button displaying `x-eluvix-model-ceiling: LOCAL-ONLY [REVEAL]` (toggles to `[HIDE]`), alongside a `#000000`/`#00d455` badge (`[SOVEREIGN END-TO-END AI STACK YOU OWN]`). Expanding reveals a 3-column `#090909` drawer bordered with `border-x-4 border-b-4 border-[#f60808]`.
+- **Ceiling Reveal Strip (`CeilingRevealStrip`):** Full-width `#d90404` interactive button displaying `x-eluvix-model-ceiling: LOCAL-ONLY [REVEAL]` (toggles to `[HIDE]`), alongside a `#000000`/`#00d455` badge (`[SOVEREIGN END-TO-END AI STACK YOU OWN]`). Expanding reveals a 3-column `#090909` drawer bordered with `border-x-4 border-b-4 border-[#d90404]`.
 - **Theme Scoping (`/demo` only):** Public site pages always render the strict flat-black Teletext palette. Custom themes from `src/lib/themes.ts` are strictly scoped to `/demo`.

@@ -242,7 +242,7 @@ export function DemoSidebar({
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[var(--theme-text-muted)]">Dual-Root Slot:</span>
-          <span className="text-[var(--theme-text)] font-mono">Slot A [axon_root_a]</span>
+          <span className="text-[var(--theme-text)] font-mono">Slot A [eluvix_root_a]</span>
         </div>
       </div>
     </aside>

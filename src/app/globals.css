@@ -24,7 +24,7 @@
   --color-teletext-white: #f3f2f2;
   --color-teletext-cyan: #00e5ff;
   --color-teletext-green: #00d455;
-  --color-teletext-red: #f60808;
+  --color-teletext-red: #d90404;
 }
 
 @layer base {
@@ -60,7 +60,7 @@
     --tt-white: #f3f2f2;
     --tt-cyan: #00e5ff;
     --tt-green: #00d455;
-    --tt-red: #f60808;
+    --tt-red: #d90404;
 
     --font-teletext: "JetBrainsMono NF", "Adwaita Mono", "Liberation Mono", "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }

@@ -18,7 +18,7 @@ const NAV_PAGES = [
 ];
 
 export const FASTEXT_BAR = [
-  { label: 'RED: CEILING', href: '/#ceiling', bg: 'bg-[#f60808]', fg: 'text-[#ffffff]' },
+  { label: 'RED: CEILING', href: '/#ceiling', bg: 'bg-[#d90404]', fg: 'text-[#ffffff]' },
   { label: 'GREEN: 200 ELUVIX', href: '/eluvix', bg: 'bg-[#00d455]', fg: 'text-[#000000]' },
   { label: 'YELLOW: 300 ROUTER', href: '/router', bg: 'bg-[#f7f715]', fg: 'text-[#000000]' },
   { label: 'CYAN: 400 OS', href: '/os', bg: 'bg-[#00e5ff]', fg: 'text-[#000000]' },

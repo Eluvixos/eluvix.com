@@ -35,7 +35,7 @@ export function CeilingRevealStrip() {
         onClick={() => setRevealed((r) => !r)}
         aria-expanded={revealed}
         aria-controls="ceiling-details"
-        className="w-full bg-[#f60808] text-[#ffffff] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#d90404] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#f7f715]"
+        className="w-full bg-[#d90404] text-[#ffffff] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#b90303] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#f7f715]"
       >
         <span className="font-black text-base sm:text-xl md:text-2xl tracking-[0.03em] font-mono">
           x-eluvix-model-ceiling: LOCAL-ONLY{' '}
@@ -51,7 +51,7 @@ export function CeilingRevealStrip() {
       {revealed && (
         <div
           id="ceiling-details"
-          className="bg-[#090909] border-x-4 border-b-4 border-[#f60808] px-4 py-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm font-mono"
+          className="bg-[#090909] border-x-4 border-b-4 border-[#d90404] px-4 py-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm font-mono"
         >
           <div>
             <div className="text-[#f7f715] font-black uppercase tracking-wider mb-1">

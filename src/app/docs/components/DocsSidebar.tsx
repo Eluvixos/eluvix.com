@@ -155,7 +155,7 @@ export function DocsSidebar({ nav, onClose }: DocsSidebarProps) {
                         >
                           <span className="truncate">{entry.title}</span>
                           {entry.badge && (
-                            <span className={`text-[10px] px-1 py-0.5 font-black ${
+                            <span className={`ml-2 shrink-0 whitespace-nowrap text-[10px] px-1 py-0.5 font-black ${
                               isActive ? 'bg-[#000000] text-[#f7f715]' : 'bg-[#0808f4] text-[#f3f2f2]'
                             }`}>
                               {entry.badge}
@@ -169,7 +169,7 @@ export function DocsSidebar({ nav, onClose }: DocsSidebarProps) {
                         >
                           <span className="truncate">{entry.title}</span>
                           {entry.badge && (
-                            <span className="text-[10px] px-1 py-0.5 bg-[#111111] text-[#7a7a7a] font-mono">
+                            <span className="ml-2 shrink-0 whitespace-nowrap text-[10px] px-1 py-0.5 bg-[#111111] text-[#7a7a7a] font-mono">
                               {entry.badge}
                             </span>
                           )}

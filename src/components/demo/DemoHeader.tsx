@@ -39,7 +39,7 @@ export function DemoHeader({
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[color-mix(in_srgb,var(--theme-bg)_80%,transparent)] border border-[var(--theme-border)] text-xs">
           <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
-          <span className="font-mono font-semibold text-[var(--theme-text)]">axonwall-core</span>
+          <span className="font-mono font-semibold text-[var(--theme-text)]">eluvixos-core</span>
           <span className="text-[var(--theme-text-muted)] font-mono">|</span>
           <span className="font-mono text-[var(--theme-accent)]">port 2966</span>
         </div>
