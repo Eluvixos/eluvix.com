@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable local/scratch build & review artifacts
+/.impeccable/build/
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/
