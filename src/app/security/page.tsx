@@ -20,9 +20,9 @@ import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
   title:
-    'Eluvix Security Consulting | Penetration Testing, Sovereign Threat Hunts & Network Hardening',
+    'Eluvix Security Consulting | Enterprise & Public-Sector Penetration Testing, Threat Hunts & Hardening',
   description:
-    'Adversarial penetration testing, zero-exfiltration behavioral threat hunting, and defense-in-depth hardening across enterprise, government, air-gapped, and open-source networks — powered by Vigilante and AIeBPF.',
+    'Austin, TX security engineering: adversarial web application, citizen portal, API, network, Active Directory, and enclave penetration testing with zero-exfiltration AIeBPF + Vigilante evidence.',
 };
 
 const PROOF_STRIP = [
@@ -32,8 +32,8 @@ const PROOF_STRIP = [
     accent: 'text-[var(--theme-crimson)]',
   },
   {
-    value: 'PLATFORM-AGNOSTIC',
-    label: 'Enterprise, diplomatic/remote, air-gapped, hybrid & open-source networks',
+    value: 'FULL-STACK SCOPE',
+    label: 'Citizen web portals & APIs, enterprise cores, public-sector, air-gapped & OSS',
     accent: 'text-[var(--theme-cyan)]',
   },
   {
@@ -50,13 +50,23 @@ const PROOF_STRIP = [
 
 const ENVIRONMENT_DOMAINS = [
   {
+    name: 'Web Applications, Citizen Portals & APIs',
+    tag: 'OWASP ASVS · REST/GraphQL · OIDC/SAML',
+    icon: Lock,
+    items: [
+      'Adversarial grey-box and black-box penetration testing of public-facing web applications, high-volume citizen/applicant and grant portals, GIS/asset systems, and REST/GraphQL/gRPC APIs aligned to OWASP ASVS (L2/L3), OWASP Top 10, and OWASP API Security Top 10.',
+      'Deep authorization and business-logic exploitation: cross-applicant IDOR/BOLA record exposure, multi-tenant isolation flaws, OAuth 2.0 / OIDC / SAML token and session bypasses, SSRF, file-upload deserialization, and injection chains (combining local ZAP automation with senior manual exploitation).',
+      'Sensitive PII data-flow tracing, pre-production release verification, and statutory compliance testing for public-facing government web and mobile applications (including Tex. Gov\'t Code § 2054.516).',
+    ],
+  },
+  {
     name: 'Perimeter, WAN & Cross-Domain Routing',
     tag: 'Enterprise Cores · SD-WAN · NGFWs',
     icon: Network,
     items: [
       'Multi-vendor perimeter and internal East-West segmentation pen-testing across enterprise routers, switches, and firewalls (Cisco, Juniper, Palo Alto, Fortinet, Arista, Linux/FRR, as well as open-source gateways such as OPNsense and pfSense).',
       'Standards-based passive telemetry ingestion (NetFlow v5/v9, IPFIX over TLS 1.3 mTLS, sFlow v5, SPAN/TAP PCAP, Suricata/Zeek) into Vigilante + AIeBPF to uncover covert C2, DNS tunneling, and lateral pivots without disrupting production forwarding.',
-      'Cryptographic WAN hardening, HA state-sync validation (VRRP/CARP/BFD), and Post-Quantum Rosenpass (Classic McEliece + ML-KEM-512 over WireGuard) architecture to protect long-horizon and overseas links against Harvest-Now-Decrypt-Later collection.',
+      'Cryptographic WAN hardening, HA state-sync validation (VRRP/CARP/BFD), and Post-Quantum Rosenpass (Classic McEliece + ML-KEM-512 over WireGuard) architecture to protect long-horizon and remote links against Harvest-Now-Decrypt-Later collection.',
     ],
   },
   {
@@ -80,13 +90,23 @@ const ENVIRONMENT_DOMAINS = [
     ],
   },
   {
-    name: 'Identity, Directory & Disconnected Field Sites',
-    tag: 'AD · FreeIPA · LDAP/PKI · Air-Gapped',
+    name: 'Identity, Directory & Privilege Graphs',
+    tag: 'AD · Entra/SSO · FreeIPA · LDAP/PKI',
     icon: Shield,
     items: [
-      'Multi-hop privilege-escalation and credential-exposure graph analysis across Active Directory, FreeIPA, OpenLDAP, Kerberos, RADIUS (EAP-TLS), PKI, and OIDC/SAML SSO (BloodHound + guardrailed MCP assessment workflows).',
-      'Portable "fly-away" threat-hunting deployments operating 100% offline inside air-gapped facilities, remote posts, or restricted enclaves with zero external cloud dependencies or call-home traffic.',
-      'Executive- and auditor-ready chain of custody: Merkle-sealed operational logs and RFC 3161 timestamped evidence packs, with optional pre-disk PrivacyGuard DLP and AES-128 Crypto-PAn IP anonymization.',
+      'Multi-hop privilege-escalation and credential-exposure graph analysis across Active Directory, hybrid Entra ID / SSO federations, FreeIPA, OpenLDAP, Kerberos, RADIUS (EAP-TLS), PKI, and OIDC/SAML boundaries (BloodHound + guardrailed MCP workflows).',
+      'Service-account kerberoasting, ADCS certificate template abuse, lateral delegation paths, and administrative tier-isolation verification.',
+      'Hardware-backed FIDO2 / WebAuthn Passkey approval enforcement and privileged session containment across operator consoles.',
+    ],
+  },
+  {
+    name: 'Public-Sector, Air-Gapped & Field Enclaves',
+    tag: '1 TAC Ch. 202 · NIST 800-115 · Offline',
+    icon: ShieldAlert,
+    items: [
+      'Portable "fly-away" penetration testing and threat-hunting deployments operating 100% offline inside air-gapped facilities, field offices, or restricted enclaves with zero external cloud dependencies or call-home traffic.',
+      'Findings mapped directly to NIST SP 800-53 Rev. 5, NIST SP 800-115, PTES, TX-RAMP, and Texas 1 TAC Chapter 202 / DIR Security Control Standards Catalog.',
+      'Confidential chain of custody structured for statutory vulnerability-report protection (including Tex. Gov\'t Code §§ 2054.515 & 2054.077): Merkle-sealed logs, RFC 3161 timestamps, pre-disk PrivacyGuard DLP, and AES-128 Crypto-PAn IP anonymization.',
     ],
   },
 ];
@@ -96,7 +116,7 @@ const ENGAGEMENT_MODES = [
     index: '01',
     accent: 'text-[var(--theme-crimson)]',
     title: 'Adversarial Penetration Testing & Red-Team Validation',
-    desc: 'Authorized offensive testing across external perimeters, WAN and East-West segmentation, Active Directory / LDAP / SSO privilege paths (BloodHound), hypervisors, BMCs, and storage fabrics — paired with purple-team detection verification.',
+    desc: 'Authorized offensive testing across public-facing web applications, citizen/grant portals, REST/OIDC APIs (OWASP ASVS), external perimeters, East-West segmentation, Active Directory / SSO privilege paths (BloodHound), hypervisors, and storage fabrics — paired with purple-team detection verification.',
   },
   {
     index: '02',
@@ -119,7 +139,7 @@ const OPERATING_COMMITMENTS = [
   },
   {
     title: 'Fail-Closed Data Residency',
-    desc: 'x-eluvix-model-ceiling: local-only prevents raw captures or logs from leaving your facility.',
+    desc: 'x-eluvix-model-ceiling: local-only prevents raw PII, captures, or logs from leaving your boundary.',
   },
   {
     title: 'No Black-Box Telemetry',
@@ -128,6 +148,29 @@ const OPERATING_COMMITMENTS = [
   {
     title: 'Cryptographic Chain of Custody',
     desc: 'Merkle-sealed ledgers, RFC 3161 evidence packs, and FIDO2/WebAuthn human approval gates.',
+  },
+];
+
+const STANDARDS_ALIGNMENT = [
+  {
+    code: 'NIST SP 800-115 · PTES · OWASP',
+    title: 'Recognized Offensive Methodology',
+    desc: 'Executed against NIST SP 800-115, PTES, OWASP ASVS (L2/L3), OWASP API Top 10, and MITRE ATT&CK technique mappings with reproducible proof-of-exploitation.',
+  },
+  {
+    code: '1 TAC CH. 202 · NIST 800-53 REV. 5',
+    title: 'State & Enterprise Control Crosswalk',
+    desc: 'Every finding maps directly to NIST SP 800-53 Rev. 5, Texas 1 TAC Chapter 202, DIR Security Control Standards (CA-8, RA-5, SC-7, SI-4), and TX-RAMP control families.',
+  },
+  {
+    code: "TEX. GOV'T CODE §§ 2054.516 & .077",
+    title: 'Statutory Portal & Evidence Readiness',
+    desc: 'Satisfies biennial agency security assessments (§ 2054.515) and sensitive PII web/mobile portal pen-test mandates (§ 2054.516) with confidential § 2054.077 / Ch. 552 report handling.',
+  },
+  {
+    code: 'AUSTIN, TX HQ · US-BASED STAFF',
+    title: 'Sovereign Delivery & Rapid Procurement',
+    desc: 'Headquartered in Austin, Texas and staffed by US-based senior engineers (§ 2054.5192 compliance-ready). Available via rapid fixed-scope pilot engagements or DIR / HUB subcontracting.',
   },
 ];
 
@@ -242,12 +285,12 @@ const ENGAGEMENT_STEPS = [
   {
     step: '01',
     title: 'Rules of Engagement & Boundary Tap',
-    desc: 'Establish authorized scope, mission-critical assets across routing cores, enclaves, hypervisors, directories, and storage tiers, and deploy passive telemetry taps strictly inside your boundary.',
+    desc: 'Establish authorized RoE across public web portals, APIs, routing cores, hypervisors, directories, and storage tiers, and deploy passive local telemetry taps strictly inside your boundary.',
   },
   {
     step: '02',
     title: 'Adversarial Pen-Test',
-    desc: 'Probe external exposure, East-West segmentation, identity paths, hypervisor boundaries, and backup immutability to surface exploitable pivot chains.',
+    desc: 'Test OWASP web/API authorization boundaries, external perimeters, East-West segmentation, AD/SSO privilege graphs, hypervisors, and backup immutability to surface real pivot chains.',
   },
   {
     step: '03',
@@ -262,7 +305,7 @@ const ENGAGEMENT_STEPS = [
   {
     step: '05',
     title: 'Signed Evidence & Hand-Off',
-    desc: 'Deliver reproducible remediation playbooks, RFC 3161 / Merkle-sealed evidence bundles, and an optional operational Vigilante SOC your team owns outright.',
+    desc: 'Deliver NIST 800-53 / 1 TAC Ch. 202 crosswalked reports, 30-day remediation retest verification, RFC 3161 Merkle-sealed evidence packs, and an optional leave-behind Vigilante SOC.',
   },
 ];
 
@@ -278,21 +321,22 @@ export default function SecurityConsultingPage() {
             <div className="max-w-4xl">
               <div className="inline-flex items-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)]/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-gold)]">
                 <ShieldAlert className="w-3.5 h-3.5 text-[var(--theme-crimson)]" />
-                <span>Eluvix Security Consulting &middot; Adversarial Assessment &amp; Hardening</span>
+                <span>Eluvix Security Consulting &middot; Austin, TX HQ &middot; Enterprise &amp; Public Sector</span>
               </div>
 
               <h1 className="mt-6 font-display font-bold text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.06] tracking-[0.02em] text-[var(--theme-text)]">
-                Sovereign Threat Evaluation, Pen-Testing &amp; Network Hardening
+                Sovereign Penetration Testing, Threat Evaluation &amp; Hardening
               </h1>
 
               <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-[var(--theme-text-secondary)] max-w-3xl">
-                Eluvix security engineers assess, hunt live threats inside, and harden complex
-                heterogeneous networks — spanning multi-vendor enterprise cores, remote and
-                air-gapped operational enclaves, hybrid cloud clusters, and open-source
-                infrastructure (such as Proxmox VE, TrueNAS, OPNsense, and pfSense). Powered by
-                open-source <span className="text-[var(--theme-gold)] font-medium">Vigilante</span> and our{' '}
+                Headquartered in Austin, Texas, Eluvix senior security engineers penetrate, hunt live
+                threats inside, and harden mission-critical estates — spanning public-facing citizen
+                web portals and APIs, multi-vendor enterprise routing cores, public-sector and
+                air-gapped enclaves, hybrid Kubernetes/VMware clusters, and open-source
+                infrastructure (Proxmox VE, TrueNAS, OPNsense, pfSense). Powered by open-source{' '}
+                <span className="text-[var(--theme-gold)] font-medium">Vigilante</span> and our{' '}
                 <span className="text-[var(--theme-cyan)] font-medium">AIeBPF</span> kernel and wire sequence
-                model, zero telemetry ever leaves your security boundary.
+                model, zero agency PII or telemetry ever leaves your security boundary.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -427,6 +471,28 @@ export default function SecurityConsultingPage() {
                     className="p-5 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-1.5"
                   >
                     <div className="font-mono text-xs font-semibold text-[var(--theme-text)]">
+                      {item.title}
+                    </div>
+                    <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-4">
+                Public-Sector, Statutory &amp; Regulatory Standards Alignment
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--theme-border)]">
+                {STANDARDS_ALIGNMENT.map((item) => (
+                  <div
+                    key={item.code}
+                    className="p-5 border-r border-b border-[var(--theme-border)] bg-[var(--theme-surface)] flex flex-col gap-2"
+                  >
+                    <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[var(--theme-gold)]">
+                      {item.code}
+                    </div>
+                    <div className="font-display font-bold text-base text-[var(--theme-text)] leading-snug">
                       {item.title}
                     </div>
                     <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.desc}</p>
@@ -783,8 +849,18 @@ node apps/ink/bin/vigilante.js doctor
             </div>
           </div>
           <div className="pt-6 text-xs font-mono text-[var(--theme-text-muted)] flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>&copy; {new Date().getFullYear()} Eluvix Project. Sovereign local-first infrastructure.</span>
-            <span>eluvix.com/security</span>
+            <span>
+              &copy; {new Date().getFullYear()} Eluvix Project &middot; Austin, Texas HQ &middot; US-Based Security Engineering
+            </span>
+            <span className="flex items-center gap-4">
+              <a
+                href="/.well-known/security.txt"
+                className="hover:text-[var(--theme-cyan)] underline underline-offset-4 transition-colors"
+              >
+                security.txt
+              </a>
+              <span>eluvix.com/security</span>
+            </span>
           </div>
         </div>
       </footer>

@@ -238,21 +238,21 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-3">
-                  Eluvix Security Consulting &middot; Adversarial Assessment &amp; Hardening
+                  Eluvix Security Consulting &middot; Austin, TX HQ &middot; Enterprise &amp; Public Sector
                 </div>
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
                   Penetration Testing, Threat Hunts &amp; Sovereign Network Hardening
                 </h2>
                 <p className="text-base text-[var(--theme-text-muted)] mt-3 max-w-3xl leading-relaxed">
-                  Our security engineers conduct adversarial penetration testing, zero-exfiltration
-                  behavioral threat hunts, and defense-in-depth hardening across enterprise,
-                  public-sector, air-gapped, and open-source environments. Powered by open-source{' '}
+                  Headquartered in Austin, Texas, our US-based security engineers conduct adversarial
+                  penetration testing, zero-exfiltration behavioral threat hunts, and
+                  defense-in-depth hardening across enterprise, state/public-sector, air-gapped, and
+                  open-source environments. Powered by open-source{' '}
                   <span className="text-[var(--theme-text)]">Vigilante</span> and our{' '}
                   <span className="text-[var(--theme-cyan)]">AIeBPF</span> kernel and flow sequence model, we
-                  assess and harden virtually any heterogeneous architecture — from multi-vendor
-                  routing cores, VMware/Kubernetes enclaves, and Active Directory forests to
-                  open-source stacks such as Proxmox VE, TrueNAS, OPNsense, and pfSense — strictly
-                  inside your security boundary.
+                  assess public-facing citizen web portals and APIs, multi-vendor routing cores,
+                  VMware/Kubernetes enclaves, Active Directory forests, and open-source stacks
+                  (Proxmox VE, TrueNAS, OPNsense, pfSense) strictly inside your security boundary.
                 </p>
               </div>
               <Link
@@ -269,13 +269,13 @@ export default function HomePage() {
                   Representative Environments:
                 </span>
                 {[
+                  'Citizen Web Portals & APIs (OWASP)',
+                  '1 TAC Ch. 202 / NIST 800-53',
                   'Enterprise Routing & NGFWs',
                   'Air-Gapped & Remote Enclaves',
-                  'Kubernetes & Linux',
-                  'VMware / KVM',
-                  'Active Directory / LDAP',
-                  'SAN / S3 / OpenZFS',
-                  'e.g. Proxmox · TrueNAS · OPNsense · pfSense',
+                  'VMware / Kubernetes / Linux',
+                  'Active Directory / SSO',
+                  'SAN / S3 / OpenZFS (Proxmox · TrueNAS · OPNsense)',
                 ].map((env) => (
                   <span
                     key={env}
@@ -299,9 +299,10 @@ export default function HomePage() {
                   Adversarial Penetration Testing
                 </h3>
                 <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
-                  External perimeter, WAN and cross-domain segmentation, hypervisor and container
-                  boundaries, storage fabrics, and Active Directory / LDAP / SSO privilege-escalation
-                  paths (<code className="font-mono text-[var(--theme-gold)]">BloodHound</code>).
+                  Public-facing web applications, citizen portals, and REST/OIDC APIs (OWASP ASVS),
+                  external perimeters, East-West segmentation, hypervisors, storage fabrics, and
+                  Active Directory / SSO privilege graphs (
+                  <code className="font-mono text-[var(--theme-gold)]">BloodHound</code>).
                 </p>
               </div>
 
@@ -473,8 +474,16 @@ export default function HomePage() {
             </div>
           </div>
           <div className="pt-6 text-xs font-mono text-[var(--theme-text-muted)] flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>&copy; {new Date().getFullYear()} Eluvix Project. Sovereign local-first infrastructure.</span>
-            <span>eluvix.com</span>
+            <span>&copy; {new Date().getFullYear()} Eluvix Project &middot; Austin, Texas HQ.</span>
+            <span className="flex items-center gap-4">
+              <a
+                href="/.well-known/security.txt"
+                className="hover:text-[var(--theme-cyan)] underline underline-offset-4 transition-colors"
+              >
+                security.txt
+              </a>
+              <span>eluvix.com</span>
+            </span>
           </div>
         </div>
       </footer>
