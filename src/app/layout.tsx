@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     siteName: 'Eluvix',
     images: [
       {
-        url: '/og-image.png',
+        url: `/og-image.png?v=${RELEASE_TAG}`,
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: `Eluvix Teletext P100 — Sovereign AI Stack ${RELEASE_TAG}`,
+        alt: `Eluvix — Sovereign AI Stack ${RELEASE_TAG}`,
       },
     ],
     locale: 'en_US',
@@ -57,15 +57,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Eluvix | P100 Sovereign AI Stack (${RELEASE_TAG})`,
+    title: `Eluvix | Sovereign AI Stack (${RELEASE_TAG})`,
     description:
       'Eluvix Personal AI (:3590), Eluvix Router (:3588), and EluvixOS Linux 6.12 LTS Appliance.',
     images: [
       {
-        url: '/og-image.png',
+        url: `/og-image.png?v=${RELEASE_TAG}`,
         width: 1200,
         height: 630,
-        alt: `Eluvix Teletext P100 — Sovereign AI Stack ${RELEASE_TAG}`,
+        alt: `Eluvix — Sovereign AI Stack ${RELEASE_TAG}`,
       },
     ],
   },
@@ -92,7 +92,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               // Theme bootstrap is STRICTLY scoped to /demo so custom demo themes
-              // never override the Broadcast Teletext identity on site pages.
+              // never override the Eluvix theme on site pages.
               try {
                 if (typeof location !== 'undefined' && location.pathname.indexOf('/demo') === 0) {
                   var THEMES = {
