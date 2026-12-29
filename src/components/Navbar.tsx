@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
+import { SiteThemeToggle } from './SiteThemeToggle';
 
 const NAV_PAGES = [
   { label: 'Eluvix AI', href: '/eluvix' },
@@ -17,16 +18,16 @@ const NAV_PAGES = [
 ];
 
 export const FASTEXT_BAR = [
-  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[#0b0d17]', fg: 'text-[#28e5ff]' },
-  { label: 'Router :3588', href: '/router', bg: 'bg-[#0b0d17]', fg: 'text-[#e2b857]' },
-  { label: 'EluvixOS', href: '/os', bg: 'bg-[#0b0d17]', fg: 'text-[#f2edd9]' },
-  { label: 'Live Demo', href: '/demo/', bg: 'bg-[#e2b857]', fg: 'text-[#07070d]' },
+  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-cyan)]' },
+  { label: 'Router :3588', href: '/router', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-gold)]' },
+  { label: 'EluvixOS', href: '/os', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-text)]' },
+  { label: 'Live Demo', href: '/demo/', bg: 'bg-[var(--theme-gold-fill)]', fg: 'text-[var(--theme-gold-on-fill)]' },
 ];
 
 export function FastextBar({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`grid grid-cols-2 sm:grid-cols-4 border-t border-[#2a2419] bg-[#06070d] ${className}`}
+      className={`grid grid-cols-2 sm:grid-cols-4 border-t border-[var(--theme-border)] bg-[var(--theme-bg-footer)] ${className}`}
       role="navigation"
       aria-label="Quick navigation"
     >
@@ -34,7 +35,7 @@ export function FastextBar({ className = '' }: { className?: string }) {
         <Link
           key={item.label}
           href={item.href}
-          className={`${item.bg} ${item.fg} px-3 py-2 text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-[#2a2419] last:border-r-0 hover:bg-[#111626] transition-colors whitespace-nowrap`}
+          className={`${item.bg} ${item.fg} px-3 py-2 text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-[var(--theme-border)] last:border-r-0 hover:bg-[var(--theme-card-hover)] transition-colors whitespace-nowrap`}
         >
           {item.label}
         </Link>
@@ -56,7 +57,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full h-[54px] bg-[#07070d]/95 backdrop-blur-sm border-b border-[#e2b857]/35">
+    <header className="sticky top-0 z-50 w-full h-[54px] bg-[var(--theme-header-bg)] backdrop-blur-sm border-b border-[var(--theme-gold-border)]">
       <div className="mx-auto max-w-[1440px] flex h-[54px] items-center justify-between px-4 md:px-10 gap-4">
         <Link
           href="/"
@@ -68,7 +69,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] tracking-[0.06em] font-mono text-[#d8d0bc]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] tracking-[0.06em] font-mono text-[var(--theme-text-secondary)]"
         >
           {NAV_PAGES.map((item) => {
             const active = pathname.startsWith(item.href);
@@ -78,7 +79,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={`transition-colors ${
-                  active ? 'text-[#28e5ff]' : 'hover:text-[#28e5ff]'
+                  active ? 'text-[var(--theme-cyan)]' : 'hover:text-[var(--theme-cyan)]'
                 }`}
               >
                 {item.label}
@@ -87,18 +88,19 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
           <a
             href="https://github.com/Eluvixos/router"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center text-[12px] font-mono tracking-[0.04em] text-[#d8d0bc] hover:text-[#28e5ff] transition-colors"
+            className="hidden sm:inline-flex items-center text-[12px] font-mono tracking-[0.04em] text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] transition-colors"
           >
             GitHub
           </a>
+          <SiteThemeToggle />
           <Link
             href="/demo/"
-            className="inline-flex items-center justify-center border border-[#e2b857]/75 bg-[#070812]/80 hover:bg-[#e2b857] hover:text-[#07070d] px-3.5 py-1.5 text-[11px] font-mono font-medium tracking-[0.06em] text-[#f2edd9] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center border border-[var(--theme-gold)] bg-[var(--theme-surface)] hover:bg-[var(--theme-gold-fill)] hover:text-[var(--theme-gold-on-fill)] px-3.5 py-1.5 text-[11px] font-mono font-medium tracking-[0.06em] text-[var(--theme-text)] transition-colors whitespace-nowrap"
           >
             Launch Simulator
           </Link>
@@ -108,7 +110,7 @@ export function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
             aria-controls="eluvix-mobile-drawer"
-            className="lg:hidden p-1.5 flex items-center justify-center border border-[#2a2419] bg-[#070812]/85 text-[#e2b857] cursor-pointer"
+            className="lg:hidden p-1.5 flex items-center justify-center border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-gold)] cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -118,7 +120,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="eluvix-mobile-drawer"
-          className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[#07070d] border-b border-[#e2b857]/35 px-5 py-5 font-mono"
+          className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[var(--theme-bg)] border-b border-[var(--theme-gold-border)] px-5 py-5 font-mono"
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {NAV_PAGES.map((item) => (
@@ -126,18 +128,18 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 text-xs uppercase border border-[#2a2419] bg-[#0b0d17] text-[#f2edd9] hover:border-[#28e5ff] hover:text-[#28e5ff] transition-colors"
+                className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
               >
                 {item.label}
               </Link>
             ))}
           </div>
-          <div className="mt-4 pt-3 border-t border-[#2a2419] flex flex-wrap gap-5 text-xs text-[#9e9684]">
+          <div className="mt-4 pt-3 border-t border-[var(--theme-border)] flex flex-wrap gap-5 text-xs text-[var(--theme-text-muted)]">
             <a
               href="https://github.com/Eluvixos/router"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#28e5ff]"
+              className="hover:text-[var(--theme-cyan)]"
             >
               Eluvixos/router
             </a>
@@ -145,7 +147,7 @@ export function Navbar() {
               href="https://github.com/Eluvixos/eluvix"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#28e5ff]"
+              className="hover:text-[var(--theme-cyan)]"
             >
               Eluvixos/eluvix
             </a>
@@ -153,7 +155,7 @@ export function Navbar() {
               href="https://axonwall.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#e2b857]"
+              className="hover:text-[var(--theme-gold)]"
             >
               axonwall.com
             </a>

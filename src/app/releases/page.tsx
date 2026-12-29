@@ -193,7 +193,7 @@ export default function ReleasesPage() {
               href={GITHUB_RELEASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] transition flex items-center gap-2 shadow-lg shadow-[color-mix(in_srgb,var(--theme-accent)_25%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] transition flex items-center gap-2 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               <ExternalLink className="w-4 h-4" /> View {RELEASE_TAG} on GitHub Releases
             </a>
@@ -256,12 +256,12 @@ export default function ReleasesPage() {
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <a
                         href={item.downloadUrl}
-                        className="px-5 py-3 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] transition flex items-center gap-2 shadow-lg shadow-[color-mix(in_srgb,var(--theme-accent)_25%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+                        className="px-5 py-3 rounded-xl text-xs font-semibold bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] transition flex items-center gap-2 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download {item.filename}</span>
                         {item.size && (
-                          <span className="text-[var(--theme-accent)] font-mono text-[11px]">({item.size})</span>
+                          <span className="opacity-80 font-mono text-[11px]">({item.size})</span>
                         )}
                       </a>
                       <a

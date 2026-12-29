@@ -19,73 +19,74 @@ import { Logo } from '../../components/Logo';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
-  title: 'Eluvix Security Consulting | Pen-Testing, Network Hardening, Vigilante & AIeBPF',
+  title:
+    'Eluvix Security Consulting | Penetration Testing, Sovereign Threat Hunts & Network Hardening',
   description:
-    'Eluvix security consultants help existing Proxmox VE, TrueNAS, OPNsense, and pfSense operators run adversarial pen-tests, zero-exfiltration threat hunts, and Ring-0 hardening with open-source Vigilante and AIeBPF.',
+    'Adversarial penetration testing, zero-exfiltration behavioral threat hunting, and defense-in-depth hardening across enterprise, government, air-gapped, and open-source networks — powered by Vigilante and AIeBPF.',
 };
 
 const PROOF_STRIP = [
   {
-    value: 'LOCAL-ONLY',
-    label: 'x-eluvix-model-ceiling enforced; zero telemetry leaves your rack',
-    accent: 'text-[#e13b5a]',
+    value: 'SOVEREIGN BOUNDARY',
+    label: 'x-eluvix-model-ceiling: local-only enforced; zero telemetry leaves your enclave',
+    accent: 'text-[var(--theme-crimson)]',
   },
   {
-    value: 'RING-0 + WIRE',
-    label: '5-Hook CO-RE BPF-LSM, syscall lineage & NetFlow/IPFIX/PCAP',
-    accent: 'text-[#28e5ff]',
+    value: 'PLATFORM-AGNOSTIC',
+    label: 'Enterprise, diplomatic/remote, air-gapped, hybrid & open-source networks',
+    accent: 'text-[var(--theme-cyan)]',
   },
   {
-    value: '12 MODULES · 78 TOOLS',
-    label: '100% open-source Vigilante SOC you keep after engagement',
-    accent: 'text-[#e2b857]',
+    value: 'RING-0 + WIRE AI',
+    label: 'Linux CO-RE BPF-LSM, NetFlow/IPFIX, full-packet PCAP & directory graphs',
+    accent: 'text-[var(--theme-gold)]',
   },
   {
-    value: 'ZERO RIP & REPLACE',
-    label: 'Native audits for Proxmox VE, TrueNAS, OPNsense & pfSense',
-    accent: 'text-[#f2edd9]',
+    value: 'VERIFIABLE EVIDENCE',
+    label: '100%-inspectable Vigilante SOC with RFC 3161 & Merkle-sealed audit trails',
+    accent: 'text-[var(--theme-text)]',
   },
 ];
 
-const BROWNFIELD_STACKS = [
+const ENVIRONMENT_DOMAINS = [
   {
-    name: 'Proxmox VE',
-    tag: 'KVM / LXC / PBS',
-    icon: HardDrive,
-    items: [
-      'Hypervisor, corosync, and management-plane pen-testing with Linux bridge and 802.1Q VLAN isolation review.',
-      'Guest-to-host escape checks, UserNS / BPF_TOKEN delegation audits, and non-disruptive host eBPF sensor threat hunting.',
-      'Ransomware-resilient backup hardening via append-only PBS remotes (:8007 pve-writer@pbs!ingest) so compromised root credentials cannot prune snapshots.',
-    ],
-  },
-  {
-    name: 'TrueNAS',
-    tag: 'OpenZFS / SMB3 / iSCSI / NFS',
-    icon: Database,
-    items: [
-      'Dataset ACL, SMB3/NFS/iSCSI share-enumeration, and lateral-movement testing from untrusted workload VLANs.',
-      'Snapshot rollback permissions, replication SSH key hygiene, and out-of-band management interface lockdown.',
-      'Immutable S3 COMPLIANCE Object-Lock architecture and kernel-enforced zfs hold air-gap recovery drills.',
-    ],
-  },
-  {
-    name: 'OPNsense',
-    tag: 'Edge / Internal Segmentation',
-    icon: Shield,
-    items: [
-      'External perimeter and East-West VLAN segmentation pen-testing against stateful rule drift and over-broad aliases.',
-      'Passive NetFlow/IPFIX and Suricata telemetry taps into Vigilante + AIeBPF to expose quiet C2, DNS tunneling, and beaconing.',
-      'WireGuard/IPsec cipher audits, split-tunnel exposure checks, and CARP/VRRP high-availability failover validation.',
-    ],
-  },
-  {
-    name: 'pfSense',
-    tag: 'CE & Plus',
+    name: 'Perimeter, WAN & Cross-Domain Routing',
+    tag: 'Enterprise Cores · SD-WAN · NGFWs',
     icon: Network,
     items: [
-      'Stateful pf rulebase shadow, redundancy, and overly permissive pass-rule auditing across WAN, DMZ, and management zones.',
-      'NAT/BINAT, UPnP, remote VPN, and Unbound RPZ resolver hardening to eliminate accidental internal exposure.',
-      'Optional deterministic rulebase translation (D14b 15-subsystem compiler) or Post-Quantum Rosenpass WireGuard overlay design.',
+      'Multi-vendor perimeter and internal East-West segmentation pen-testing across enterprise routers, switches, and firewalls (Cisco, Juniper, Palo Alto, Fortinet, Arista, Linux/FRR, as well as open-source gateways such as OPNsense and pfSense).',
+      'Standards-based passive telemetry ingestion (NetFlow v5/v9, IPFIX over TLS 1.3 mTLS, sFlow v5, SPAN/TAP PCAP, Suricata/Zeek) into Vigilante + AIeBPF to uncover covert C2, DNS tunneling, and lateral pivots without disrupting production forwarding.',
+      'Cryptographic WAN hardening, HA state-sync validation (VRRP/CARP/BFD), and Post-Quantum Rosenpass (Classic McEliece + ML-KEM-512 over WireGuard) architecture to protect long-horizon and overseas links against Harvest-Now-Decrypt-Later collection.',
+    ],
+  },
+  {
+    name: 'Compute, Virtualization & Container Enclaves',
+    tag: 'VMware · Kubernetes · Bare-Metal · KVM',
+    icon: HardDrive,
+    items: [
+      'Adversarial assessment of hypervisor control planes, out-of-band BMC/IPMI/Redfish management networks, and multi-tenant VLAN/VXLAN/CNI boundaries across VMware vSphere, Kubernetes (RKE2, K3s, OpenShift), bare-metal Linux, and KVM platforms (including Proxmox VE).',
+      'Container, UserNS, and guest-to-host escape auditing paired with non-disruptive Linux CO-RE eBPF and 5-hook BPF-LSM kernel sequence hunting.',
+      'Hardened boot integrity (UEFI Secure Boot, TPM2, signed Unified Kernel Images) and air-gapped sovereign compute enclave validation.',
+    ],
+  },
+  {
+    name: 'Storage Fabrics & Immutable Recovery',
+    tag: 'Enterprise SAN/NAS · S3 · Ceph · OpenZFS',
+    icon: Database,
+    items: [
+      'Lateral-movement and privilege-boundary testing across SMB3, NFSv4, iSCSI, NVMe-oF, and S3 object interfaces from compromised workload segments across enterprise SAN/NAS arrays, Ceph, MinIO/SeaweedFS, and OpenZFS platforms (such as TrueNAS).',
+      'Snapshot-destruction resilience, replication key hygiene, and administrative plane isolation audits.',
+      'WORM survivability against ransomware and destructive wipers: append-only backup ingest tokens, S3 COMPLIANCE Object-Lock, and kernel-enforced snapshot holds verified via live recovery drills.',
+    ],
+  },
+  {
+    name: 'Identity, Directory & Disconnected Field Sites',
+    tag: 'AD · FreeIPA · LDAP/PKI · Air-Gapped',
+    icon: Shield,
+    items: [
+      'Multi-hop privilege-escalation and credential-exposure graph analysis across Active Directory, FreeIPA, OpenLDAP, Kerberos, RADIUS (EAP-TLS), PKI, and OIDC/SAML SSO (BloodHound + guardrailed MCP assessment workflows).',
+      'Portable "fly-away" threat-hunting deployments operating 100% offline inside air-gapped facilities, remote posts, or restricted enclaves with zero external cloud dependencies or call-home traffic.',
+      'Executive- and auditor-ready chain of custody: Merkle-sealed operational logs and RFC 3161 timestamped evidence packs, with optional pre-disk PrivacyGuard DLP and AES-128 Crypto-PAn IP anonymization.',
     ],
   },
 ];
@@ -93,21 +94,40 @@ const BROWNFIELD_STACKS = [
 const ENGAGEMENT_MODES = [
   {
     index: '01',
-    accent: 'text-[#e13b5a]',
-    title: 'Adversarial Pen-Testing & Red-Team Validation',
-    desc: 'Authorized offensive testing across your external perimeter, internal East-West VLANs, Active Directory / OpenLDAP attack paths (BloodHound), hypervisors, BMCs, and storage networks — paired with purple-team detection checks.',
+    accent: 'text-[var(--theme-crimson)]',
+    title: 'Adversarial Penetration Testing & Red-Team Validation',
+    desc: 'Authorized offensive testing across external perimeters, WAN and East-West segmentation, Active Directory / LDAP / SSO privilege paths (BloodHound), hypervisors, BMCs, and storage fabrics — paired with purple-team detection verification.',
   },
   {
     index: '02',
-    accent: 'text-[#28e5ff]',
+    accent: 'text-[var(--theme-cyan)]',
     title: 'Zero-Exfiltration Boundary Threat Hunts',
-    desc: 'Drop-in passive wire capture (SPAN, NetFlow/IPFIX, PCAP) and optional Linux eBPF sequence evaluation running strictly inside your physical rack or colocation cage to uncover persistence, living-off-the-land chains, and blind spots static rules missed.',
+    desc: 'Portable or in-enclave passive wire capture (SPAN, NetFlow/IPFIX, PCAP) and optional Linux eBPF sequence evaluation running strictly inside your facility or air-gapped cage to uncover persistence, living-off-the-land chains, and blind spots static rules missed.',
   },
   {
     index: '03',
-    accent: 'text-[#e2b857]',
-    title: 'General-Purpose Network & Kernel Hardening',
-    desc: 'Hands-on architecture and remediation alongside your ops team: VLAN/zone segmentation, firewall rulesets, WireGuard/Rosenpass zero-trust meshes, CO-RE BPF-LSM Ring-0 confinement, and immutable WORM backup isolation.',
+    accent: 'text-[var(--theme-gold)]',
+    title: 'Defense-in-Depth Network, Identity & Kernel Hardening',
+    desc: 'Hands-on architecture and remediation alongside your engineering team: multi-vendor firewall and VLAN segmentation, Post-Quantum WireGuard/Rosenpass links, CO-RE BPF-LSM Ring-0 confinement, identity tiering, and immutable WORM backup isolation.',
+  },
+];
+
+const OPERATING_COMMITMENTS = [
+  {
+    title: 'Offline & Air-Gap Native',
+    desc: 'Portable or on-prem execution; zero internet link or SaaS license server required.',
+  },
+  {
+    title: 'Fail-Closed Data Residency',
+    desc: 'x-eluvix-model-ceiling: local-only prevents raw captures or logs from leaving your facility.',
+  },
+  {
+    title: 'No Black-Box Telemetry',
+    desc: 'Inspectable open-source SOC fabric with zero hidden call-home beacons.',
+  },
+  {
+    title: 'Cryptographic Chain of Custody',
+    desc: 'Merkle-sealed ledgers, RFC 3161 evidence packs, and FIDO2/WebAuthn human approval gates.',
   },
 ];
 
@@ -132,7 +152,7 @@ const COMPARISON_ROWS = [
   },
   {
     capability: 'Data Residency',
-    aiebpf: '100% inside your rack or air-gapped cage (x-eluvix-model-ceiling: local-only)',
+    aiebpf: '100% inside your enclave or air-gapped cage (x-eluvix-model-ceiling: local-only)',
     siem: 'On-prem or cloud SaaS, often with mutable userspace log forwarders',
     cloudLlm: 'Leaves your security boundary over external HTTPS endpoints',
   },
@@ -154,22 +174,22 @@ const PIPELINE_STAGES = [
   {
     step: '01',
     title: 'Normalize & Scrub',
-    desc: 'Ingests OPNsense/pfSense NetFlow v5/v9/IPFIX and Suricata alerts, Proxmox/Linux CO-RE eBPF hooks (sched_process_exec, sys_enter_memfd_create, lsm/socket_bind, lsm/uring_sqpoll, uprobe/SSL_write), and TrueNAS ZFS/SMB audit streams. Applies pre-disk PrivacyGuard DLP scrubbing and prefix-preserving AES-128 Crypto-PAn anonymization where required.',
+    desc: 'Ingests universal multi-vendor telemetry — NetFlow v5/v9, IPFIX, sFlow, SPAN/PCAP, Suricata/Zeek, Syslog/Sigma, Active Directory/LDAP audit streams, and Linux CO-RE eBPF / BPF-LSM kernel hooks (sched_process_exec, sys_enter_memfd_create, lsm/socket_bind, lsm/uring_sqpoll, uprobe/SSL_write) — across any vendor network, compute, or storage tier. Applies pre-disk PrivacyGuard DLP scrubbing and prefix-preserving AES-128 Crypto-PAn anonymization where required.',
   },
   {
     step: '02',
     title: 'Sequence',
-    desc: 'Stitches isolated events into chronological behavioral timelines across processes, hosts, VLANs, and storage targets: what binary spawned what socket, at what cadence, and toward which backup or datastore endpoint.',
+    desc: 'Stitches isolated events into chronological behavioral timelines across processes, hosts, VLANs, and storage targets: what binary spawned what socket, at what cadence, and toward which backup or management endpoint.',
   },
   {
     step: '03',
     title: 'Embed & Score',
-    desc: 'AIeBPF encodes and evaluates full behavioral sequences locally inside your boundary to separate multi-stage malicious tradecraft (fileless memfd execution, credential-pivot movement, unauthorized prune calls) from routine admin maintenance.',
+    desc: 'AIeBPF encodes and evaluates full behavioral sequences locally inside your boundary to separate multi-stage malicious tradecraft (fileless memfd execution, credential-pivot movement, unauthorized destructive calls) from routine administrative activity.',
   },
   {
     step: '04',
     title: 'Classify & Escalate',
-    desc: 'Emits structured, MITRE ATT&CK-mapped JSON findings straight into Vigilante for multi-agent investigation, human consultant validation, and optional BPF-LSM or nftables micro-quarantine.',
+    desc: 'Emits structured, MITRE ATT&CK-mapped JSON findings straight into Vigilante for multi-agent investigation, human validation, and optional BPF-LSM or nftables micro-quarantine.',
   },
 ];
 
@@ -181,16 +201,16 @@ const SAMPLE_FINDING_JSON = `{
   "ceiling": "local-only",
   "verdict": "suspicious_lateral_pivot",
   "entities": {
-    "src_host": "pve-node-02 (vmbr1 / vlan-40)",
+    "src_host": "compute-node-04 (vlan-40)",
     "src_proc": "/usr/bin/python3 -> memfd:anon",
-    "firewall_hop": "opnsense-core-01 (vlan-40 -> vlan-90)",
-    "dst_target": "truenas-01:443 / pbs-vault:8007"
+    "firewall_hop": "core-fw-01 (vlan-40 -> mgmt-vlan-90)",
+    "dst_target": "san-mgmt-01:443 / backup-vault:8007"
   },
   "kernel_sequence": [
     "sys_enter_memfd_create",
     "sched_process_exec (unbacked fd)",
     "lsm/socket_bind (ephemeral egress)",
-    "tcp_connect -> mgmt_subnet:8007 (backup API)"
+    "tcp_connect -> mgmt-vlan-90:8007 (backup API)"
   ],
   "mitre": [
     { "tactic": "TA0002", "technique": "T1620" },
@@ -199,7 +219,7 @@ const SAMPLE_FINDING_JSON = `{
   ],
   "hardening_action": {
     "mode": "human_approval_required",
-    "proposal": "Enforce VLAN-40->90 nftables deny + pve-writer@pbs!ingest append-only scope"
+    "proposal": "Enforce vlan-40->mgmt-vlan-90 policy deny + append-only backup ingest scope"
   }
 }`;
 
@@ -221,8 +241,8 @@ const VIGILANTE_MODULES = [
 const ENGAGEMENT_STEPS = [
   {
     step: '01',
-    title: 'Boundary Tap & Scope',
-    desc: 'Agree on rules of engagement, crown-jewel assets (Proxmox clusters, TrueNAS pools, OPNsense/pfSense edges), and deploy passive telemetry taps strictly inside your boundary.',
+    title: 'Rules of Engagement & Boundary Tap',
+    desc: 'Establish authorized scope, mission-critical assets across routing cores, enclaves, hypervisors, directories, and storage tiers, and deploy passive telemetry taps strictly inside your boundary.',
   },
   {
     step: '02',
@@ -232,7 +252,7 @@ const ENGAGEMENT_STEPS = [
   {
     step: '03',
     title: 'AIeBPF Sequence Hunt',
-    desc: 'Run AIeBPF + Vigilante locally over live and captured kernel/flow timelines to detect stealthy behaviors, C2 cadences, and ruleblind traffic without cloud egress.',
+    desc: 'Run AIeBPF + Vigilante locally over live and captured kernel/flow timelines to detect stealthy behaviors, C2 cadences, and evasive, low-and-slow traffic without cloud egress.',
   },
   {
     step: '04',
@@ -242,61 +262,58 @@ const ENGAGEMENT_STEPS = [
   {
     step: '05',
     title: 'Signed Evidence & Hand-Off',
-    desc: 'Deliver reproducible remediation playbooks, RFC 3161 / Merkle-sealed evidence bundles, and an operational Vigilante SOC your team owns outright.',
+    desc: 'Deliver reproducible remediation playbooks, RFC 3161 / Merkle-sealed evidence bundles, and an optional operational Vigilante SOC your team owns outright.',
   },
 ];
 
 export default function SecurityConsultingPage() {
   return (
-    <div className="min-h-screen bg-[#07070d] text-[#f2edd9] flex flex-col">
+    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] flex flex-col">
       <Navbar />
 
       <main id="main-content" className="flex-1 flex flex-col">
         {/* 1. HERO BAND */}
-        <section className="pcb-ground relative w-full border-b border-[#e2b857]/25">
+        <section className="pcb-ground relative w-full border-b border-[var(--theme-gold-border)]">
           <div className="mx-auto max-w-[1280px] px-5 md:px-10 pt-16 pb-12 lg:pt-24 lg:pb-16">
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 border border-[#e2b857]/40 bg-[#070812]/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#e2b857]">
-                <ShieldAlert className="w-3.5 h-3.5 text-[#e13b5a]" />
-                <span>Eluvix Security Consulting &middot; Vigilante SOC + AIeBPF</span>
+              <div className="inline-flex items-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)]/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-gold)]">
+                <ShieldAlert className="w-3.5 h-3.5 text-[var(--theme-crimson)]" />
+                <span>Eluvix Security Consulting &middot; Adversarial Assessment &amp; Hardening</span>
               </div>
 
-              <h1 className="mt-6 font-display font-bold text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.06] tracking-[0.02em] text-[#f2edd9]">
-                Pen-Testing, Threat Hunts &amp; Ring-0 Hardening
+              <h1 className="mt-6 font-display font-bold text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.06] tracking-[0.02em] text-[var(--theme-text)]">
+                Sovereign Threat Evaluation, Pen-Testing &amp; Network Hardening
               </h1>
 
-              <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-[#c8c0ac] max-w-3xl">
-                Detect what static rules miss — inside the infrastructure you already run. Eluvix
-                security consultants partner with existing{' '}
-                <span className="text-[#f2edd9] font-medium">Proxmox VE</span>,{' '}
-                <span className="text-[#f2edd9] font-medium">TrueNAS</span>,{' '}
-                <span className="text-[#f2edd9] font-medium">OPNsense</span>, and{' '}
-                <span className="text-[#f2edd9] font-medium">pfSense</span> operators to pen-test
-                networks, hunt live threats with 100%-open-source{' '}
-                <span className="text-[#e2b857] font-medium">Vigilante</span> and our custom{' '}
-                <span className="text-[#28e5ff] font-medium">AIeBPF</span> sequence LLM, and harden
-                systems end to end with zero cloud telemetry egress.
+              <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-[var(--theme-text-secondary)] max-w-3xl">
+                Eluvix security engineers assess, hunt live threats inside, and harden complex
+                heterogeneous networks — spanning multi-vendor enterprise cores, remote and
+                air-gapped operational enclaves, hybrid cloud clusters, and open-source
+                infrastructure (such as Proxmox VE, TrueNAS, OPNsense, and pfSense). Powered by
+                open-source <span className="text-[var(--theme-gold)] font-medium">Vigilante</span> and our{' '}
+                <span className="text-[var(--theme-cyan)] font-medium">AIeBPF</span> kernel and wire sequence
+                model, zero telemetry ever leaves your security boundary.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href="mailto:security@eluvix.com?subject=Eluvix%20Security%20Consulting%20%26%20Threat%20Assessment"
-                  className="inline-flex items-center justify-center gap-2 bg-[#e2b857] hover:bg-[#f0cc74] text-[#07070d] font-semibold text-[14px] tracking-[0.02em] px-6 py-3 transition-colors"
+                  href="mailto:security@eluvix.com?subject=Confidential%20Security%20Assessment%20%26%20Hardening%20Inquiry"
+                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] tracking-[0.02em] px-6 py-3 transition-colors"
                 >
-                  Schedule a Boundary Threat Hunt
+                  Request a Confidential Scoping Briefing
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   href="/docs/vigilante-cyber-ops"
-                  className="inline-flex items-center justify-center gap-2 border border-[#28e5ff]/55 bg-[#0b0d17] hover:bg-[#28e5ff]/10 text-[#28e5ff] font-mono text-[12px] uppercase tracking-[0.06em] px-5 py-3 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-[12px] uppercase tracking-[0.06em] px-5 py-3 transition-colors"
                 >
-                  Vigilante SOC Docs
+                  Vigilante SOC Architecture
                 </Link>
                 <a
                   href="https://github.com/DeployCoop/vigilante"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-mono text-[#d4c49a] hover:text-[#28e5ff] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-mono text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] underline underline-offset-4 transition-colors"
                 >
                   Inspect Open-Source Vigilante
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -305,61 +322,61 @@ export default function SecurityConsultingPage() {
             </div>
 
             {/* 4-Stat Architectural Proof Strip */}
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#e2b857]/25 bg-[#070810]/95">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--theme-gold-border)] bg-[var(--theme-surface)]/95">
               {PROOF_STRIP.map((item) => (
                 <div
                   key={item.value}
-                  className="p-5 border-r border-b border-[#e2b857]/25 flex flex-col gap-1.5"
+                  className="p-5 border-r border-b border-[var(--theme-gold-border)] flex flex-col gap-1.5"
                 >
                   <div className={`font-mono text-sm font-semibold tracking-[0.08em] ${item.accent}`}>
                     {item.value}
                   </div>
-                  <div className="text-xs text-[#9e9684] leading-relaxed">{item.label}</div>
+                  <div className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.label}</div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 2. BROWNFIELD INFRASTRUCTURE MATRIX */}
+        {/* 2. FULL-SPECTRUM ENVIRONMENT MATRIX */}
         <section className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
           <div className="mb-10 max-w-3xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-2">
-              Brownfield First &middot; Zero Rip-and-Replace
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-2">
+              Platform-Agnostic &middot; Representative Domains
             </div>
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
-              First-Class Support for Your Existing Stack
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
+              Built for Heterogeneous Enterprise, Sovereign &amp; Open-Source Estates
             </h2>
-            <p className="text-base text-[#9e9684] mt-3 leading-relaxed">
-              You do not have to migrate off your production firewalls, hypervisors, or storage
-              arrays to work with us. We assess, hunt, and harden the exact open-source platforms
-              already running in your racks.
+            <p className="text-base text-[var(--theme-text-muted)] mt-3 leading-relaxed">
+              Our methodology operates across standard protocols, kernel telemetry, and identity
+              fabrics — allowing us to assess and harden virtually any commercial, government,
+              air-gapped, or open-source environment without requiring a platform migration.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#2a2419]">
-            {BROWNFIELD_STACKS.map((stack) => {
-              const Icon = stack.icon;
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--theme-border)]">
+            {ENVIRONMENT_DOMAINS.map((domain) => {
+              const Icon = domain.icon;
               return (
                 <div
-                  key={stack.name}
-                  className="p-8 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-5"
+                  key={domain.name}
+                  className="p-8 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-5"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <Icon className="w-5 h-5 text-[#e2b857] shrink-0" />
-                      <h3 className="font-display font-bold text-2xl text-[#f2edd9]">
-                        {stack.name}
+                      <Icon className="w-5 h-5 text-[var(--theme-gold)] shrink-0" />
+                      <h3 className="font-display font-bold text-2xl text-[var(--theme-text)] leading-snug">
+                        {domain.name}
                       </h3>
                     </div>
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 border border-[#2a2419] bg-[#07070d] text-[#28e5ff] shrink-0">
-                      {stack.tag}
+                    <span className="font-mono text-[11px] px-2.5 py-0.5 border border-[var(--theme-border)] bg-[var(--theme-bg)] text-[var(--theme-cyan)] shrink-0">
+                      {domain.tag}
                     </span>
                   </div>
-                  <ul className="space-y-3 text-sm text-[#c8c0ac] leading-relaxed">
-                    {stack.items.map((item) => (
+                  <ul className="space-y-3 text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+                    {domain.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#e2b857] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--theme-gold)] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -370,33 +387,52 @@ export default function SecurityConsultingPage() {
           </div>
         </section>
 
-        {/* 3. ENGAGEMENT MODES */}
-        <section className="border-t border-[#e2b857]/25 bg-[#060811]">
+        {/* 3. ENGAGEMENT MODES & OPERATING COMMITMENTS */}
+        <section className="border-t border-[var(--theme-gold-border)] bg-[var(--theme-bg-alt)]">
           <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
             <div className="mb-10 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-2">
                 Engagement Modes
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
                 Three Ways to Harden Your Perimeter
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#2a2419]">
+            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--theme-border)]">
               {ENGAGEMENT_MODES.map((mode) => (
                 <div
                   key={mode.index}
-                  className="p-8 border-r border-b border-[#2a2419] bg-[#0b0d17] flex flex-col gap-3"
+                  className="p-8 border-r border-b border-[var(--theme-border)] bg-[var(--theme-surface)] flex flex-col gap-3"
                 >
                   <span className={`font-mono text-xs tracking-[0.16em] ${mode.accent}`}>
                     {mode.index}
                   </span>
-                  <h3 className="font-display font-bold text-xl text-[#f2edd9] leading-snug">
+                  <h3 className="font-display font-bold text-xl text-[var(--theme-text)] leading-snug">
                     {mode.title}
                   </h3>
-                  <p className="text-sm text-[#9e9684] leading-relaxed">{mode.desc}</p>
+                  <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">{mode.desc}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-12">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-cyan)] mb-4">
+                High-Assurance Operating Commitments
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--theme-border)]">
+                {OPERATING_COMMITMENTS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="p-5 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-1.5"
+                  >
+                    <div className="font-mono text-xs font-semibold text-[var(--theme-text)]">
+                      {item.title}
+                    </div>
+                    <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -404,51 +440,51 @@ export default function SecurityConsultingPage() {
         {/* 4. AIeBPF: SEQUENCE MODEL + LOCAL REASONING */}
         <section className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
           <div className="max-w-3xl mb-10">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#28e5ff] mb-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-cyan)] mb-2">
               AIeBPF &middot; Kernel &amp; Wire Sequence LLM
             </div>
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
               Sequence Model + Local Reasoning, Not a Cloud Chatbot
             </h2>
-            <p className="text-base text-[#9e9684] mt-3 leading-relaxed">
-              Userspace text logs (<code className="font-mono text-[#e2b857]">syslog</code>) can be
+            <p className="text-base text-[var(--theme-text-muted)] mt-3 leading-relaxed">
+              Userspace text logs (<code className="font-mono text-[var(--theme-gold)]">syslog</code>) can be
               silenced or forged after root compromise, and forwarding raw packet or process streams
               to external per-token LLM APIs breaks both sovereignty and budget.{' '}
-              <span className="text-[#f2edd9]">AIeBPF</span> scores high-volume Ring-0 kernel and
+              <span className="text-[var(--theme-text)]">AIeBPF</span> scores high-volume Ring-0 kernel and
               network timelines locally inside your boundary and escalates only high-signal behavioral
               chains to Vigilante&apos;s specialist reasoning agents behind{' '}
-              <code className="font-mono text-[#28e5ff]">Eluvix Router (:3588)</code> under{' '}
-              <code className="font-mono text-[#e13b5a]">x-eluvix-model-ceiling: local-only</code>.
+              <code className="font-mono text-[var(--theme-cyan)]">Eluvix Router (:3588)</code> under{' '}
+              <code className="font-mono text-[var(--theme-crimson)]">x-eluvix-model-ceiling: local-only</code>.
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-[#2a2419]">
+          <div className="overflow-x-auto border border-[var(--theme-border)]">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-[#0b0d17] border-b border-[#e2b857]/35 font-mono text-[11px] uppercase tracking-[0.1em]">
-                  <th className="p-4 text-[#9e9684] border-r border-[#2a2419]">Capability</th>
-                  <th className="p-4 text-[#28e5ff] border-r border-[#2a2419]">
+                <tr className="bg-[var(--theme-surface)] border-b border-[var(--theme-gold-border)] font-mono text-[11px] uppercase tracking-[0.1em]">
+                  <th className="p-4 text-[var(--theme-text-muted)] border-r border-[var(--theme-border)]">Capability</th>
+                  <th className="p-4 text-[var(--theme-cyan)] border-r border-[var(--theme-border)]">
                     AIeBPF + Local Vigilante (:3588)
                   </th>
-                  <th className="p-4 text-[#c8c0ac] border-r border-[#2a2419]">
+                  <th className="p-4 text-[var(--theme-text-secondary)] border-r border-[var(--theme-border)]">
                     Legacy Rule SIEM / NDR
                   </th>
-                  <th className="p-4 text-[#c8c0ac]">Cloud Chatbot LLM APIs</th>
+                  <th className="p-4 text-[var(--theme-text-secondary)]">Cloud Chatbot LLM APIs</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2a2419] bg-[#080a14]">
+              <tbody className="divide-y divide-[var(--theme-border)] bg-[var(--theme-card)]">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.capability}>
-                    <td className="p-4 font-mono text-xs text-[#e2b857] border-r border-[#2a2419] align-top whitespace-nowrap">
+                    <td className="p-4 font-mono text-xs text-[var(--theme-gold)] border-r border-[var(--theme-border)] align-top whitespace-nowrap">
                       {row.capability}
                     </td>
-                    <td className="p-4 text-[#f2edd9] border-r border-[#2a2419] align-top leading-relaxed">
+                    <td className="p-4 text-[var(--theme-text)] border-r border-[var(--theme-border)] align-top leading-relaxed">
                       {row.aiebpf}
                     </td>
-                    <td className="p-4 text-[#9e9684] border-r border-[#2a2419] align-top leading-relaxed">
+                    <td className="p-4 text-[var(--theme-text-muted)] border-r border-[var(--theme-border)] align-top leading-relaxed">
                       {row.siem}
                     </td>
-                    <td className="p-4 text-[#9e9684] align-top leading-relaxed">
+                    <td className="p-4 text-[var(--theme-text-muted)] align-top leading-relaxed">
                       {row.cloudLlm}
                     </td>
                   </tr>
@@ -459,57 +495,57 @@ export default function SecurityConsultingPage() {
         </section>
 
         {/* 5. 4-STAGE PIPELINE + ILLUSTRATIVE FINDING JSON */}
-        <section className="border-t border-[#e2b857]/25 bg-[#060811]">
+        <section className="border-t border-[var(--theme-gold-border)] bg-[var(--theme-bg-alt)]">
           <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
             <div className="max-w-3xl mb-10">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-2">
                 How AIeBPF Works
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
-                From Raw Kernel &amp; Wire Telemetry to an Actable Finding
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
+                From Raw Kernel &amp; Wire Telemetry to an Actionable Finding
               </h2>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-6 border-t border-l border-[#2a2419]">
+              <div className="lg:col-span-6 border-t border-l border-[var(--theme-border)]">
                 {PIPELINE_STAGES.map((stage) => (
                   <div
                     key={stage.step}
-                    className="p-6 border-r border-b border-[#2a2419] bg-[#0b0d17]"
+                    className="p-6 border-r border-b border-[var(--theme-border)] bg-[var(--theme-surface)]"
                   >
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-xs px-2 py-0.5 border border-[#e2b857]/40 bg-[#07070d] text-[#e2b857]">
+                      <span className="font-mono text-xs px-2 py-0.5 border border-[var(--theme-gold-border)] bg-[var(--theme-bg)] text-[var(--theme-gold)]">
                         {stage.step}
                       </span>
-                      <h3 className="font-display font-bold text-xl text-[#f2edd9]">
+                      <h3 className="font-display font-bold text-xl text-[var(--theme-text)]">
                         {stage.title}
                       </h3>
                     </div>
-                    <p className="text-sm text-[#9e9684] leading-relaxed">{stage.desc}</p>
+                    <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">{stage.desc}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="lg:col-span-6 border border-[#2a2419] bg-[#07070d]">
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#2a2419] bg-[#0b0d17] font-mono text-[11px]">
-                  <span className="flex items-center gap-2 text-[#28e5ff]">
+              <div className="lg:col-span-6 border border-[var(--theme-border)] bg-[var(--theme-bg)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--theme-border)] bg-[var(--theme-surface)] font-mono text-[11px]">
+                  <span className="flex items-center gap-2 text-[var(--theme-cyan)]">
                     <Binary className="w-3.5 h-3.5" />
                     Illustrative Finding Schema (JSON)
                   </span>
-                  <span className="text-[#9e9684]">example only &middot; not live telemetry</span>
+                  <span className="text-[var(--theme-text-muted)]">example only &middot; not live telemetry</span>
                 </div>
-                <pre className="p-5 overflow-x-auto font-mono text-[12px] leading-relaxed text-[#f2edd9]">
+                <pre className="p-5 overflow-x-auto font-mono text-[12px] leading-relaxed text-[var(--theme-text)]">
                   <code>{SAMPLE_FINDING_JSON}</code>
                 </pre>
-                <div className="px-4 py-3 border-t border-[#2a2419] bg-[#0b0d17] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span className="text-[#9e9684]">
+                <div className="px-4 py-3 border-t border-[var(--theme-border)] bg-[var(--theme-surface)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span className="text-[var(--theme-text-muted)]">
                     Backed by{' '}
-                    <code className="text-[#e2b857]">ebpf-threat-harvester</code> &amp;{' '}
-                    <code className="text-[#28e5ff]">PrivacyGuard</code>
+                    <code className="text-[var(--theme-gold)]">ebpf-threat-harvester</code> &amp;{' '}
+                    <code className="text-[var(--theme-cyan)]">PrivacyGuard</code>
                   </span>
                   <Link
                     href="/docs/threat-harvester"
-                    className="text-[#e2b857] hover:text-[#28e5ff] underline underline-offset-4"
+                    className="text-[var(--theme-gold)] hover:text-[var(--theme-cyan)] underline underline-offset-4"
                   >
                     Read Harvester Docs &rarr;
                   </Link>
@@ -523,47 +559,48 @@ export default function SecurityConsultingPage() {
         <section className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-2">
                 DeployCoop/vigilante &middot; Zero Vendor Lock-In
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
                 The 100% Open-Source AI SOC You Keep After We Leave
               </h2>
-              <p className="text-base text-[#9e9684] mt-3 leading-relaxed">
-                Most consultancies leave behind a static PDF and disappear. Eluvix executes hunts
-                and hardening inside <span className="text-[#f2edd9]">Vigilante</span> — an
-                open-source cyber operations platform your team can keep running on{' '}
-                <code className="font-mono text-[#28e5ff]">k3s</code>,{' '}
-                <code className="font-mono text-[#28e5ff]">k3d</code>, or{' '}
-                <code className="font-mono text-[#28e5ff]">EluvixOS</code> with no license key and
-                no call-home telemetry.
+              <p className="text-base text-[var(--theme-text-muted)] mt-3 leading-relaxed">
+                Point-in-time assessments lose value as soon as environments evolve. Alongside
+                formal executive briefings and reproducible engineering findings, Eluvix conducts
+                operations through <span className="text-[var(--theme-text)]">Vigilante</span> — a
+                100%-open-source cyber operations platform your internal team can optionally retain
+                on-premises (<code className="font-mono text-[var(--theme-cyan)]">k3s</code>,{' '}
+                <code className="font-mono text-[var(--theme-cyan)]">k3d</code>, or{' '}
+                <code className="font-mono text-[var(--theme-cyan)]">EluvixOS</code>) with no license key, no
+                vendor lock-in, and no call-home telemetry.
               </p>
             </div>
             <a
               href="https://github.com/DeployCoop/vigilante"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-mono text-[#e2b857] hover:text-[#28e5ff] underline underline-offset-4 shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-mono text-[var(--theme-gold)] hover:text-[var(--theme-cyan)] underline underline-offset-4 shrink-0"
             >
               github.com/DeployCoop/vigilante
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#2a2419]">
-            <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[#28e5ff]">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--theme-border)]">
+            <div className="p-7 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-4">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--theme-cyan)]">
                 <Cpu className="w-4 h-4" />
                 <span>12 Deployable Security Modules</span>
               </div>
-              <p className="text-sm text-[#9e9684] leading-relaxed">
+              <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
                 Orchestrated on local Kubernetes with zero external SaaS requirement:
               </p>
               <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 {VIGILANTE_MODULES.map((mod) => (
                   <span
                     key={mod}
-                    className="px-2 py-0.5 border border-[#2a2419] bg-[#07070d] text-[#f2edd9]"
+                    className="px-2 py-0.5 border border-[var(--theme-border)] bg-[var(--theme-bg)] text-[var(--theme-text)]"
                   >
                     {mod}
                   </span>
@@ -571,45 +608,45 @@ export default function SecurityConsultingPage() {
               </div>
             </div>
 
-            <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[#e2b857]">
+            <div className="p-7 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-4">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--theme-gold)]">
                 <Terminal className="w-4 h-4" />
                 <span>78 MCP Tools &amp; Playbooks</span>
               </div>
-              <p className="text-sm text-[#9e9684] leading-relaxed">
+              <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
                 Full operational parity across the Next.js Web Operations Portal, the React Ink
-                terminal UI (<code className="font-mono text-[#28e5ff]">vigilante</code>), and a
+                terminal UI (<code className="font-mono text-[var(--theme-cyan)]">vigilante</code>), and a
                 78-tool stdio MCP server — spanning Sigma/OpenSearch correlation, PCAP forensics, and
                 exploitation triage workbenches.
               </p>
             </div>
 
-            <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[#e13b5a]">
+            <div className="p-7 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col gap-4">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--theme-crimson)]">
                 <Lock className="w-4 h-4" />
                 <span>Human-Earned Autonomy</span>
               </div>
-              <p className="text-sm text-[#9e9684] leading-relaxed">
-                CASL RBAC/ABAC scoped from <code className="font-mono text-[#f2edd9]">owner</code>{' '}
-                to <code className="font-mono text-[#f2edd9]">viewer</code>, Merkle-sealed audit
-                trails, RFC 3161 evidence packs, and Passkey / WatchTalk human-approval gates before
-                any containment action executes.
+              <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
+                CASL RBAC/ABAC scoped from <code className="font-mono text-[var(--theme-text)]">owner</code>{' '}
+                to <code className="font-mono text-[var(--theme-text)]">viewer</code>, Merkle-sealed audit
+                trails, RFC 3161 evidence packs, and FIDO2 / WebAuthn Passkey human-approval gates
+                before any containment action executes.
               </p>
             </div>
           </div>
 
           {/* Self-Hosted Quick Start */}
-          <div className="mt-8 border border-[#2a2419] bg-[#0b0d17]">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#2a2419] font-mono text-[11px]">
-              <span className="text-[#e2b857] uppercase tracking-[0.1em]">
+          <div className="mt-8 border border-[var(--theme-border)] bg-[var(--theme-surface)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--theme-border)] font-mono text-[11px]">
+              <span className="text-[var(--theme-gold)] uppercase tracking-[0.1em]">
                 Self-Hosted Vigilante Quick Start
               </span>
-              <span className="text-[#9e9684]">
+              <span className="text-[var(--theme-text-muted)]">
                 Works with Ollama / vLLM &amp; Eluvix Router (:3588) &middot; No cloud API key
                 required
               </span>
             </div>
-            <pre className="p-5 overflow-x-auto font-mono text-[12px] leading-relaxed text-[#28e5ff]">
+            <pre className="p-5 overflow-x-auto font-mono text-[12px] leading-relaxed text-[var(--theme-cyan)]">
               <code>{`git clone https://github.com/DeployCoop/vigilante.git
 cd vigilante && pnpm install
 node apps/ink/bin/vigilante.js doctor
@@ -619,30 +656,30 @@ node apps/ink/bin/vigilante.js doctor
         </section>
 
         {/* 7. ANATOMY OF AN ENGAGEMENT */}
-        <section className="border-t border-[#e2b857]/25 bg-[#060811]">
+        <section className="border-t border-[var(--theme-gold-border)] bg-[var(--theme-bg-alt)]">
           <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
             <div className="max-w-3xl mb-10">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-2">
                 Anatomy of an Engagement
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
                 From Boundary Tap to Signed Evidence
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 border-t border-l border-[#2a2419]">
+            <div className="grid grid-cols-1 md:grid-cols-5 border-t border-l border-[var(--theme-border)]">
               {ENGAGEMENT_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="p-6 border-r border-b border-[#2a2419] bg-[#0b0d17] flex flex-col gap-2.5"
+                  className="p-6 border-r border-b border-[var(--theme-border)] bg-[var(--theme-surface)] flex flex-col gap-2.5"
                 >
-                  <div className="font-mono text-xs text-[#28e5ff] tracking-[0.14em]">
+                  <div className="font-mono text-xs text-[var(--theme-cyan)] tracking-[0.14em]">
                     {item.step}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-[#f2edd9] leading-snug">
+                  <h3 className="font-display font-bold text-lg text-[var(--theme-text)] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#9e9684] leading-relaxed">{item.desc}</p>
+                  <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -650,44 +687,45 @@ node apps/ink/bin/vigilante.js doctor
         </section>
 
         {/* 8. CLOSING CTA BAND */}
-        <section className="pcb-ground border-t border-[#e2b857]/25">
+        <section className="pcb-ground border-t border-[var(--theme-gold-border)]">
           <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20 text-center">
             <div className="max-w-3xl mx-auto">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-gold)] mb-3">
                 Zero Cloud Egress &middot; Zero Rip-and-Replace
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
-                See What Your Current Rules Miss — Inside Your Own Rack
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
+                Evaluate Threats Inside Your Boundary — Across Any Architecture
               </h2>
-              <p className="mt-4 text-base text-[#c8c0ac] leading-relaxed">
-                Running Proxmox VE, TrueNAS, OPNsense, or pfSense and want an honest adversarial
-                assessment paired with practical hardening? Talk directly with the engineers who
-                build Vigilante, AIeBPF, and EluvixOS.
+              <p className="mt-4 text-base text-[var(--theme-text-secondary)] leading-relaxed">
+                Whether you operate multi-vendor enterprise data centers, remote or air-gapped
+                mission enclaves, hybrid Kubernetes clusters, or open-source infrastructure such as
+                Proxmox VE, TrueNAS, OPNsense, and pfSense, engage directly with the security
+                engineers behind Vigilante, AIeBPF, and EluvixOS.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="mailto:security@eluvix.com?subject=Eluvix%20Security%20Consulting%20%26%20Threat%20Assessment"
-                  className="inline-flex items-center justify-center gap-2 bg-[#e2b857] hover:bg-[#f0cc74] text-[#07070d] font-semibold text-[14px] px-7 py-3 transition-colors"
+                  href="mailto:security@eluvix.com?subject=Confidential%20Security%20Assessment%20%26%20Hardening%20Inquiry"
+                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] px-7 py-3 transition-colors"
                 >
-                  Email security@eluvix.com
+                  Request a Briefing &mdash; security@eluvix.com
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   href="/docs/vigilante-cyber-ops"
-                  className="border border-[#2a2419] bg-[#0b0d17] hover:border-[#28e5ff] text-[#f2edd9] hover:text-[#28e5ff] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
+                  className="border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-text)] hover:text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
                 >
                   Vigilante Docs
                 </Link>
                 <Link
                   href="/docs/ghost-in-the-ring-rootkits"
-                  className="border border-[#2a2419] bg-[#0b0d17] hover:border-[#28e5ff] text-[#f2edd9] hover:text-[#28e5ff] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
+                  className="border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-text)] hover:text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
                 >
                   Ring-0 BPF-LSM Guide
                 </Link>
                 <Link
                   href="/docs/migration"
-                  className="border border-[#2a2419] bg-[#0b0d17] hover:border-[#e2b857] text-[#f2edd9] hover:text-[#e2b857] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
+                  className="border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-text)] hover:text-[var(--theme-gold)] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
                 >
                   Migration &amp; Interop Docs
                 </Link>
@@ -698,39 +736,39 @@ node apps/ink/bin/vigilante.js doctor
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#e2b857]/25 bg-[#06070d] pt-14 pb-10">
+      <footer className="border-t border-[var(--theme-gold-border)] bg-[var(--theme-bg-footer)] pt-14 pb-10">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[#2a2419]">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[var(--theme-border)]">
             <div className="space-y-3">
               <Logo size="md" />
-              <p className="text-xs font-mono text-[#9e9684]">
+              <p className="text-xs font-mono text-[var(--theme-text-muted)]">
                 Open-source AI, routing &amp; Linux infrastructure ({RELEASE_TAG})
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#b8b09c]">
-              <Link href="/eluvix" className="hover:text-[#28e5ff] transition-colors">
+            <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[var(--theme-text-secondary)]">
+              <Link href="/eluvix" className="hover:text-[var(--theme-cyan)] transition-colors">
                 Eluvix AI
               </Link>
-              <Link href="/router" className="hover:text-[#28e5ff] transition-colors">
+              <Link href="/router" className="hover:text-[var(--theme-cyan)] transition-colors">
                 Router
               </Link>
-              <Link href="/os" className="hover:text-[#28e5ff] transition-colors">
+              <Link href="/os" className="hover:text-[var(--theme-cyan)] transition-colors">
                 EluvixOS
               </Link>
-              <Link href="/security" className="text-[#e2b857] hover:text-[#28e5ff] transition-colors">
+              <Link href="/security" className="text-[var(--theme-gold)] hover:text-[var(--theme-cyan)] transition-colors">
                 Consulting
               </Link>
-              <Link href="/docs" className="hover:text-[#28e5ff] transition-colors">
+              <Link href="/docs" className="hover:text-[var(--theme-cyan)] transition-colors">
                 Docs
               </Link>
-              <Link href="/releases" className="hover:text-[#28e5ff] transition-colors">
+              <Link href="/releases" className="hover:text-[var(--theme-cyan)] transition-colors">
                 Releases
               </Link>
               <a
                 href="https://github.com/DeployCoop/vigilante"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#e2b857] transition-colors"
+                className="hover:text-[var(--theme-gold)] transition-colors"
               >
                 Vigilante
               </a>
@@ -738,13 +776,13 @@ node apps/ink/bin/vigilante.js doctor
                 href="https://axonwall.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#e2b857] transition-colors"
+                className="hover:text-[var(--theme-gold)] transition-colors"
               >
                 Axonwall
               </a>
             </div>
           </div>
-          <div className="pt-6 text-xs font-mono text-[#8e8674] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-6 text-xs font-mono text-[var(--theme-text-muted)] flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>&copy; {new Date().getFullYear()} Eluvix Project. Sovereign local-first infrastructure.</span>
             <span>eluvix.com/security</span>
           </div>

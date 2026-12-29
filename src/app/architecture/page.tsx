@@ -329,7 +329,7 @@ export default function StandaloneArchitecturePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="p-8 rounded-2xl bg-gradient-to-r from-[var(--theme-accent)]/10 via-slate-900 to-sky-950/40 border border-[var(--theme-accent)]/30 text-center space-y-6">
+        <section className="p-8 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-gold-border)] text-center space-y-6">
           <h2 className="text-3xl font-extrabold text-[var(--theme-text)]">Ready to deploy EluvixOS {RELEASE_TAG}?</h2>
           <p className="text-sm text-[var(--theme-text)] max-w-xl mx-auto">
             Explore all 26 engineering guides, test the interactive Web Console sandbox, or download the RSA-4096 SHA-256 signed
@@ -338,7 +338,7 @@ export default function StandaloneArchitecturePage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/docs"
-              className="px-6 py-2.5 rounded-xl font-semibold text-xs bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] transition shadow-lg shadow-[var(--theme-accent)]/10"
+              className="px-6 py-2.5 rounded-xl font-semibold text-xs bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] transition shadow-lg"
             >
               Explore All 26 Guides
             </Link>

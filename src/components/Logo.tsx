@@ -32,17 +32,17 @@ export function Logo({
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <div className={`relative ${iconSizes[size]} shrink-0 flex items-center justify-center`}>
         <svg viewBox="0 0 40 40" className="w-full h-full" fill="none" aria-hidden="true">
-          <circle cx="20" cy="20" r="16" stroke="#e2b857" strokeWidth="1.2" strokeOpacity="0.85" />
-          <polygon points="20,4 36,20 20,36 4,20" stroke="#e2b857" strokeWidth="1.2" />
-          <polygon points="20,10 30,20 20,30 10,20" stroke="#28e5ff" strokeWidth="1" strokeOpacity="0.85" />
-          <path d="M20 2V7M20 33V38M2 20H7M33 20H38" stroke="#e2b857" strokeWidth="1.2" />
-          <circle cx="20" cy="20" r="2.2" fill="#28e5ff" />
+          <circle cx="20" cy="20" r="16" stroke="var(--theme-gold)" strokeWidth="1.2" strokeOpacity="0.85" />
+          <polygon points="20,4 36,20 20,36 4,20" stroke="var(--theme-gold)" strokeWidth="1.2" />
+          <polygon points="20,10 30,20 20,30 10,20" stroke="var(--theme-cyan)" strokeWidth="1" strokeOpacity="0.85" />
+          <path d="M20 2V7M20 33V38M2 20H7M33 20H38" stroke="var(--theme-gold)" strokeWidth="1.2" />
+          <circle cx="20" cy="20" r="2.2" fill="var(--theme-cyan)" />
         </svg>
       </div>
 
       {shouldShowText && (
         <span
-          className={`font-display font-bold uppercase text-[#f2edd9] leading-none ${textSizes[size]}`}
+          className={`font-display font-bold uppercase text-[var(--theme-text)] leading-none ${textSizes[size]}`}
         >
           ELUVIX
         </span>
