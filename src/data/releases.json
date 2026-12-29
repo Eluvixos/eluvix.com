@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.37.2",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Add opt-in fclones v0.35.0 duplicate file finder and deduplicator plugin (SHA-256-verified static linux-musl-x86_64 archive)",
+      "Add smartmontools plugin with /system/smart NVMe/SATA/SAS health monitor, smartd supervisor, and self-test runner",
+      "Add interactive /system/zfs pool manager console and storage navigation links",
+      "Add first-admin installer provisioning with GitHub SSH key import and embedded/external LDAP backend support"
+    ]
+  },
+  {
     "version": "0.37.1",
     "date": "2026-12-29",
     "tag": "Patch Release",
