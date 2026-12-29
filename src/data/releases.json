@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.37.1",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Prevent HA BACKUP and fenced nodes from overwriting OpenLDAP service accounts during startup and plugin reconciliation (#52)",
+      "Seed HA authority from ha_config.json before startup bind checks and move HA engine initialization ahead of NetBox, LibreNMS, and Vigilante reconciliation",
+      "Unify DeckNexus LDAP bind secret handling to adopt /etc/eluvixos/decknexus/ldap-bind.secret as the single source of truth",
+      "Add mTLS-only, checksum- and signature-verified /api/v1/sync/service-secrets HA sync for LDAP plugin credentials, bindings, and NetBox/LibreNMS secrets.json"
+    ]
+  },
+  {
     "version": "0.37.0",
     "date": "2026-12-29",
     "tag": "Feature Release",
