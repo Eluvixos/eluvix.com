@@ -10,6 +10,7 @@ const NAV_PAGES = [
   { label: 'Eluvix AI', href: '/eluvix' },
   { label: 'Router', href: '/router' },
   { label: 'EluvixOS', href: '/os' },
+  { label: 'Consulting', href: '/security' },
   { label: 'Architecture', href: '/architecture' },
   { label: 'Docs', href: '/docs' },
   { label: 'Releases', href: '/releases' },
@@ -67,7 +68,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[12px] tracking-[0.06em] font-mono text-[#d8d0bc]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] tracking-[0.06em] font-mono text-[#d8d0bc]"
         >
           {NAV_PAGES.map((item) => {
             const active = pathname.startsWith(item.href);

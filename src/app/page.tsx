@@ -233,6 +233,116 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* SECTION 2B: Security Consulting, Pen-Testing & Brownfield Hardening */}
+        <section
+          id="consulting"
+          className="border-t border-[#e2b857]/25 bg-[#060811]"
+        >
+          <div className="mx-auto w-full max-w-[1280px] px-5 md:px-10 py-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b857] mb-3">
+                  Eluvix Security Consulting &middot; Vigilante + AIeBPF
+                </div>
+                <h2 className="font-display font-bold text-3xl md:text-4xl text-[#f2edd9] tracking-tight">
+                  Pen-Testing, Threat Hunts &amp; Brownfield Hardening
+                </h2>
+                <p className="text-base text-[#9e9684] mt-3 max-w-3xl leading-relaxed">
+                  Already running Proxmox VE, TrueNAS, OPNsense, or pfSense? Our security consultants
+                  evaluate live threats inside your own boundary using open-source{' '}
+                  <span className="text-[#f2edd9]">Vigilante</span> and our custom{' '}
+                  <span className="text-[#28e5ff]">AIeBPF</span> kernel and flow sequence LLM — with
+                  zero rip-and-replace and zero cloud log egress.
+                </p>
+              </div>
+              <Link
+                href="/security"
+                className="text-sm font-mono text-[#e2b857] hover:text-[#28e5ff] underline underline-offset-4 shrink-0"
+              >
+                Explore Security Consulting &rarr;
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 mb-8 border border-[#2a2419] bg-[#0b0d17] font-mono text-[11px]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="uppercase tracking-[0.12em] text-[#9e9684] mr-1">
+                  Supported Stacks:
+                </span>
+                {['Proxmox VE', 'TrueNAS', 'OPNsense', 'pfSense', 'Linux / K3s'].map((stack) => (
+                  <span
+                    key={stack}
+                    className="px-2.5 py-0.5 border border-[#2a2419] bg-[#07070d] text-[#f2edd9]"
+                  >
+                    {stack}
+                  </span>
+                ))}
+              </div>
+              <span className="text-[#28e5ff] uppercase tracking-[0.08em]">
+                x-eluvix-model-ceiling: local-only &middot; Zero Cloud Log Egress
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#2a2419]">
+              <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#e13b5a]">
+                  01 &middot; Offensive Validation
+                </div>
+                <h3 className="font-display font-bold text-xl text-[#f2edd9]">
+                  Adversarial Pen-Testing
+                </h3>
+                <p className="text-sm text-[#9e9684] leading-relaxed">
+                  External perimeter testing, internal VLAN and bridge segmentation audits, hypervisor
+                  and storage lateral-movement paths, and Active Directory / OpenLDAP BloodHound
+                  attack-path validation.
+                </p>
+              </div>
+
+              <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#28e5ff]">
+                  02 &middot; Ring-0 + Wire AI
+                </div>
+                <h3 className="font-display font-bold text-xl text-[#f2edd9]">
+                  AIeBPF &amp; Vigilante Threat Hunts
+                </h3>
+                <p className="text-sm text-[#9e9684] leading-relaxed">
+                  Custom Ring-0 eBPF and NetFlow/IPFIX/Suricata sequence modeling paired with our
+                  100%-open-source, 78-tool Vigilante SOC to catch stealthy living-off-the-land chains
+                  zero-shot inside your own rack.
+                </p>
+              </div>
+
+              <div className="p-7 border-r border-b border-[#2a2419] bg-[#080a14] flex flex-col gap-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#e2b857]">
+                  03 &middot; Remediation &amp; Resilience
+                </div>
+                <h3 className="font-display font-bold text-xl text-[#f2edd9]">
+                  Network &amp; Storage Hardening
+                </h3>
+                <p className="text-sm text-[#9e9684] leading-relaxed">
+                  Hands-on OPNsense and pfSense rule and VPN lockdown, Proxmox VE host confinement,
+                  append-only WORM backup vaults, TrueNAS ZFS holds, and Linux CO-RE{' '}
+                  <code className="font-mono text-[#e2b857]">BPF-LSM</code> policies.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/security"
+                className="inline-flex items-center justify-center bg-[#e2b857] hover:bg-[#f0cc74] text-[#07070d] font-semibold text-[13px] tracking-[0.02em] px-6 py-2.5 transition-colors"
+              >
+                View Consulting &amp; AIeBPF Architecture
+              </Link>
+              <a
+                href="mailto:security@eluvix.com?subject=Eluvix%20Security%20Consulting%20%26%20Threat%20Assessment"
+                className="text-sm font-mono text-[#d4c49a] hover:text-[#28e5ff] underline underline-offset-4 transition-colors"
+              >
+                Request a Threat Assessment
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* SECTION 3: Companion Ecosystem */}
         <section className="pcb-ground border-t border-[#e2b857]/25">
           <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20">
@@ -323,6 +433,9 @@ export default function HomePage() {
               </a>
               <Link href="/os" className="hover:text-[#28e5ff] transition-colors">
                 EluvixOS
+              </Link>
+              <Link href="/security" className="hover:text-[#28e5ff] transition-colors">
+                Consulting
               </Link>
               <Link href="/docs" className="hover:text-[#28e5ff] transition-colors">
                 Docs
