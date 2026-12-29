@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.37.0",
+    "date": "2026-12-29",
+    "tag": "Feature Release",
+    "highlights": [
+      "fix(import/pfsense): address #49 review findings (#51)",
+      "Create pr-tests.yml",
+      "test(eluvixd): harden short-sleep timing candidates with bounded polling",
+      "feat(import): compile full pfSense L2/L3 HA and Section 10 DesiredState [D14b]"
+    ]
+  },
+  {
     "version": "0.34.2",
     "date": "2026-12-26",
     "tag": "Patch Release",
