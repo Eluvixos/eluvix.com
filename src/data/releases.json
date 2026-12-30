@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.38.0",
+    "date": "2026-12-29",
+    "tag": "Feature Release",
+    "highlights": [
+      "Add qemu-guest-agent plugin to Eluvixos/plugins for Proxmox VE, KVM/QEMU, and libvirt VMs (qemu-ga, fsfreeze, IP/host reporting)",
+      "Add eluvix.com Security Consulting (/security) page for Vigilante + AIeBPF and site-wide Dark/Light theme toggle",
+      "Update ZFS pool management console (/system/zfs) and eluvixd ZFS engine handlers"
+    ]
+  },
+  {
     "version": "0.37.2",
     "date": "2026-12-29",
     "tag": "Patch Release",
