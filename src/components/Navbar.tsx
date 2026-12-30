@@ -1,29 +1,61 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { SiteThemeToggle } from './SiteThemeToggle';
 
-const NAV_PAGES: Array<{ label: string; href: string; external?: boolean }> = [
-  { label: 'Eluvix AI', href: '/eluvix' },
-  { label: 'Router', href: '/router' },
-  { label: 'EluvixOS', href: '/os' },
-  { label: 'Permafrost', href: '/permafrost' },
-  { label: 'Consulting', href: '/security' },
-  { label: 'Architecture', href: '/architecture' },
-  { label: 'Docs', href: '/docs' },
-  { label: 'Releases', href: '/releases' },
-  { label: 'Blog', href: 'https://blog.eluvix.com', external: true },
+const PLATFORM_ITEMS: Array<{ label: string; desc: string; href: string; external?: boolean }> = [
+  {
+    label: 'Permafrost Vault & BaaS',
+    desc: 'Immutable WORM S3, PBS & OpenZFS backup appliance',
+    href: '/permafrost',
+  },
+  {
+    label: 'Permafrost BaaS Portal',
+    desc: 'Cloud backup-as-a-service powered by FreeIPA & Billama',
+    href: 'https://permafrost.eluvix.com',
+    external: true,
+  },
+  {
+    label: 'Eluvix AI',
+    desc: 'Encrypted multi-tenant AI cockpit & voice (:3590)',
+    href: '/eluvix',
+  },
+  {
+    label: 'Eluvix Router',
+    desc: 'Local-first LLM routing & DLP gateway (:3588)',
+    href: '/router',
+  },
+  {
+    label: 'EluvixOS',
+    desc: 'Linux 6.12 LTS, Ring-0 BPF-LSM, OpenZFS & K3s',
+    href: '/os',
+  },
+  {
+    label: 'Architecture',
+    desc: 'End-to-end sovereign stack topology',
+    href: '/architecture',
+  },
+  {
+    label: 'Live Simulator',
+    desc: 'Interactive topology & failover sandbox',
+    href: '/demo/',
+  },
+  {
+    label: 'Releases',
+    desc: 'Signed appliance builds & changelogs',
+    href: '/releases',
+  },
 ];
 
 export const FASTEXT_BAR = [
-  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-cyan)]' },
+  { label: 'Consulting', href: '/security', bg: 'bg-[var(--theme-gold-fill)]', fg: 'text-[var(--theme-gold-on-fill)]' },
+  { label: 'Permafrost BaaS', href: '/permafrost', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-cyan)]' },
+  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-text)]' },
   { label: 'Router :3588', href: '/router', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-gold)]' },
-  { label: 'EluvixOS', href: '/os', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-text)]' },
-  { label: 'Live Demo', href: '/demo/', bg: 'bg-[var(--theme-gold-fill)]', fg: 'text-[var(--theme-gold-on-fill)]' },
 ];
 
 export function FastextBar({ className = '' }: { className?: string }) {
@@ -49,14 +81,35 @@ export function FastextBar({ className = '' }: { className?: string }) {
 export function Navbar() {
   const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setPlatformOpen(false);
+      }
+    }
+    function onClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setPlatformOpen(false);
+      }
     }
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
+    };
   }, []);
+
+  const isPlatformActive = PLATFORM_ITEMS.some(
+    (item) =>
+      !item.external &&
+      (pathname.startsWith(item.href) ||
+        (item.href === '/permafrost' && pathname.startsWith('/vault')))
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full h-[54px] bg-[var(--theme-header-bg)] backdrop-blur-sm border-b border-[var(--theme-gold-border)]">
@@ -71,53 +124,135 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] tracking-[0.06em] font-mono text-[var(--theme-text-secondary)]"
+          className="hidden lg:flex items-center gap-7 text-[12px] tracking-[0.06em] font-mono text-[var(--theme-text-secondary)]"
         >
-          {NAV_PAGES.map((item) => {
-            if (item.external) {
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="hover:text-[var(--theme-cyan)] transition-colors"
-                >
-                  {item.label}
-                </a>
-              );
-            }
-            const active =
-              pathname.startsWith(item.href) ||
-              (item.href === '/permafrost' && pathname.startsWith('/vault'));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`transition-colors ${
-                  active ? 'text-[var(--theme-cyan)]' : 'hover:text-[var(--theme-cyan)]'
+          <Link
+            href="/security"
+            aria-current={pathname.startsWith('/security') ? 'page' : undefined}
+            className={`font-semibold transition-colors ${
+              pathname.startsWith('/security')
+                ? 'text-[var(--theme-gold)]'
+                : 'text-[var(--theme-text)] hover:text-[var(--theme-gold)]'
+            }`}
+          >
+            Consulting
+          </Link>
+
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={() => setPlatformOpen(true)}
+            onMouseLeave={() => setPlatformOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setPlatformOpen((v) => !v)}
+              aria-expanded={platformOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                isPlatformActive
+                  ? 'text-[var(--theme-cyan)]'
+                  : 'hover:text-[var(--theme-cyan)]'
+              }`}
+            >
+              <span>Platform</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  platformOpen ? 'rotate-180' : ''
                 }`}
+              />
+            </button>
+
+            {platformOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-full pt-2 w-[340px] z-50"
               >
-                {item.label}
-              </Link>
-            );
-          })}
+                <div className="border border-[var(--theme-gold-border)] bg-[var(--theme-bg)] shadow-2xl p-2 grid grid-cols-1 gap-0.5">
+                  {PLATFORM_ITEMS.map((item) => {
+                    if (item.external) {
+                      return (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onClick={() => setPlatformOpen(false)}
+                          className="flex items-start justify-between gap-2 px-3 py-2.5 hover:bg-[var(--theme-surface)] transition-colors group"
+                        >
+                          <div>
+                            <div className="text-[12px] font-medium text-[var(--theme-cyan)] group-hover:text-[var(--theme-gold)]">
+                              {item.label}
+                            </div>
+                            <div className="text-[11px] text-[var(--theme-text-muted)] font-sans mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                          <ExternalLink className="w-3.5 h-3.5 text-[var(--theme-text-muted)] shrink-0 mt-0.5" />
+                        </a>
+                      );
+                    }
+                    const active =
+                      pathname.startsWith(item.href) ||
+                      (item.href === '/permafrost' && pathname.startsWith('/vault'));
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setPlatformOpen(false)}
+                        className={`block px-3 py-2.5 transition-colors ${
+                          active
+                            ? 'bg-[var(--theme-surface)] text-[var(--theme-cyan)]'
+                            : 'hover:bg-[var(--theme-surface)] text-[var(--theme-text)]'
+                        }`}
+                      >
+                        <div className="text-[12px] font-medium">{item.label}</div>
+                        <div className="text-[11px] text-[var(--theme-text-muted)] font-sans mt-0.5">
+                          {item.desc}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/docs"
+            aria-current={pathname.startsWith('/docs') ? 'page' : undefined}
+            className={`transition-colors ${
+              pathname.startsWith('/docs')
+                ? 'text-[var(--theme-cyan)]'
+                : 'hover:text-[var(--theme-cyan)]'
+            }`}
+          >
+            Docs
+          </Link>
+
+          <a
+            href="https://blog.eluvix.com"
+            className="hover:text-[var(--theme-cyan)] transition-colors"
+          >
+            Blog
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-          <a
-            href="https://github.com/Eluvixos/router"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center text-[12px] font-mono tracking-[0.04em] text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] transition-colors"
-          >
-            GitHub
-          </a>
-          <SiteThemeToggle />
           <Link
             href="/demo/"
-            className="inline-flex items-center justify-center border border-[var(--theme-gold)] bg-[var(--theme-surface)] hover:bg-[var(--theme-gold-fill)] hover:text-[var(--theme-gold-on-fill)] px-3.5 py-1.5 text-[11px] font-mono font-medium tracking-[0.06em] text-[var(--theme-text)] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-flex items-center text-[12px] font-mono tracking-[0.04em] text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] transition-colors"
           >
-            Launch Simulator
+            Simulator
+          </Link>
+          <SiteThemeToggle />
+          <Link
+            href="/security"
+            className="inline-flex items-center justify-center bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] transition-colors whitespace-nowrap"
+          >
+            Request Briefing
           </Link>
           <button
             type="button"
@@ -135,56 +270,73 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="eluvix-mobile-drawer"
-          className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[var(--theme-bg)] border-b border-[var(--theme-gold-border)] px-5 py-5 font-mono"
+          className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[var(--theme-bg)] border-b border-[var(--theme-gold-border)] px-5 py-5 font-mono max-h-[calc(100vh-54px)] overflow-y-auto"
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {NAV_PAGES.map((item) =>
-              item.external ? (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ) : (
+            <Link
+              href="/security"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-gold)] bg-[var(--theme-surface)] text-[var(--theme-gold)] font-semibold"
+            >
+              Consulting
+            </Link>
+            <Link
+              href="/docs"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-secondary)]"
+            >
+              Docs
+            </Link>
+            <a
+              href="https://blog.eluvix.com"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-secondary)]"
+            >
+              Blog
+            </a>
+            {PLATFORM_ITEMS.map((item) => {
+              if (item.external) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="px-3 py-2.5 text-xs text-center border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-cyan)]"
+                  >
+                    {item.label} ↗
+                  </a>
+                );
+              }
+              return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
+                  className="px-3 py-2.5 text-xs text-center border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)]"
                 >
                   {item.label}
                 </Link>
-              )
-            )}
+              );
+            })}
           </div>
-          <div className="mt-4 pt-3 border-t border-[var(--theme-border)] flex flex-wrap gap-5 text-xs text-[var(--theme-text-muted)]">
+          <div className="mt-4 pt-3 border-t border-[var(--theme-border)] flex items-center justify-between text-xs text-[var(--theme-text-secondary)]">
             <a
               href="https://github.com/Eluvixos/router"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--theme-cyan)]"
             >
-              Eluvixos/router
+              GitHub
             </a>
-            <a
-              href="https://github.com/Eluvixos/eluvix"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--theme-cyan)]"
+            <Link
+              href="/security"
+              onClick={() => setMobileOpen(false)}
+              className="text-[var(--theme-gold)] underline underline-offset-4"
             >
-              Eluvixos/eluvix
-            </a>
-            <a
-              href="https://axonwall.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--theme-gold)]"
-            >
-              axonwall.com
-            </a>
+              Request Briefing &rarr;
+            </Link>
           </div>
         </div>
       )}

@@ -273,25 +273,58 @@ export function PermafrostProductView({
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                  <Link
-                    href="/releases"
+                  <a
+                    href="https://permafrost.eluvix.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[13px] tracking-[0.02em] px-6 py-3 transition-colors"
                   >
-                    Download Permafrost Vault ISO ({RELEASE_TAG})
-                    <ArrowRight className="w-4 h-4" />
+                    Launch Permafrost BaaS Portal
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <Link
+                    href="/releases"
+                    className="inline-flex items-center gap-2 border border-[var(--theme-cyan)] bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.08em] px-5 py-3 transition-colors"
+                  >
+                    Download On-Prem ISO ({RELEASE_TAG})
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href="/docs/vault-operator-guide"
                     className="inline-flex items-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--theme-text)] transition-colors"
                   >
-                    Vault Operator Guide
+                    Operator Guide
                   </Link>
-                  <a
-                    href="mailto:security@eluvix.com?subject=Eluvix%20Permafrost%20Data-Center%20Foothold%20%26%20Architecture%20Briefing"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] underline underline-offset-4 px-2 py-2"
-                  >
-                    Book Data-Center Foothold Briefing
-                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-2xl">
+                  <div className="p-4 border border-[var(--theme-cyan)]/40 bg-[var(--theme-surface)]/90">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--theme-cyan)]">
+                      Cloud Backup-as-a-Service
+                    </div>
+                    <p className="text-xs text-[var(--theme-text-secondary)] mt-1 leading-relaxed">
+                      Self-service <span className="font-mono text-[var(--theme-text)]">permafrost.eluvix.com</span> portal.
+                      Single sign-on via <strong>FreeIPA</strong>, metered plans &amp; invoices via{' '}
+                      <a
+                        href="https://portal.billama.net"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--theme-gold)] underline underline-offset-2"
+                      >
+                        Billama
+                      </a>
+                      .
+                    </p>
+                  </div>
+                  <div className="p-4 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)]/90">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--theme-gold)]">
+                      On-Premises Spec 007 Appliance
+                    </div>
+                    <p className="text-xs text-[var(--theme-text-secondary)] mt-1 leading-relaxed">
+                      Dedicated air-gap-ready Linux 6.12 LTS ISO running the same Glass Console locally on{' '}
+                      <span className="font-mono text-[var(--theme-text)]">:8443</span> with OpenZFS holds &amp; Embedded PBS.
+                    </p>
+                  </div>
                 </div>
               </div>
 

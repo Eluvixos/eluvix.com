@@ -6,7 +6,7 @@ import { RELEASE_TAG } from '@/lib/release';
 const STACK_FLOW = [
   { name: 'Eluvix AI', detail: ':3590 / :3591 · Encrypted Vaults & Voice', href: '/eluvix' },
   { name: 'Eluvix Router', detail: ':3588 · DLP & Switchyard L7', href: '/router' },
-  { name: 'Compute Pool', detail: 'vLLM · Ollama · RamaLama · NVFP4', href: '/docs' },
+  { name: 'Permafrost BaaS', detail: 'WORM S3 · PBS · OpenZFS Backups', href: '/permafrost' },
   { name: 'EluvixOS', detail: 'nftables · OpenZFS · K3s · KVM', href: '/os' },
   { name: 'Axonwall UKI', detail: 'Pure-Go PID 1 Edge Perimeter', href: 'https://axonwall.com' },
 ];
@@ -64,8 +64,11 @@ export default function HomePage() {
                     Etched in Silicon.
                   </h1>
 
-                  <p className="mt-4 max-w-[440px] text-[15px] sm:text-[16px] leading-[1.55] text-[var(--theme-text-secondary)]">
+                  <p className="mt-4 max-w-[480px] text-[15px] sm:text-[16px] leading-[1.55] text-[var(--theme-text-secondary)]">
                     Local-first routing, encrypted multi-tenant AI vaults, and Ring-0 firewalling for cluster operators.
+                  </p>
+                  <p className="mt-2.5 max-w-[500px] text-[13px] leading-[1.5] text-[var(--theme-text-muted)]">
+                    Stop leaking sensitive data to cloud AI and per-GB SIEMs, survive ransomware with kernel-enforced immutable backups, and harden your estate with senior security engineers.
                   </p>
 
                   <div className="my-5 flex items-center justify-center">
@@ -76,20 +79,26 @@ export default function HomePage() {
                     />
                   </div>
 
-                  <div className="flex flex-col items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Link
+                      href="/security"
+                      className="inline-flex items-center justify-center bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] tracking-[0.02em] px-7 py-2.5 transition-colors"
+                    >
+                      Request Security &amp; Architecture Briefing
+                    </Link>
                     <Link
                       href="/demo/"
-                      className="inline-flex items-center justify-center bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] tracking-[0.02em] px-7 py-2.5 transition-colors"
+                      className="inline-flex items-center justify-center border border-[var(--theme-cyan)]/60 bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-[12px] uppercase tracking-[0.06em] px-5 py-2.5 transition-colors"
                     >
                       Launch Simulator
                     </Link>
-                    <Link
-                      href="/docs"
-                      className="text-[13px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] underline underline-offset-4 transition-colors"
-                    >
-                      Read Documentation
-                    </Link>
                   </div>
+                  <Link
+                    href="/permafrost"
+                    className="mt-3 text-[12px] font-mono text-[var(--theme-text-secondary)] hover:text-[var(--theme-cyan)] underline underline-offset-4 transition-colors"
+                  >
+                    Explore Permafrost Immutable Backups &amp; BaaS &rarr;
+                  </Link>
 
                   <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 lg:hidden w-full border-t border-[var(--theme-gold-border)] pt-5 font-mono text-[11px] tabular-nums text-[var(--theme-text-secondary)]">
                     <div>
