@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { SiteThemeToggle } from './SiteThemeToggle';
 
-const NAV_PAGES = [
+const NAV_PAGES: Array<{ label: string; href: string; external?: boolean }> = [
   { label: 'Eluvix AI', href: '/eluvix' },
   { label: 'Router', href: '/router' },
   { label: 'EluvixOS', href: '/os' },
@@ -16,6 +16,7 @@ const NAV_PAGES = [
   { label: 'Architecture', href: '/architecture' },
   { label: 'Docs', href: '/docs' },
   { label: 'Releases', href: '/releases' },
+  { label: 'Blog', href: 'https://blog.eluvix.com', external: true },
 ];
 
 export const FASTEXT_BAR = [
@@ -73,6 +74,17 @@ export function Navbar() {
           className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] tracking-[0.06em] font-mono text-[var(--theme-text-secondary)]"
         >
           {NAV_PAGES.map((item) => {
+            if (item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-[var(--theme-cyan)] transition-colors"
+                >
+                  {item.label}
+                </a>
+              );
+            }
             const active =
               pathname.startsWith(item.href) ||
               (item.href === '/permafrost' && pathname.startsWith('/vault'));
@@ -126,16 +138,27 @@ export function Navbar() {
           className="fixed inset-x-0 top-[54px] z-50 lg:hidden bg-[var(--theme-bg)] border-b border-[var(--theme-gold-border)] px-5 py-5 font-mono"
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {NAV_PAGES.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_PAGES.map((item) =>
+              item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2.5 text-xs uppercase border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] hover:border-[var(--theme-cyan)] hover:text-[var(--theme-cyan)] transition-colors"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
           <div className="mt-4 pt-3 border-t border-[var(--theme-border)] flex flex-wrap gap-5 text-xs text-[var(--theme-text-muted)]">
             <a
