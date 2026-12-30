@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.38.2",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Add byobu terminal multiplexer to cli-workstation plugin (v1.3.0) across Debian, Alpine, and Arch",
+      "Improve Plugin Store error handling for long-running apt installs (auto-refresh status on timeout)"
+    ]
+  },
+  {
     "version": "0.38.1",
     "date": "2026-12-29",
     "tag": "Patch Release",
