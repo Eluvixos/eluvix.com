@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.38.3",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Add zero-privilege Permafrost Glass Console (:8443, axonwall-vault-ui) for EluvixOS Vault Edition with turnkey Day-0 client bootstrap snippets and one-way Day-0 secret sealing",
+      "Add monotonic WORM retention ratchet (axonwall-vault-ratchet + systemd path queue) enforcing upward-only 1–3650d COMPLIANCE retention across S3 Object Lock and embedded PBS",
+      "Add dual-plane Vault subnet isolation firewall (axonwall-vault-firewall) separating Management & Attestation (:22, :8443) from Backup Ingest (:8333 S3, :8007 PBS) with dual-stack bypass protection",
+      "Add Fleet Central Immutable Vault Registry & pinned-TLS SHA-256 attestation polling across /fleet and /compute/backups, plus expanded Permafrost, ZFS/S.M.A.R.T., Node.js 24 LTS, and Tri-BOM documentation"
+    ]
+  },
+  {
     "version": "0.38.2",
     "date": "2026-12-29",
     "tag": "Patch Release",
