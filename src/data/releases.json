@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.38.1",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Wire qemu-guest-agent plugin into @eluvixos/lib and eluvixd embedded manifests so it appears in the Web Console Plugin Store"
+    ]
+  },
+  {
     "version": "0.38.0",
     "date": "2026-12-29",
     "tag": "Feature Release",
