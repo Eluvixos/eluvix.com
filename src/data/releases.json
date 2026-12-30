@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.39.0",
+    "date": "2026-12-30",
+    "tag": "Feature Release",
+    "highlights": [
+      "Eluvix Permafrost GA: zero-privilege :8443 Glass Console, monotonic 1-3650d WORM retention ratchet, dual-plane subnet isolation firewall, and Fleet Central pinned-TLS SHA-256 attestation",
+      "Expanded storage, guest, and operator plugins: qemu-guest-agent (fsfreeze & IP reporting), smartmontools (/system/smart), interactive /system/zfs pool manager, static fclones deduplicator, and byobu in cli-workstation",
+      "Sovereign runtime & supply-chain provenance: Node.js 24.24.0 LTS via apt.eluvix.com, commit-signed Tri-BOM (SBOM, AI-BOM, Crypto-BOM) Cosign OIDC attestation, and first-admin LDAP/GitHub SSH provisioning",
+      "Launched blog.eluvix.com engineering journal and linked from eluvix.com alongside RFC 9116 security.txt, published PGP key, and Permafrost product portal"
+    ]
+  },
+  {
     "version": "0.38.3",
     "date": "2026-12-29",
     "tag": "Patch Release",
