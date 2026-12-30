@@ -69,13 +69,13 @@ export default function EluvixPage() {
             href="https://github.com/Eluvixos/eluvix"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#e2b857] hover:bg-[#f0cc74] px-5 py-2.5 text-sm font-semibold text-[#07070d] transition-colors"
+            className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-gold-on-fill)] transition-colors"
           >
             View on GitHub <ExternalLink className="w-4 h-4" />
           </a>
           <a
             href="https://router.eluvix.com"
-            className="inline-flex items-center gap-2 border border-[#28e5ff]/55 bg-[#0b0d17] px-5 py-2.5 text-sm font-semibold text-[#28e5ff] hover:bg-[#28e5ff]/10 transition-colors"
+            className="inline-flex items-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-cyan)] hover:bg-[var(--theme-card-hover)] transition-colors"
           >
             Pair with router.eluvix.com <ArrowRight className="w-4 h-4" />
           </a>
@@ -102,7 +102,7 @@ export default function EluvixPage() {
             <Terminal className="w-4 h-4 text-emerald-400" />
             <span>Quick Start</span>
           </div>
-          <pre className="text-xs font-mono overflow-x-auto rounded-xl bg-black/40 border border-[var(--theme-border)] p-4 text-emerald-300">
+          <pre className="text-xs font-mono overflow-x-auto rounded-xl bg-[var(--theme-code-bg)] border border-[var(--theme-border)] p-4 text-[var(--theme-text)]">
 {`git clone https://github.com/Eluvixos/eluvix.git
 cd eluvix && pnpm install
 pnpm --filter @eluvixos/eluvix-core build

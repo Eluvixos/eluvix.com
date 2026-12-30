@@ -9,6 +9,7 @@ import {
   Lock,
   Server,
   ShieldAlert,
+  ShieldCheck,
 } from 'lucide-react';
 import { Navbar } from '../../components/Navbar';
 import { RELEASE_TAG } from '@/lib/release';
@@ -49,6 +50,13 @@ const CORE_ROLES = [
     href: '/docs/vigilante-cyber-ops',
     desc: 'CO-RE BPF-LSM Ring-0 exploit defense, SOAR active containment, honeynet deception mesh, PCAP forensics, and opt-in Blackbox Threat-LLM Harvester.',
   },
+  {
+    badge: 'eluvixos-vault',
+    title: 'Eluvix Permafrost Vault',
+    icon: ShieldCheck,
+    href: '/permafrost',
+    desc: 'Dedicated single-purpose immutable backup appliance (:8333 S3 Object Lock COMPLIANCE, :8007 append-only PBS, OpenZFS kernel holds, and :8443 Glass Console).',
+  },
 ];
 
 export default function OsPage() {
@@ -75,8 +83,12 @@ export default function OsPage() {
         </h1>
         <p className="mt-4 text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
           The converged Linux 6.12 LTS security, storage, Kubernetes, and virtualization appliance
-          built to host Eluvix Router and Eluvix Personal AI. Need a minimal, zero-shell edge
-          firewall instead? Deploy{' '}
+          built to host Eluvix Router and Eluvix Personal AI. Need a dedicated ransomware-immutable
+          backup target? Explore{' '}
+          <Link href="/permafrost" className="text-[var(--theme-cyan)] hover:underline">
+            Eluvix Permafrost
+          </Link>
+          . Need a minimal, zero-shell edge firewall? Deploy{' '}
           <a
             href="https://axonwall.com"
             target="_blank"
@@ -94,6 +106,12 @@ export default function OsPage() {
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition"
           >
             Releases ({RELEASE_TAG}) <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/permafrost"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-2.5 text-sm font-semibold hover:border-indigo-500/50 transition"
+          >
+            Permafrost Immutable Vault
           </Link>
           <Link
             href="/docs"
@@ -131,7 +149,8 @@ export default function OsPage() {
                   <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{role.desc}</p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs text-indigo-400 font-medium">
-                  Read guide <ArrowRight className="w-3 h-3" />
+                  {role.href === '/permafrost' ? 'Explore Permafrost' : 'Read guide'}{' '}
+                  <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>
             );

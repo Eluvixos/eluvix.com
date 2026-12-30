@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: 'Libertinus Serif';
@@ -96,15 +97,28 @@
   :root {
     color-scheme: dark;
     --theme-bg: #07070d;
+    --theme-bg-alt: #060811;
+    --theme-bg-footer: #06070d;
     --theme-surface: #0b0d17;
-    --theme-card: #0b0d17;
-    --theme-card-bg: #0b0d17;
+    --theme-card: #080a14;
+    --theme-card-bg: #080a14;
+    --theme-card-hover: #0f1426;
+    --theme-header-bg: rgba(7, 7, 13, 0.94);
     --theme-text: #f2edd9;
+    --theme-text-secondary: #c8c0ac;
     --theme-text-muted: #9e9684;
     --theme-border: #2a2419;
-    --theme-accent: #e2b857;
-    --theme-accent-hover: #28e5ff;
-    --theme-ring: #28e5ff;
+    --theme-gold: #e2b857;
+    --theme-gold-border: rgba(226, 184, 87, 0.28);
+    --theme-gold-fill: #e2b857;
+    --theme-gold-fill-hover: #f0cc74;
+    --theme-gold-on-fill: #07070d;
+    --theme-cyan: #28e5ff;
+    --theme-crimson: #e13b5a;
+    --theme-code-bg: #0d101d;
+    --theme-accent: var(--theme-gold);
+    --theme-accent-hover: var(--theme-cyan);
+    --theme-ring: var(--theme-cyan);
     --theme-selection-bg: rgba(226, 184, 87, 0.28);
     --theme-selection-text: #f8f5ea;
     --theme-reader-bg: #07070d;
@@ -123,13 +137,45 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-teletext: var(--font-mono);
   }
+
+  html[data-site-theme="light"] {
+    color-scheme: light;
+    --theme-bg: #f7f4ec;
+    --theme-bg-alt: #efeae0;
+    --theme-bg-footer: #eae3d5;
+    --theme-surface: #ffffff;
+    --theme-card: #fcfaf5;
+    --theme-card-bg: #fcfaf5;
+    --theme-card-hover: #f2ece0;
+    --theme-header-bg: rgba(247, 244, 236, 0.94);
+    --theme-text: #141821;
+    --theme-text-secondary: #2e3545;
+    --theme-text-muted: #57534a;
+    --theme-border: #d5cbb8;
+    --theme-gold: #8a5a00;
+    --theme-gold-border: rgba(138, 90, 0, 0.28);
+    --theme-gold-fill: #e2b857;
+    --theme-gold-fill-hover: #d4a63e;
+    --theme-gold-on-fill: #141821;
+    --theme-cyan: #005f78;
+    --theme-crimson: #b41c38;
+    --theme-code-bg: #efeae0;
+    --theme-accent: #8a5a00;
+    --theme-accent-hover: #005f78;
+    --theme-ring: #005f78;
+    --theme-selection-bg: rgba(226, 184, 87, 0.38);
+    --theme-selection-text: #141821;
+    --theme-reader-bg: #f7f4ec;
+    --theme-reader-text: #141821;
+    --theme-reader-coord: #005f78;
+  }
 }
 
 html {
   scroll-padding-top: 5rem;
-  background: #07070d;
-  color: #f2edd9;
-  scrollbar-color: #2f3b52 #07070d;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  scrollbar-color: var(--theme-border) var(--theme-bg);
   scrollbar-width: thin;
 }
 
@@ -163,16 +209,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07070d;
+  background: var(--theme-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232c40;
-  border: 1px solid rgba(40, 229, 255, 0.16);
+  background: var(--theme-border);
+  border: 1px solid var(--theme-gold-border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #33425f;
+  background: var(--theme-text-muted);
 }
 
 .font-display {
@@ -191,6 +237,49 @@ body {
     url('/plates/vellum-ground.png');
   background-size: 100% 100%, 420px 420px;
   background-repeat: no-repeat, repeat;
+}
+
+html[data-site-theme="light"] .pcb-ground {
+  background-color: #f1ede2;
+  background-image: radial-gradient(
+    ellipse 75% 65% at 50% 42%,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 237, 226, 0.95) 76%,
+    rgba(232, 225, 210, 0.98) 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.astrolabe-plate {
+  opacity: 0.85;
+  mix-blend-mode: lighten;
+}
+
+.astrolabe-vignette {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(7, 7, 13, 0.86) 0%,
+    rgba(7, 7, 13, 0.62) 22%,
+    rgba(7, 7, 13, 0.04) 48%,
+    rgba(7, 7, 13, 0.35) 100%
+  );
+}
+
+html[data-site-theme="light"] .astrolabe-plate {
+  opacity: 0.18;
+  filter: invert(1) sepia(0.35) saturate(0.75);
+  mix-blend-mode: multiply;
+}
+
+html[data-site-theme="light"] .astrolabe-vignette {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(241, 237, 226, 0.92) 0%,
+    rgba(241, 237, 226, 0.72) 24%,
+    rgba(241, 237, 226, 0.18) 50%,
+    rgba(241, 237, 226, 0.58) 100%
+  );
 }
 
 .astrolabe-spin {
@@ -241,17 +330,17 @@ body {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #f2edd9;
+  color: var(--theme-text);
   margin: 0 0 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(226, 184, 87, 0.45);
+  border-bottom: 1px solid var(--theme-gold-border);
 }
 
 .mdx-content h2 {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: #f2edd9;
+  color: var(--theme-text);
   margin: 2rem 0 0.75rem;
 }
 
@@ -259,7 +348,7 @@ body {
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #e2b857;
+  color: var(--theme-gold);
   margin: 1.5rem 0 0.5rem;
 }
 
@@ -269,13 +358,13 @@ body {
 }
 
 .mdx-content a {
-  color: #28e5ff;
+  color: var(--theme-cyan);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .mdx-content a:hover {
-  color: #e2b857;
+  color: var(--theme-gold);
 }
 
 .mdx-content ul,
@@ -300,15 +389,15 @@ body {
 .mdx-content code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: #0d101d;
-  color: #e2b857;
-  border: 1px solid #2a2419;
+  background: var(--theme-code-bg);
+  color: var(--theme-gold);
+  border: 1px solid var(--theme-border);
   padding: 0.1rem 0.35rem;
 }
 
 .mdx-content pre {
-  background: #0b0d17;
-  border: 1px solid #2a2419;
+  background: var(--theme-code-bg);
+  border: 1px solid var(--theme-border);
   padding: 1rem;
   overflow-x: auto;
 }
@@ -317,7 +406,7 @@ body {
   background: transparent;
   border: 0;
   padding: 0;
-  color: #f2edd9;
+  color: var(--theme-text);
 }
 
 .mdx-content table {
@@ -329,14 +418,14 @@ body {
 
 .mdx-content th,
 .mdx-content td {
-  border: 1px solid #2a2419;
+  border: 1px solid var(--theme-border);
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 
 .mdx-content th {
-  background: #0f1220;
-  color: #e2b857;
+  background: var(--theme-surface);
+  color: var(--theme-gold);
   font-family: var(--font-mono);
   font-weight: 600;
 }

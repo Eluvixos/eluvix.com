@@ -10,27 +10,27 @@ interface CalloutProps {
 export function Callout({ type = 'info', title, children }: CalloutProps) {
   const configs = {
     info: {
-      border: 'border-sky-500/30 bg-sky-950/20 text-sky-200',
+      border: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
       icon: Info,
-      iconColor: 'text-sky-400',
+      iconColor: 'text-sky-600 dark:text-sky-400',
       defaultTitle: 'Note',
     },
     tip: {
-      border: 'border-emerald-500/30 bg-emerald-950/20 text-emerald-200',
+      border: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
       icon: Lightbulb,
-      iconColor: 'text-emerald-400',
+      iconColor: 'text-emerald-600 dark:text-emerald-400',
       defaultTitle: 'ProTip',
     },
     warning: {
-      border: 'border-amber-500/30 bg-amber-950/20 text-amber-200',
+      border: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
       icon: AlertTriangle,
-      iconColor: 'text-amber-400',
+      iconColor: 'text-amber-600 dark:text-amber-400',
       defaultTitle: 'Important',
     },
     caution: {
-      border: 'border-rose-500/30 bg-rose-950/20 text-rose-200',
+      border: 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300',
       icon: AlertOctagon,
-      iconColor: 'text-rose-400',
+      iconColor: 'text-rose-600 dark:text-rose-400',
       defaultTitle: 'Caution',
     },
   };

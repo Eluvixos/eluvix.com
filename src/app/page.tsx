@@ -332,7 +332,10 @@ export default function HomePage() {
                 <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed">
                   Multi-vendor firewall and routing lockdown, Post-Quantum Rosenpass (Classic
                   McEliece + ML-KEM) encrypted links, Linux CO-RE{' '}
-                  <code className="font-mono text-[var(--theme-gold)]">BPF-LSM</code> confinement, and
+                  <code className="font-mono text-[var(--theme-gold)]">BPF-LSM</code> confinement, and{' '}
+                  <Link href="/permafrost" className="text-[var(--theme-cyan)] hover:underline">
+                    Eluvix Permafrost
+                  </Link>{' '}
                   immutable WORM backup isolation across enterprise and open-source estates alike.
                 </p>
               </div>
@@ -364,7 +367,7 @@ export default function HomePage() {
                   Companion Ecosystem
                 </h2>
                 <p className="text-base text-[var(--theme-text-muted)] mt-2">
-                  Independent repositories connected by clean, signed interfaces.
+                  Independent appliances and repositories connected by clean, signed interfaces.
                 </p>
               </div>
               <Link
@@ -375,7 +378,27 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--theme-border)]">
+            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--theme-border)]">
+              <div className="p-8 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col justify-between gap-6">
+                <div>
+                  <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                    Eluvix Permafrost
+                  </h3>
+                  <p className="mt-3 text-sm text-[var(--theme-text-muted)] leading-relaxed">
+                    Single-purpose immutable backup vault (<code className="font-mono text-[var(--theme-cyan)]">:8333</code>{' '}
+                    S3 Object Lock COMPLIANCE, <code className="font-mono text-[var(--theme-gold)]">:8007</code>{' '}
+                    append-only PBS, OpenZFS kernel holds, and a zero-privilege pure-Go{' '}
+                    <code className="font-mono text-[var(--theme-cyan)]">:8443</code> Glass Console) built to drop into existing OPNsense, Proxmox, and TrueNAS racks.
+                  </p>
+                </div>
+                <Link
+                  href="/permafrost"
+                  className="text-xs font-mono uppercase tracking-[0.08em] text-[var(--theme-cyan)] hover:text-[var(--theme-gold)] underline underline-offset-4 self-start"
+                >
+                  Explore Eluvix Permafrost
+                </Link>
+              </div>
+
               <div className="p-8 border-r border-b border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col justify-between gap-6">
                 <div>
                   <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
@@ -445,6 +468,9 @@ export default function HomePage() {
               </a>
               <Link href="/os" className="hover:text-[var(--theme-cyan)] transition-colors">
                 EluvixOS
+              </Link>
+              <Link href="/permafrost" className="hover:text-[var(--theme-cyan)] transition-colors">
+                Permafrost
               </Link>
               <Link href="/security" className="hover:text-[var(--theme-cyan)] transition-colors">
                 Consulting

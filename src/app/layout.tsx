@@ -19,6 +19,18 @@ export const metadata: Metadata = {
     'K3s',
     'KVM hypervisor',
     'Vigilante SOC',
+    'AIeBPF',
+    'security consulting',
+    'penetration testing',
+    'network hardening',
+    'enterprise network hardening',
+    'air-gapped threat hunting',
+    'zero-trust architecture',
+    'post-quantum VPN',
+    'Proxmox security',
+    'TrueNAS',
+    'OPNsense',
+    'pfSense',
     'MCP security AI',
     'Axonwall',
     'Billama',
@@ -141,16 +153,25 @@ export default function RootLayout({
                   if (theme[13]) { root.classList.add('dark'); root.classList.remove('light'); }
                   else { root.classList.add('light'); root.classList.remove('dark'); }
                   root.setAttribute('data-theme', resolvedId);
+                  root.removeAttribute('data-site-theme');
+                } else {
+                  var st = null;
+                  try { st = localStorage.getItem('eluvix_site_theme'); } catch (e) {}
+                  var mode = st === 'light' ? 'light' : 'dark';
+                  var rootEl = document.documentElement;
+                  rootEl.setAttribute('data-site-theme', mode);
+                  if (mode === 'light') { rootEl.classList.add('light'); rootEl.classList.remove('dark'); }
+                  else { rootEl.classList.add('dark'); rootEl.classList.remove('light'); }
                 }
               } catch (e) {}
             `,
           }}
         />
       </head>
-      <body className="antialiased bg-[#07070d] text-[#f2edd9]">
+      <body className="antialiased bg-[var(--theme-bg)] text-[var(--theme-text)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-[#e2b857] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07070d]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-[var(--theme-gold-fill)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--theme-gold-on-fill)]"
         >
           Skip to content
         </a>
