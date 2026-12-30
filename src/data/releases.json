@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.40.0",
+    "date": "2026-12-30",
+    "tag": "Feature Release",
+    "highlights": [
+      "Embedded a 100% pure-Go (`CGO_ENABLED=0`) QEMU Guest Agent directly inside Edge UKI PID 1 (`org.qemu.guest_agent.0` over virtio-serial, zero `glibc`, zero `udev`, zero `/bin/sh`).",
+      "Implements `guest-sync-delimited` (`0xFF` framing), `guest-sync`, `guest-ping`, `guest-info`, `guest-get-host-name`, `guest-get-osinfo`, `guest-network-get-interfaces`, `guest-get-time`, `guest-get-timezone`, `guest-get-users`, `guest-get-fsinfo`, `guest-fsfreeze-{status,freeze,thaw}` (60s auto-thaw watchdog), and `guest-shutdown`.",
+      "Hardens the Zero-Shell boundary by disabling `guest-exec*`, `guest-file-*`, and `guest-set-user-password` (`CommandDisabled`).",
+      "Exposes `qga.active`, `qga.device`, and `qga.requestsHandled` on `/api/v1/status` and reports `qemu-guest-agent` capability in Hub telemetry.",
+      "Updated `qemu-guest-agent` plugin (`v1.1.0`) with `edgeUki` kernel metadata (`CONFIG_VIRTIO=y`, `CONFIG_VIRTIO_PCI=y`, `CONFIG_VIRTIO_CONSOLE=y`).",
+      "`build-iso.yml` (`sign-and-release` & `release-rolling`) now extracts `axonwall-edge-sku-vm-virtio.efi`, re-signs its PE Authenticode header with the EluvixOS Secure Boot key, and publishes `axonwall-edge-sku-vm-virtio.efi.sig` and `.efi.sha256.sig` for seamless `POST /api/v1/fleet/kexec` rollouts.",
+      "`axonwall` `v0.31.0` embeds both Axonwall and EluvixOS Secure Boot certs in `CONFIG_SYSTEM_TRUSTED_KEYS` and checks `release-signing.d/*.pub` alongside the primary release key.",
+      "Fixed `sanitizeEtcNetworkInterfaces()` in `eluvixd` to use `allowStaticBootDefaultRoute()`, ensuring single-NIC static `role: lan` appliances (`k3s-storage`, `vault`) emit their `gateway` line in `/etc/network/interfaces`.",
+      "Documented `permafrost.eluvix.com` dual-mode on-prem + hosted BaaS portal with FreeIPA identity and Billama metering, plus rootless BuildKit + ArgoCD GitOps across `kaus`."
+    ]
+  },
+  {
     "version": "0.39.0",
     "date": "2026-12-30",
     "tag": "Feature Release",
