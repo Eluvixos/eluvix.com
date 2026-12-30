@@ -1,5 +1,65 @@
 [
   {
+    "version": "0.38.2",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Add byobu terminal multiplexer to cli-workstation plugin (v1.3.0) across Debian, Alpine, and Arch",
+      "Improve Plugin Store error handling for long-running apt installs (auto-refresh status on timeout)"
+    ]
+  },
+  {
+    "version": "0.38.1",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Wire qemu-guest-agent plugin into @eluvixos/lib and eluvixd embedded manifests so it appears in the Web Console Plugin Store"
+    ]
+  },
+  {
+    "version": "0.38.0",
+    "date": "2026-12-29",
+    "tag": "Feature Release",
+    "highlights": [
+      "Add qemu-guest-agent plugin to Eluvixos/plugins for Proxmox VE, KVM/QEMU, and libvirt VMs (qemu-ga, fsfreeze, IP/host reporting)",
+      "Add eluvix.com Security Consulting (/security) page for Vigilante + AIeBPF and site-wide Dark/Light theme toggle",
+      "Update ZFS pool management console (/system/zfs) and eluvixd ZFS engine handlers"
+    ]
+  },
+  {
+    "version": "0.37.2",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Add opt-in fclones v0.35.0 duplicate file finder and deduplicator plugin (SHA-256-verified static linux-musl-x86_64 archive)",
+      "Add smartmontools plugin with /system/smart NVMe/SATA/SAS health monitor, smartd supervisor, and self-test runner",
+      "Add interactive /system/zfs pool manager console and storage navigation links",
+      "Add first-admin installer provisioning with GitHub SSH key import and embedded/external LDAP backend support"
+    ]
+  },
+  {
+    "version": "0.37.1",
+    "date": "2026-12-29",
+    "tag": "Patch Release",
+    "highlights": [
+      "Prevent HA BACKUP and fenced nodes from overwriting OpenLDAP service accounts during startup and plugin reconciliation (#52)",
+      "Seed HA authority from ha_config.json before startup bind checks and move HA engine initialization ahead of NetBox, LibreNMS, and Vigilante reconciliation",
+      "Unify DeckNexus LDAP bind secret handling to adopt /etc/eluvixos/decknexus/ldap-bind.secret as the single source of truth",
+      "Add mTLS-only, checksum- and signature-verified /api/v1/sync/service-secrets HA sync for LDAP plugin credentials, bindings, and NetBox/LibreNMS secrets.json"
+    ]
+  },
+  {
+    "version": "0.37.0",
+    "date": "2026-12-29",
+    "tag": "Feature Release",
+    "highlights": [
+      "fix(import/pfsense): address #49 review findings (#51)",
+      "Create pr-tests.yml",
+      "test(eluvixd): harden short-sleep timing candidates with bounded polling",
+      "feat(import): compile full pfSense L2/L3 HA and Section 10 DesiredState [D14b]"
+    ]
+  },
+  {
     "version": "0.34.2",
     "date": "2026-12-26",
     "tag": "Patch Release",
