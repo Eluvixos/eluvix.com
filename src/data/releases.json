@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.40.2",
+    "date": "2026-12-31",
+    "tag": "Patch Release",
+    "highlights": [
+      "feat(packaging,nas): install zfs-zed alongside zfsutils-linux and add zfs-zed.service to core-nas",
+      "fix(ci): align pnpm version in repospec-verify.yml to 12.31.0"
+    ]
+  },
+  {
     "version": "0.40.1",
     "date": "2026-12-31",
     "tag": "Patch Release",
