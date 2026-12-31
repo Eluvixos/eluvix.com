@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.40.4",
+    "date": "2026-12-31",
+    "tag": "Patch Release",
+    "highlights": [
+      "feat(plugins): add gdu to cli-diagnostics-nastymap extended admin tools",
+      "fix(ldap): auto-add ldapPublicKey objectClass on sshPublicKey object class violation (65)"
+    ]
+  },
+  {
     "version": "0.40.3",
     "date": "2026-12-31",
     "tag": "Patch Release",
