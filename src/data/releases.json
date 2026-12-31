@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.40.1",
+    "date": "2026-12-31",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(tests,deps): regenerate qemu-guest-agent Go manifest, upgrade pnpm to 12.31.0, clear 18 audit advisories, and update docs",
+      "updates",
+      "feat(provider-agent): probe local LastKV :8008 worker and advertise lastkv-1l/ctx-256k"
+    ]
+  },
+  {
     "version": "0.40.0",
     "date": "2026-12-30",
     "tag": "Feature Release",
