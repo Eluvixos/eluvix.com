@@ -21,6 +21,7 @@ import {
 import { Navbar } from './Navbar';
 import { Logo } from './Logo';
 import { RELEASE_TAG } from '@/lib/release';
+import { PermafrostTcoCalculator } from './PermafrostTcoCalculator';
 
 const PROOF_STRIP = [
   {
@@ -707,6 +708,8 @@ export function PermafrostProductView({
                 </div>
               ))}
             </div>
+
+            <PermafrostTcoCalculator />
 
             <div className="space-y-3">
               <div className="font-mono text-xs uppercase tracking-wider text-[var(--theme-cyan)]">
