@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.40.3",
+    "date": "2026-12-31",
+    "tag": "Patch Release",
+    "highlights": [
+      "feat(plugins): add opt-in zfs-tools extension (sanoid/syncoid/findoid, mbuffer, pv, lzop, zstd)",
+      "feat(plugins): add ncdu to cli-diagnostics-nastymap extended admin tools"
+    ]
+  },
+  {
     "version": "0.40.2",
     "date": "2026-12-31",
     "tag": "Patch Release",
