@@ -208,6 +208,78 @@ const FOOTHOLD_MATRIX = [
   },
 ];
 
+const BAAS_SKUS = [
+  {
+    badge: 'OFFSITE AIR-GAP · ZERO EGRESS',
+    title: 'Permafrost Cloud Vault BaaS',
+    price: '$9.00',
+    unit: '/ TB / month',
+    summary:
+      'Air-gapped Tier-3 colocation OpenZFS + SeaweedFS pods accepting both native Proxmox Backup Server (:8007 append-only Datastore.Backup) and S3 COMPLIANCE (:8333) replication streams.',
+    bullets: [
+      '$0.00 egress fees and $0.00 S3/PBS API request charges',
+      '36%–62% below Veeam Data Cloud Vault ($14–$24/TB/mo) with $0 per-VM license tax',
+      'Post-quantum WireGuard/TLS transport + kernel zfs hold -r eluvixos_worm',
+    ],
+  },
+  {
+    badge: 'CYBER-INSURANCE & AUDIT DRILLS',
+    title: 'Permafrost BaaS Assurance',
+    price: '$2,400',
+    unit: '/ site / year',
+    summary:
+      'Managed disaster-recovery compliance subscription for on-prem or hybrid Permafrost deployments requiring verifiable restore evidence for underwriters and state/federal auditors.',
+    bullets: [
+      'Daily 4-probe SigV4 & PBS cryptographic immutability receipts',
+      ':8443 monotonic retention-ratchet tamper monitoring via Fleet Central',
+      'Quarterly automated clean-room VM boot certificate (NIST 800-53 CP-9 / 1 TAC Ch. 202 / SOC 2)',
+    ],
+  },
+  {
+    badge: '20-MIN LAN FOOTHOLD · OR $0 BYO .DEB',
+    title: 'Turnkey 1U / 2U WORM Vaults',
+    price: '$1,499 / $3,499',
+    unit: '1U Edge / 2U 25GbE DC',
+    summary:
+      'Drop-in local LAN-speed recovery appliances for brownfield OPNsense + Proxmox VE + TrueNAS racks (or self-host eluvixos-vault.deb on your own spare bare-metal server for $0).',
+    bullets: [
+      'Instant multi-gigabit local VM/ZFS restores without waiting on WAN downloads',
+      'Zero production rip-and-replace; sits outside inline hypervisor/firewall paths',
+      '75%–90% lower CapEx than Veeam-only Object First (Ootbi) hardware quotes',
+    ],
+  },
+];
+
+const TCO_BENCHMARK_50TB = [
+  {
+    stack: 'Eluvix Permafrost Hybrid BaaS (1x 2U + 50 TB Cloud + Assurance)',
+    hw3Yr: '$3,499',
+    sw3Yr: '$7,200',
+    cloud3Yr: '$16,200 ($0 egress)',
+    total3Yr: '$26,899',
+    note: 'Native Proxmox :8007 + TrueNAS/Veeam :8333 + quarterly boot certs',
+    highlight: true,
+  },
+  {
+    stack: 'Veeam Data Cloud Vault Foundation + 60-VM Pack + Entry Ootbi',
+    hw3Yr: '$15,000+',
+    sw3Yr: '$27,900 ($1,550 x 6/yr)',
+    cloud3Yr: '$25,200 ($14/TB/mo)',
+    total3Yr: '$68,100+',
+    note: 'Veeam-only S3 target; no native Proxmox :8007 chunk ingestion',
+    highlight: false,
+  },
+  {
+    stack: 'Rubrik Security Cloud Foundation ($130/TB/mo) + Rubrik Cloud Vault ($20/TB)',
+    hw3Yr: 'Bundled / Extra',
+    sw3Yr: '$234,000',
+    cloud3Yr: '$36,000',
+    total3Yr: '$270,000+',
+    note: '3-year enterprise commitment floor; Fortune 500 VMware pricing',
+    highlight: false,
+  },
+];
+
 export function PermafrostProductView({
   canonicalRoute = '/permafrost',
 }: {
@@ -569,6 +641,106 @@ export function PermafrostProductView({
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3.5: Transparent 3-2-1-1-0 Permafrost BaaS Pricing & 3-Year TCO */}
+        <section className="bg-[var(--theme-surface)] border-b border-[var(--theme-gold-border)]">
+          <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-20 space-y-12">
+            <div className="max-w-3xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-gold)]">
+                Complete 3-2-1-1-0 Backup-as-a-Solution Economics
+              </div>
+              <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight mt-2">
+                Transparent BaaS Pricing. Zero Per-VM Tax. Zero Egress Fees.
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--theme-text-muted)] mt-3 leading-relaxed">
+                Self-host <code className="font-mono text-[var(--theme-cyan)]">eluvixos-vault.deb</code>{' '}
+                100% free forever, or deploy a complete hybrid local-plus-offsite ransomware recovery
+                pod metered purely on active WORM terabytes via{' '}
+                <a
+                  href="https://portal.billama.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--theme-gold)] underline underline-offset-4"
+                >
+                  Billama
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {BAAS_SKUS.map((sku) => (
+                <div
+                  key={sku.title}
+                  className="p-7 border border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col justify-between gap-6"
+                >
+                  <div className="space-y-4">
+                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
+                      {sku.badge}
+                    </span>
+                    <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                      {sku.title}
+                    </h3>
+                    <div className="flex items-baseline gap-2 pt-1">
+                      <span className="font-display font-extrabold text-3xl text-[var(--theme-gold)]">
+                        {sku.price}
+                      </span>
+                      <span className="font-mono text-xs text-[var(--theme-text-muted)]">
+                        {sku.unit}
+                      </span>
+                    </div>
+                    <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+                      {sku.summary}
+                    </p>
+                  </div>
+                  <ul className="space-y-2.5 pt-4 border-t border-[var(--theme-border)] text-xs text-[var(--theme-text)]">
+                    {sku.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-mono text-xs uppercase tracking-wider text-[var(--theme-cyan)]">
+                3-Year Reference TCO Benchmark (50 TB Protected · 60 VMs · 1 Primary Rack + Offsite Air-Gap)
+              </div>
+              <div className="overflow-x-auto border border-[var(--theme-border)]">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[var(--theme-bg)] border-b border-[var(--theme-border)] font-mono text-xs uppercase tracking-wider">
+                      <th className="p-4 text-[var(--theme-text-secondary)]">Solution Stack</th>
+                      <th className="p-4 text-right text-[var(--theme-text-secondary)]">Local WORM HW</th>
+                      <th className="p-4 text-right text-[var(--theme-text-secondary)]">3-Yr Software / DR</th>
+                      <th className="p-4 text-right text-[var(--theme-text-secondary)]">3-Yr Cloud Vault</th>
+                      <th className="p-4 text-right text-[var(--theme-cyan)]">3-Yr All-In TCO</th>
+                      <th className="p-4 text-[var(--theme-text-secondary)]">Protocol Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--theme-border)] text-sm">
+                    {TCO_BENCHMARK_50TB.map((r) => (
+                      <tr
+                        key={r.stack}
+                        className={r.highlight ? 'bg-[var(--theme-bg)] font-medium' : 'bg-[var(--theme-card)]'}
+                      >
+                        <td className="p-4 text-[var(--theme-text)] font-semibold">{r.stack}</td>
+                        <td className="p-4 text-right font-mono text-xs text-[var(--theme-text-secondary)]">{r.hw3Yr}</td>
+                        <td className="p-4 text-right font-mono text-xs text-[var(--theme-text-secondary)]">{r.sw3Yr}</td>
+                        <td className="p-4 text-right font-mono text-xs text-[var(--theme-text-secondary)]">{r.cloud3Yr}</td>
+                        <td className="p-4 text-right font-mono font-bold text-[var(--theme-gold)]">{r.total3Yr}</td>
+                        <td className="p-4 text-xs text-[var(--theme-text-muted)]">{r.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
