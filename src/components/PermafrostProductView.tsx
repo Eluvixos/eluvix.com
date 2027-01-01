@@ -26,7 +26,7 @@ import { PermafrostTcoCalculator } from './PermafrostTcoCalculator';
 const PROOF_STRIP = [
   {
     value: 'TRIPLE-LOCK WORM',
-    label: 'S3 Object Lock COMPLIANCE + append-only PBS :8007 token + daily kernel zfs hold',
+    label: 'S3 Object Lock COMPLIANCE (no s3:DeleteObject on writer) + append-only PBS :8007 + daily kernel zfs hold',
     accent: 'text-[var(--theme-cyan)]',
   },
   {
