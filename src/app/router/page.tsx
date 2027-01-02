@@ -12,6 +12,22 @@ import {
   Terminal,
 } from 'lucide-react';
 import { Navbar } from '../../components/Navbar';
+import {
+  CommercialActionButton,
+  type CommercialSku,
+} from '../../components/CommercialActionModal';
+
+const PRIVATE_AI_WORKSPACE_SKU: CommercialSku = {
+  sku: 'ELVX-AI-WS-25',
+  name: 'Eluvix Sovereign Private AI Workspace',
+  priceLabel: '$799',
+  unitPriceCents: 79900,
+  billingLabel: '/ month',
+  description: '25 seats, private :3588 LAN/WireGuard gateway, PrivacyGuard DLP & ceiling firewall.',
+  includedNote: '25 seats · private :3588 LAN/WG gateway',
+  category: 'ai_workspace',
+  depositAllowed: false,
+};
 
 const FEATURES = [
   {
@@ -64,12 +80,20 @@ export default function RouterPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="https://router.eluvix.com"
-            className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-gold-on-fill)] transition-colors"
+          <CommercialActionButton
+            sku={PRIVATE_AI_WORKSPACE_SKU}
+            initialMode="checkout"
+            className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-gold-on-fill)] transition-colors cursor-pointer"
           >
-            Open router.eluvix.com <ArrowRight className="w-4 h-4" />
-          </a>
+            Start Private AI Workspace ($799/mo) <ArrowRight className="w-4 h-4" />
+          </CommercialActionButton>
+          <CommercialActionButton
+            sku={PRIVATE_AI_WORKSPACE_SKU}
+            initialMode="quote"
+            className="inline-flex items-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-gold)] hover:border-[var(--theme-gold)] transition-colors cursor-pointer"
+          >
+            Instant Formal Quote / Net-30 PO
+          </CommercialActionButton>
           <a
             href="https://github.com/Eluvixos/router"
             target="_blank"
@@ -85,6 +109,74 @@ export default function RouterPage() {
             Read Router Docs <ArrowRight className="w-4 h-4 text-[var(--theme-gold)]" />
           </Link>
         </div>
+
+        {/* Commercial Tier: Sovereign Private AI Workspace */}
+        <section className="mt-12 border border-[var(--theme-gold-border)] bg-[var(--theme-card)] p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--theme-gold)]" />
+              <span>Commercial Managed Tier &middot; Zero Data Egress</span>
+            </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--theme-text)]">
+              Eluvix Sovereign Private AI Workspace
+            </h2>
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <span className="font-display font-extrabold text-4xl text-[var(--theme-gold)]">
+                $799
+              </span>
+              <span className="font-mono text-sm text-[var(--theme-text-muted)]">
+                / month &middot; 25 seats included &middot; private :3588 LAN/WG gateway
+              </span>
+            </div>
+            <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+              Give your engineering, legal, or ops teams a unified private AI workspace backed by
+              your own LAN or WireGuard-connected <code className="font-mono text-[var(--theme-cyan)]">:3588</code>{' '}
+              gateway, PrivacyGuard DLP tokenization, and fail-closed{' '}
+              <code className="font-mono text-[var(--theme-gold)]">x-eluvix-model-ceiling: local-only</code>{' '}
+              enforcement.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-[var(--theme-text)]">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                25 team seats with RBAC &amp; SSO ready
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                Private :3588 LAN / WireGuard gateway
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                Reversible PII/secret DLP tokenization
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                Card, US Bank ACH, or Net-30 PO
+              </li>
+            </ul>
+          </div>
+          <div className="flex flex-col gap-3 shrink-0 min-w-[240px]">
+            <CommercialActionButton
+              sku={PRIVATE_AI_WORKSPACE_SKU}
+              initialMode="checkout"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-sm px-6 py-3 transition-colors cursor-pointer"
+            >
+              Pay / Subscribe Online <ArrowRight className="w-4 h-4" />
+            </CommercialActionButton>
+            <CommercialActionButton
+              sku={PRIVATE_AI_WORKSPACE_SKU}
+              initialMode="quote"
+              className="w-full inline-flex items-center justify-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.06em] px-5 py-2.5 transition-colors cursor-pointer"
+            >
+              Get Instant Formal Quote
+            </CommercialActionButton>
+            <a
+              href="https://router.eluvix.com"
+              className="text-center font-mono text-[11px] text-[var(--theme-text-muted)] hover:text-[var(--theme-cyan)] underline underline-offset-4"
+            >
+              Open router.eluvix.com &rarr;
+            </a>
+          </div>
+        </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-14">
           {FEATURES.map((f) => {

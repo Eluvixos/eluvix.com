@@ -6,12 +6,12 @@ import {
   Calculator,
   Check,
   Copy,
-  ExternalLink,
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
+import type { CommercialMode, CommercialSku } from './CommercialActionModal';
 
-type ApplianceSkuId = '2u' | '1u' | 'byo';
+type ApplianceSkuId = 'edge_mini' | '1u_32' | '2u_96' | '2u_192' | 'byo';
 type VeeamTierId = 'foundation' | 'advanced';
 type DiyCloudId = 'b2_overdrive' | 'aws_s3_ia';
 
@@ -35,7 +35,7 @@ const PRESETS: PresetConfig[] = [
     vms: 25,
     sites: 1,
     drillsPerYr: 1,
-    appliance: '1u',
+    appliance: 'edge_mini',
     includeAssurance: true,
     includeCloudVault: true,
   },
@@ -46,7 +46,7 @@ const PRESETS: PresetConfig[] = [
     vms: 60,
     sites: 1,
     drillsPerYr: 1,
-    appliance: '2u',
+    appliance: '2u_96',
     includeAssurance: true,
     includeCloudVault: true,
   },
@@ -57,7 +57,7 @@ const PRESETS: PresetConfig[] = [
     vms: 60,
     sites: 2,
     drillsPerYr: 2,
-    appliance: '2u',
+    appliance: '2u_96',
     includeAssurance: true,
     includeCloudVault: true,
   },
@@ -68,7 +68,7 @@ const PRESETS: PresetConfig[] = [
     vms: 150,
     sites: 3,
     drillsPerYr: 2,
-    appliance: '2u',
+    appliance: '2u_192',
     includeAssurance: true,
     includeCloudVault: true,
   },
@@ -79,15 +79,28 @@ const PRESETS: PresetConfig[] = [
     vms: 350,
     sites: 6,
     drillsPerYr: 2,
-    appliance: '2u',
+    appliance: '2u_192',
     includeAssurance: true,
     includeCloudVault: true,
   },
 ];
 
-const APPLIANCE_PRICES: Record<ApplianceSkuId, { label: string; unitPrice: number }> = {
-  '2u': { label: 'Permafrost 2U 25GbE DC ($3,499 / site)', unitPrice: 3499 },
-  '1u': { label: 'Permafrost 1U Edge ($1,499 / site)', unitPrice: 1499 },
+const APPLIANCE_PRICES: Record<
+  ApplianceSkuId,
+  { label: string; unitPrice: number; includesYear1Assurance?: boolean }
+> = {
+  edge_mini: { label: 'Edge Mini ($1,499 / site)', unitPrice: 1499 },
+  '1u_32': { label: '1U-32TB ($4,999 / site)', unitPrice: 4999 },
+  '2u_96': {
+    label: '2U-96TB ($8,999 / site · incl. Y1 Assurance)',
+    unitPrice: 8999,
+    includesYear1Assurance: true,
+  },
+  '2u_192': {
+    label: '2U-192TB ($14,999 / site · incl. Y1 Assurance)',
+    unitPrice: 14999,
+    includesYear1Assurance: true,
+  },
   byo: { label: 'BYO Server · Free eluvixos-vault.deb ($0)', unitPrice: 0 },
 };
 
@@ -101,13 +114,17 @@ function estimateOotbiPerSitePrice(tbPerSite: number): number {
   return Math.ceil(tbPerSite / 192) * 42000;
 }
 
-export function PermafrostTcoCalculator() {
+export function PermafrostTcoCalculator({
+  onRequestQuote,
+}: {
+  onRequestQuote?: (sku: CommercialSku, mode?: CommercialMode) => void;
+}) {
   const [activePreset, setActivePreset] = useState<string>('ref_50_1s');
   const [tb, setTb] = useState<number>(50);
   const [vms, setVms] = useState<number>(60);
   const [sites, setSites] = useState<number>(1);
   const [drillsPerYr, setDrillsPerYr] = useState<number>(1);
-  const [appliance, setAppliance] = useState<ApplianceSkuId>('2u');
+  const [appliance, setAppliance] = useState<ApplianceSkuId>('2u_96');
   const [includeAssurance, setIncludeAssurance] = useState<boolean>(true);
   const [includeCloudVault, setIncludeCloudVault] = useState<boolean>(true);
   const [veeamTier, setVeeamTier] = useState<VeeamTierId>('foundation');
@@ -131,9 +148,12 @@ export function PermafrostTcoCalculator() {
     const tbPerSite = tb / Math.max(1, sites);
 
     // 1. Eluvix Permafrost Hybrid BaaS (100% public retail pricing)
-    const eluvixHw = sites * APPLIANCE_PRICES[appliance].unitPrice;
-    const eluvixSw = includeAssurance ? sites * 2400 * years : 0;
-    const eluvixCloud = includeCloudVault ? tb * 9.0 * months : 0; // $0 egress, $0 API
+    const applianceMeta = APPLIANCE_PRICES[appliance];
+    const eluvixHw = sites * applianceMeta.unitPrice;
+    const billedAssuranceYears = applianceMeta.includesYear1Assurance ? years - 1 : years;
+    const eluvixSw = includeAssurance ? sites * 2400 * billedAssuranceYears : 0;
+    const cloudRate = tb >= 20 ? 6.0 : 8.0; // Founding cohort $8/TB/mo; MSP wholesale $6/TB/mo (20+ TB)
+    const eluvixCloud = includeCloudVault ? tb * cloudRate * months : 0; // $0 egress, $0 API
     const eluvixTotal = eluvixHw + eluvixSw + eluvixCloud;
 
     // 2. Veeam Data Cloud Vault + Veeam 10-Workload Packs + Object First (Ootbi)
@@ -493,8 +513,10 @@ export function PermafrostTcoCalculator() {
               }}
               className="w-full px-3 py-2 text-xs font-mono bg-[var(--theme-surface)] border border-[var(--theme-border)] text-[var(--theme-text)]"
             >
-              <option value="2u">Permafrost 2U 25GbE DC Vault ($3,499 / site)</option>
-              <option value="1u">Permafrost 1U Edge Vault ($1,499 / site)</option>
+              <option value="edge_mini">Edge Mini ($1,499 / site)</option>
+              <option value="1u_32">1U-32TB Populated ($4,999 / site)</option>
+              <option value="2u_96">2U-96TB Populated ($8,999 / site · incl. Y1 Assurance)</option>
+              <option value="2u_192">2U-192TB Populated ($14,999 / site · incl. Y1 Assurance)</option>
               <option value="byo">BYO Hardware · Free eluvixos-vault.deb ($0)</option>
             </select>
           </div>
@@ -548,7 +570,7 @@ export function PermafrostTcoCalculator() {
                 }}
                 className="accent-cyan-400"
               />
-              <span>Offsite Cloud Vault ($9/TB/mo)</span>
+              <span>Offsite Cloud Vault ({tb >= 20 ? '$6' : '$8'}/TB/mo)</span>
             </label>
 
             <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--theme-text-secondary)]">
@@ -675,24 +697,59 @@ export function PermafrostTcoCalculator() {
             </button>
 
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="https://portal.billama.net"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-xs px-5 py-2.5 transition-colors"
+              <button
+                type="button"
+                onClick={() =>
+                  onRequestQuote?.(
+                    {
+                      sku: tb >= 20 ? 'ELVX-BAAS-MSP' : 'ELVX-BAAS-STD',
+                      name:
+                        tb >= 20
+                          ? `Permafrost Cloud BaaS — MSP Wholesale (${tb} TB)`
+                          : `Permafrost Cloud BaaS — Standard (${tb} TB)`,
+                      priceLabel: tb >= 20 ? '$6' : '$8',
+                      unitPriceCents: tb >= 20 ? 600 : 800,
+                      billingLabel: '/ TB / month',
+                      prelaunchReserve: true,
+                      lockedRateLabel: '$8/TB/mo locked rate ($6/TB at 20 TB+)',
+                      quantityLabel: 'Capacity (TB)',
+                      defaultQuantity: tb,
+                      minQuantity: tb >= 20 ? 20 : 5,
+                      category: 'baas',
+                    },
+                    'reserve'
+                  )
+                }
+                className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-xs px-5 py-2.5 transition-colors cursor-pointer"
               >
-                <span>Provision Cloud Vault ($9/TB)</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={`mailto:security@eluvix.com?subject=${encodeURIComponent(
-                  `Permafrost BaaS Sizing (${tb} TB / ${sites} ${sites === 1 ? 'Site' : 'Sites'})`
-                )}`}
-                className="inline-flex items-center gap-1.5 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] px-4 py-2.5 font-mono text-xs text-[var(--theme-gold)] transition-colors"
+                <span>Reserve Founding Cohort ($0 today)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onRequestQuote?.(
+                    {
+                      sku: `ELVX-CUSTOM-${tb}TB-${sites}S`,
+                      name: `Custom Permafrost Pod (${tb} TB · ${sites} ${
+                        sites === 1 ? 'Site' : 'Sites'
+                      })`,
+                      priceLabel: fmtUsd(model.eluvixTotal),
+                      unitPriceCents: Math.round(model.eluvixTotal * 100),
+                      billingLabel: '3-year all-in estimate',
+                      includedNote: APPLIANCE_PRICES[appliance].label,
+                      depositAllowed: true,
+                      depositCents: 50000,
+                      category: 'hardware',
+                    },
+                    'quote'
+                  )
+                }
+                className="inline-flex items-center gap-1.5 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] px-4 py-2.5 font-mono text-xs text-[var(--theme-gold)] transition-colors cursor-pointer"
               >
                 <span>Request Custom DC / MSP Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
           </div>
 

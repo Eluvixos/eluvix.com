@@ -429,3 +429,28 @@ html[data-site-theme="light"] .astrolabe-vignette {
   font-family: var(--font-mono);
   font-weight: 600;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .eluvix-printable-quote,
+  .eluvix-printable-quote * {
+    visibility: visible;
+  }
+  .eluvix-printable-quote {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .eluvix-printable-quote .no-print {
+    display: none !important;
+  }
+}

@@ -22,6 +22,11 @@ import { Navbar } from './Navbar';
 import { Logo } from './Logo';
 import { RELEASE_TAG } from '@/lib/release';
 import { PermafrostTcoCalculator } from './PermafrostTcoCalculator';
+import {
+  CommercialActionModal,
+  type CommercialMode,
+  type CommercialSku,
+} from './CommercialActionModal';
 
 const PROOF_STRIP = [
   {
@@ -209,56 +214,212 @@ const FOOTHOLD_MATRIX = [
   },
 ];
 
-const BAAS_SKUS = [
+const CLOUD_BAAS_TIERS: Array<{
+  badge: string;
+  title: string;
+  price: string;
+  unit: string;
+  summary: string;
+  bullets: string[];
+  liveNow?: boolean;
+  ctaLabel: string;
+  sku: CommercialSku;
+}> = [
   {
-    badge: 'OFFSITE AIR-GAP · ZERO EGRESS',
-    title: 'Permafrost Cloud Vault BaaS',
-    price: '$9.00',
-    unit: '/ TB / month',
+    badge: 'FOUNDING COHORT · PRELAUNCH RESERVE',
+    title: 'Starter',
+    price: '$9',
+    unit: '/ month · 250 GiB',
     summary:
-      'Air-gapped Tier-3 colocation OpenZFS + SeaweedFS pods accepting both native Proxmox Backup Server (:8007 append-only Datastore.Backup) and S3 COMPLIANCE (:8333) replication streams.',
+      'Entry immutable off-site WORM target for homelabs, branch firewalls, and small Proxmox VE or Kopia nodes.',
     bullets: [
-      '$0.00 egress fees and $0.00 S3/PBS API request charges',
-      '36%–62% below Veeam Data Cloud Vault ($14–$24/TB/mo) with $0 per-VM license tax',
-      'Post-quantum WireGuard/TLS transport + kernel zfs hold -r eluvixos_worm',
+      '250 GiB active WORM storage ($0 egress, $0 API tax)',
+      'Native PBS :8007 + S3 Object Lock :8333',
+      'Founding Cohort: $0 today while new drives arrive',
     ],
+    ctaLabel: 'Reserve Founding Spot ($0)',
+    sku: {
+      sku: 'ELVX-BAAS-STARTER',
+      name: 'Permafrost Cloud BaaS — Starter (250 GiB)',
+      priceLabel: '$9',
+      unitPriceCents: 900,
+      billingLabel: '/ month (250 GiB)',
+      prelaunchReserve: true,
+      lockedRateLabel: '$8/TB/mo locked rate on expansion',
+      category: 'baas',
+    },
   },
   {
-    badge: 'CYBER-INSURANCE & AUDIT DRILLS',
-    title: 'Permafrost BaaS Assurance',
+    badge: 'FOUNDING COHORT · PRELAUNCH RESERVE',
+    title: 'Standard',
+    price: '$9',
+    unit: '/ TB / mo (5 TB min) · $8/TB annual',
+    summary:
+      'Air-gapped Tier-3 colocation OpenZFS + SeaweedFS pods for enterprise Proxmox, TrueNAS, and Veeam v12+ replication.',
+    bullets: [
+      'Lock $8/TB/mo Founding Cohort rate ($0 due today)',
+      '36%–62% below Veeam Data Cloud Vault ($14–$24/TB/mo)',
+      'Post-quantum WireGuard/TLS + zfs hold -r eluvixos_worm',
+    ],
+    ctaLabel: 'Reserve at $8/TB/mo ($0 today)',
+    sku: {
+      sku: 'ELVX-BAAS-STD',
+      name: 'Permafrost Cloud BaaS — Standard',
+      priceLabel: '$8',
+      unitPriceCents: 800,
+      billingLabel: '/ TB / month (Founding Cohort · 5 TB min)',
+      prelaunchReserve: true,
+      lockedRateLabel: '$8/TB/mo locked rate',
+      quantityLabel: 'Estimated Capacity (TB, 5 TB min)',
+      defaultQuantity: 10,
+      minQuantity: 5,
+      maxQuantity: 500,
+      category: 'baas',
+    },
+  },
+  {
+    badge: 'FOUNDING COHORT · MSP WHOLESALE',
+    title: 'MSP Wholesale',
+    price: '$6',
+    unit: '/ TB / mo (20 TB min)',
+    summary:
+      'Multi-tenant wholesale WORM capacity for MSPs and regional hosting providers managing client backup fleets.',
+    bullets: [
+      '20 TB minimum commitment · $0 egress & $0 API fees',
+      'Per-tenant isolated S3 & append-only PBS datastores',
+      'Priority cohort allocation while new enterprise drives arrive',
+    ],
+    ctaLabel: 'Reserve MSP Allocation ($0)',
+    sku: {
+      sku: 'ELVX-BAAS-MSP',
+      name: 'Permafrost Cloud BaaS — MSP Wholesale',
+      priceLabel: '$6',
+      unitPriceCents: 600,
+      billingLabel: '/ TB / month (20 TB min)',
+      prelaunchReserve: true,
+      lockedRateLabel: '$8/TB/mo locked (drops to $6/TB at 20 TB+)',
+      quantityLabel: 'Committed Capacity (TB, 20 TB min)',
+      defaultQuantity: 25,
+      minQuantity: 20,
+      maxQuantity: 1000,
+      category: 'baas',
+    },
+  },
+  {
+    badge: 'LIVE NOW · CYBER-INSURANCE & DR DRILLS',
+    title: 'Assurance',
     price: '$2,400',
     unit: '/ site / year',
     summary:
-      'Managed disaster-recovery compliance subscription for on-prem or hybrid Permafrost deployments requiring verifiable restore evidence for underwriters and state/federal auditors.',
+      'Managed disaster-recovery compliance subscription for on-prem or hybrid Permafrost deployments requiring verifiable restore evidence.',
     bullets: [
       'Daily 4-probe SigV4 & PBS cryptographic immutability receipts',
-      ':8443 monotonic retention-ratchet tamper monitoring via Fleet Central',
-      'Quarterly automated clean-room VM boot certificate (NIST 800-53 CP-9 / 1 TAC Ch. 202 / SOC 2)',
+      ':8443 monotonic retention-ratchet tamper monitoring',
+      'Quarterly clean-room VM boot cert (NIST 800-53 CP-9 / SOC 2)',
     ],
+    liveNow: true,
+    ctaLabel: 'Order Assurance Now',
+    sku: {
+      sku: 'ELVX-BAAS-ASSURANCE',
+      name: 'Permafrost Assurance',
+      priceLabel: '$2,400',
+      unitPriceCents: 240000,
+      billingLabel: '/ site / year',
+      depositAllowed: false,
+      quantityLabel: 'Number of Sites',
+      defaultQuantity: 1,
+      minQuantity: 1,
+      maxQuantity: 50,
+      category: 'assurance',
+    },
+  },
+];
+
+const HARDWARE_LINEUP: Array<{
+  sku: CommercialSku;
+  tag: string;
+  title: string;
+  price: string;
+  specs: string;
+  highlight?: boolean;
+}> = [
+  {
+    tag: 'BUILT-TO-ORDER · COMPACT EDGE',
+    title: 'Edge Mini',
+    price: '$1,499',
+    specs: 'Silent desktop / short-depth WORM vault for branch offices, clinics & OPNsense edge racks. Ready for :8007 PBS & :8333 S3.',
+    sku: {
+      sku: 'ELVX-HW-EDGE-MINI',
+      name: 'Permafrost Edge Mini Appliance',
+      priceLabel: '$1,499',
+      unitPriceCents: 149900,
+      billingLabel: 'one-time · built to order',
+      depositAllowed: true,
+      depositCents: 50000,
+      category: 'hardware',
+    },
   },
   {
-    badge: '20-MIN LAN FOOTHOLD · OR $0 BYO .DEB',
-    title: 'Turnkey 1U / 2U WORM Vaults',
-    price: '$1,499 / $3,499',
-    unit: '1U Edge / 2U 25GbE DC',
-    summary:
-      'Drop-in local LAN-speed recovery appliances for brownfield OPNsense + Proxmox VE + TrueNAS racks (or self-host eluvixos-vault.deb on your own spare bare-metal server for $0).',
-    bullets: [
-      'Instant multi-gigabit local VM/ZFS restores without waiting on WAN downloads',
-      'Zero production rip-and-replace; sits outside inline hypervisor/firewall paths',
-      '75%–90% lower CapEx than Veeam-only Object First (Ootbi) hardware quotes',
-    ],
+    tag: 'BUILT-TO-ORDER · 1U RACK',
+    title: '1U-32TB',
+    price: '$4,999',
+    specs: 'Populated 1U rackmount OpenZFS WORM appliance with 32 TB enterprise storage, dual NICs & Day-0 sealed Glass Console.',
+    sku: {
+      sku: 'ELVX-HW-1U-32TB',
+      name: 'Permafrost 1U-32TB Populated Appliance',
+      priceLabel: '$4,999',
+      unitPriceCents: 499900,
+      billingLabel: 'one-time · populated 32 TB',
+      depositAllowed: true,
+      depositCents: 50000,
+      category: 'hardware',
+    },
+  },
+  {
+    tag: 'POPULAR · INCLUDES YEAR-1 ASSURANCE',
+    title: '2U-96TB',
+    price: '$8,999',
+    specs: 'Populated 2U 25GbE data-center WORM vault with 96 TB enterprise drives. Includes Year-1 Permafrost Assurance ($2,400 value).',
+    highlight: true,
+    sku: {
+      sku: 'ELVX-HW-2U-96TB',
+      name: 'Permafrost 2U-96TB Populated Appliance',
+      priceLabel: '$8,999',
+      unitPriceCents: 899900,
+      billingLabel: 'one-time · populated 96 TB',
+      includedNote: 'Includes Year-1 Assurance ($2,400 value)',
+      depositAllowed: true,
+      depositCents: 50000,
+      category: 'hardware',
+    },
+  },
+  {
+    tag: 'FLAGSHIP · INCLUDES YEAR-1 ASSURANCE',
+    title: '2U-192TB',
+    price: '$14,999',
+    specs: 'High-density 2U 25GbE vault populated with 192 TB enterprise drives for multi-rack estates. Includes Year-1 Permafrost Assurance.',
+    sku: {
+      sku: 'ELVX-HW-2U-192TB',
+      name: 'Permafrost 2U-192TB Populated Appliance',
+      priceLabel: '$14,999',
+      unitPriceCents: 1499900,
+      billingLabel: 'one-time · populated 192 TB',
+      includedNote: 'Includes Year-1 Assurance ($2,400 value)',
+      depositAllowed: true,
+      depositCents: 50000,
+      category: 'hardware',
+    },
   },
 ];
 
 const TCO_BENCHMARK_50TB = [
   {
-    stack: 'Eluvix Permafrost Hybrid BaaS (1x 2U + 50 TB Cloud + Assurance)',
-    hw3Yr: '$3,499',
-    sw3Yr: '$7,200',
-    cloud3Yr: '$16,200 ($0 egress)',
-    total3Yr: '$26,899',
-    note: 'Native Proxmox :8007 + TrueNAS/Veeam :8333 + quarterly boot certs',
+    stack: 'Eluvix Permafrost Hybrid (2U-96TB incl. Y1 Assurance + 50 TB Cohort Cloud)',
+    hw3Yr: '$8,999',
+    sw3Yr: '$4,800 (Y2–Y3)',
+    cloud3Yr: '$14,400 ($8/TB)',
+    total3Yr: '$28,199',
+    note: 'Populated 96 TB local WORM + native :8007 + :8333 + quarterly boot certs',
     highlight: true,
   },
   {
@@ -288,7 +449,14 @@ export function PermafrostProductView({
 }) {
   const [activeTab, setActiveTab] = useState<ClientTabId>('pve');
   const [copied, setCopied] = useState(false);
+  const [modalSku, setModalSku] = useState<CommercialSku | null>(null);
+  const [modalMode, setModalMode] = useState<CommercialMode>('checkout');
   const currentTab = CLIENT_INTEGRATIONS[activeTab];
+
+  function openCommercial(sku: CommercialSku, mode?: CommercialMode) {
+    setModalSku(sku);
+    setModalMode(mode || (sku.prelaunchReserve ? 'reserve' : 'checkout'));
+  }
 
   function handleCopy() {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -672,44 +840,153 @@ export function PermafrostProductView({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {BAAS_SKUS.map((sku) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              {CLOUD_BAAS_TIERS.map((tier) => (
                 <div
-                  key={sku.title}
-                  className="p-7 border border-[var(--theme-border)] bg-[var(--theme-card)] flex flex-col justify-between gap-6"
+                  key={tier.title}
+                  className={`p-6 border bg-[var(--theme-card)] flex flex-col justify-between gap-5 ${
+                    tier.liveNow
+                      ? 'border-[var(--theme-gold)]'
+                      : 'border-[var(--theme-border)]'
+                  }`}
                 >
-                  <div className="space-y-4">
-                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
-                      {sku.badge}
+                  <div className="space-y-3.5">
+                    <span
+                      className={`inline-block font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 border ${
+                        tier.liveNow
+                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
+                          : 'border-[var(--theme-cyan)]/40 bg-[var(--theme-surface)] text-[var(--theme-cyan)]'
+                      }`}
+                    >
+                      {tier.badge}
                     </span>
                     <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
-                      {sku.title}
+                      {tier.title}
                     </h3>
-                    <div className="flex items-baseline gap-2 pt-1">
+                    <div className="space-y-0.5">
                       <span className="font-display font-extrabold text-3xl text-[var(--theme-gold)]">
-                        {sku.price}
+                        {tier.price}
                       </span>
-                      <span className="font-mono text-xs text-[var(--theme-text-muted)]">
-                        {sku.unit}
-                      </span>
+                      <div className="font-mono text-[11px] text-[var(--theme-text-muted)]">
+                        {tier.unit}
+                      </div>
                     </div>
-                    <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-                      {sku.summary}
+                    <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                      {tier.summary}
                     </p>
                   </div>
-                  <ul className="space-y-2.5 pt-4 border-t border-[var(--theme-border)] text-xs text-[var(--theme-text)]">
-                    {sku.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className="space-y-4">
+                    <ul className="space-y-2 pt-3 border-t border-[var(--theme-border)] text-xs text-[var(--theme-text)]">
+                      {tier.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openCommercial(
+                            tier.sku,
+                            tier.liveNow ? 'checkout' : 'reserve'
+                          )
+                        }
+                        className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          tier.liveNow
+                            ? 'bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)]'
+                            : 'border border-[var(--theme-cyan)] bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)]'
+                        }`}
+                      >
+                        <span>{tier.ctaLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openCommercial(tier.sku, 'quote')}
+                        className="w-full py-1.5 font-mono text-[11px] text-[var(--theme-text-muted)] hover:text-[var(--theme-gold)] underline underline-offset-4 cursor-pointer"
+                      >
+                        Formal Quote / Net-30 PO
+                      </button>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <PermafrostTcoCalculator />
+            {/* Built-to-Order Populated Hardware Lineup */}
+            <div className="space-y-5 pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-cyan)]">
+                    Built-to-Order Populated Hardware Lineup
+                  </div>
+                  <h3 className="font-display font-bold text-2xl md:text-3xl text-[var(--theme-text)] mt-1">
+                    Turnkey On-Prem Permafrost WORM Appliances
+                  </h3>
+                </div>
+                <span className="font-mono text-[11px] text-[var(--theme-text-muted)]">
+                  Card, US Bank ACH, $500 Deposit, or Net-30 PO · Or self-host eluvixos-vault.deb ($0)
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                {HARDWARE_LINEUP.map((hw) => (
+                  <div
+                    key={hw.sku.sku}
+                    className={`p-6 border bg-[var(--theme-bg)] flex flex-col justify-between gap-5 ${
+                      hw.highlight
+                        ? 'border-[var(--theme-gold)]'
+                        : 'border-[var(--theme-border)]'
+                    }`}
+                  >
+                    <div className="space-y-3">
+                      <span
+                        className={`inline-block font-mono text-[10px] uppercase tracking-[0.1em] ${
+                          hw.highlight
+                            ? 'text-[var(--theme-gold)] font-semibold'
+                            : 'text-[var(--theme-cyan)]'
+                        }`}
+                      >
+                        {hw.tag}
+                      </span>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h4 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                          {hw.title}
+                        </h4>
+                        <span className="font-display font-extrabold text-2xl text-[var(--theme-gold)]">
+                          {hw.price}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                        {hw.specs}
+                      </p>
+                    </div>
+                    <div className="flex flex-col gap-2 pt-3 border-t border-[var(--theme-border)]">
+                      <button
+                        type="button"
+                        onClick={() => openCommercial(hw.sku, 'checkout')}
+                        className="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+                      >
+                        <span>Checkout / $500 Deposit</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openCommercial(hw.sku, 'quote')}
+                        className="w-full border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-gold)] font-mono text-[11px] px-3 py-2 transition-colors cursor-pointer"
+                      >
+                        Instant Formal Quote / PO
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <PermafrostTcoCalculator onRequestQuote={(sku, mode) => openCommercial(sku, mode)} />
 
             <div className="space-y-3">
               <div className="font-mono text-xs uppercase tracking-wider text-[var(--theme-cyan)]">
@@ -885,6 +1162,13 @@ export function PermafrostProductView({
           </div>
         </div>
       </footer>
+
+      <CommercialActionModal
+        open={Boolean(modalSku)}
+        onClose={() => setModalSku(null)}
+        sku={modalSku}
+        initialMode={modalMode}
+      />
     </div>
   );
 }

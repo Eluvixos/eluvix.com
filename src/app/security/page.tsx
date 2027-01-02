@@ -17,6 +17,38 @@ import {
 import { Navbar } from '../../components/Navbar';
 import { Logo } from '../../components/Logo';
 import { RELEASE_TAG } from '@/lib/release';
+import {
+  CommercialActionButton,
+  type CommercialSku,
+} from '../../components/CommercialActionModal';
+
+const VMWARE_EXIT_SPRINT_SKU: CommercialSku = {
+  sku: 'ELVX-SEC-VMW-EXIT',
+  name: 'VMware vSphere 8 Exit + Permafrost Pod 2-Week Sprint',
+  priceLabel: '$14,500',
+  unitPriceCents: 1450000,
+  billingLabel: 'fixed-scope sprint',
+  description:
+    '2-week co-engineered migration blueprint and pilot from VMware vSphere 8 to Proxmox VE / KVM plus a deployed Permafrost immutable WORM backup pod.',
+  includedNote: '$500 refundable deposit available to lock sprint dates',
+  depositAllowed: true,
+  depositCents: 50000,
+  category: 'security',
+};
+
+const SECURITY_ASSESSMENT_SKU: CommercialSku = {
+  sku: 'ELVX-SEC-ASSESS',
+  name: 'Sovereign Security Assessment',
+  priceLabel: '$7,500',
+  unitPriceCents: 750000,
+  billingLabel: 'fixed-scope engagement',
+  description:
+    'Senior-led architectural due-diligence, ransomware backup survivability review, AD/SSO privilege audit, and AIeBPF boundary threat hunt with executive crosswalk report.',
+  includedNote: '$500 refundable deposit available to lock kickoff',
+  depositAllowed: true,
+  depositCents: 50000,
+  category: 'security',
+};
 
 export const metadata: Metadata = {
   title:
@@ -363,19 +395,21 @@ export default function SecurityConsultingPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="mailto:security@eluvix.com?subject=Confidential%20Security%20Hardening%20%26%20Due-Diligence%20Briefing"
-                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] tracking-[0.02em] px-6 py-3 transition-colors"
+                <CommercialActionButton
+                  sku={VMWARE_EXIT_SPRINT_SKU}
+                  initialMode="checkout"
+                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] tracking-[0.02em] px-6 py-3 transition-colors cursor-pointer"
                 >
-                  Request a Confidential Scoping Briefing
+                  Book VMware Exit Sprint ($14,500)
                   <ArrowRight className="w-4 h-4" />
-                </a>
-                <Link
-                  href="/permafrost"
-                  className="inline-flex items-center justify-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-[12px] uppercase tracking-[0.06em] px-5 py-3 transition-colors"
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={SECURITY_ASSESSMENT_SKU}
+                  initialMode="quote"
+                  className="inline-flex items-center justify-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-[12px] uppercase tracking-[0.06em] px-5 py-3 transition-colors cursor-pointer"
                 >
-                  Permafrost WORM &amp; BaaS
-                </Link>
+                  Request Assessment Quote ($7,500)
+                </CommercialActionButton>
                 <a
                   href="https://github.com/DeployCoop/vigilante"
                   target="_blank"
@@ -401,6 +435,142 @@ export default function SecurityConsultingPage() {
                   <div className="text-xs text-[var(--theme-text-muted)] leading-relaxed">{item.label}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 1.5 FIXED-SCOPE COMMERCIAL PACKAGES */}
+        <section className="mx-auto w-full max-w-[1280px] px-5 md:px-10 pt-16 pb-4">
+          <div className="mb-8 max-w-3xl">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--theme-cyan)] mb-2">
+              Fixed-Scope Turnkey Engagements &middot; Online Checkout, $500 Deposit, or Net-30 PO
+            </div>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[var(--theme-text)] tracking-tight">
+              Start Fast With Transparent Fixed Pricing
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* VMware Exit Sprint */}
+            <div className="border border-[var(--theme-gold)] bg-[var(--theme-card)] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-gold)]">
+                    Flagship 2-Week Sprint &middot; ELVX-SEC-VMW-EXIT
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                    $500 Deposit Eligible
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-[var(--theme-text)]">
+                  VMware vSphere 8 Exit + Permafrost Pod 2-Week Sprint
+                </h3>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display font-extrabold text-4xl text-[var(--theme-gold)]">
+                    $14,500
+                  </span>
+                  <span className="font-mono text-xs text-[var(--theme-text-muted)]">
+                    fixed-scope · card, ACH, or Net-30 PO
+                  </span>
+                </div>
+                <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+                  Escape Broadcom renewal shock without risking downtime. We architect and stand up
+                  a pilot Proxmox VE / KVM cluster alongside a locked Permafrost triple-WORM backup
+                  pod, complete with VLAN segmentation and restore validation.
+                </p>
+                <ul className="space-y-2 text-xs text-[var(--theme-text)]">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Workload inventory, migration wave plan &amp; cutover runbook from vSphere 8</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Deployed Permafrost WORM pod (:8007 PBS + :8333 S3 Object Lock + :8443 Glass Console)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Live clean-room VM restore proof &amp; executive hand-off packet</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-2 border-t border-[var(--theme-border)]">
+                <CommercialActionButton
+                  sku={VMWARE_EXIT_SPRINT_SKU}
+                  initialMode="checkout"
+                  className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-xs px-5 py-3 transition-colors cursor-pointer"
+                >
+                  Checkout / $500 Deposit
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={VMWARE_EXIT_SPRINT_SKU}
+                  initialMode="quote"
+                  className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-gold)] font-mono text-xs px-5 py-3 transition-colors cursor-pointer"
+                >
+                  Formal Quote / Net-30 PO
+                </CommercialActionButton>
+              </div>
+            </div>
+
+            {/* Sovereign Security Assessment */}
+            <div className="border border-[var(--theme-border)] bg-[var(--theme-card)] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
+                    Diagnostic Engagement &middot; ELVX-SEC-ASSESS
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                    $500 Deposit Eligible
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-[var(--theme-text)]">
+                  Sovereign Security Assessment
+                </h3>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display font-extrabold text-4xl text-[var(--theme-gold)]">
+                    $7,500
+                  </span>
+                  <span className="font-mono text-xs text-[var(--theme-text-muted)]">
+                    fixed-scope · card, ACH, or Net-30 PO
+                  </span>
+                </div>
+                <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+                  Zero-exfiltration architectural due-diligence across your hypervisors, backups,
+                  Active Directory / SSO identity tiers, and East-West network boundary—delivered
+                  with reproducible findings and a prioritized uplift roadmap.
+                </p>
+                <ul className="space-y-2 text-xs text-[var(--theme-text)]">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--theme-cyan)] shrink-0 mt-0.5" />
+                    <span>Ransomware backup survivability &amp; domain-admin blast-radius review</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--theme-cyan)] shrink-0 mt-0.5" />
+                    <span>Local AIeBPF passive boundary &amp; kernel sequence hunt (zero cloud egress)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--theme-cyan)] shrink-0 mt-0.5" />
+                    <span>SOC 2 / HIPAA / NIST 800-53 / 1 TAC Ch. 202 crosswalked remediation plan</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-2 border-t border-[var(--theme-border)]">
+                <CommercialActionButton
+                  sku={SECURITY_ASSESSMENT_SKU}
+                  initialMode="checkout"
+                  className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-xs px-5 py-3 transition-colors cursor-pointer"
+                >
+                  Checkout / $500 Deposit
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={SECURITY_ASSESSMENT_SKU}
+                  initialMode="quote"
+                  className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-cyan)] font-mono text-xs px-5 py-3 transition-colors cursor-pointer"
+                >
+                  Formal Quote / Net-30 PO
+                </CommercialActionButton>
+              </div>
             </div>
           </div>
         </section>
@@ -825,24 +995,26 @@ export default function SecurityConsultingPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="mailto:security@eluvix.com?subject=Confidential%20Security%20Hardening%20%26%20Due-Diligence%20Briefing"
-                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] px-7 py-3 transition-colors"
+                <CommercialActionButton
+                  sku={VMWARE_EXIT_SPRINT_SKU}
+                  initialMode="quote"
+                  className="inline-flex items-center justify-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] font-semibold text-[14px] px-7 py-3 transition-colors cursor-pointer"
                 >
-                  Request a Briefing &mdash; security@eluvix.com
+                  Generate Instant Quote / Net-30 PO
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={SECURITY_ASSESSMENT_SKU}
+                  initialMode="checkout"
+                  className="border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.06em] px-5 py-3 transition-colors cursor-pointer"
+                >
+                  Book Assessment ($7,500)
+                </CommercialActionButton>
                 <Link
                   href="/docs/vigilante-cyber-ops"
                   className="border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-text)] hover:text-[var(--theme-cyan)] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
                 >
                   Vigilante Docs
-                </Link>
-                <Link
-                  href="/permafrost"
-                  className="border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-text)] hover:text-[var(--theme-gold)] font-mono text-xs uppercase tracking-[0.06em] px-4 py-3 transition-colors"
-                >
-                  Permafrost BaaS &amp; Vault
                 </Link>
               </div>
             </div>

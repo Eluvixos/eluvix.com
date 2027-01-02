@@ -52,10 +52,10 @@ const PLATFORM_ITEMS: Array<{ label: string; desc: string; href: string; externa
 ];
 
 export const FASTEXT_BAR = [
-  { label: 'Consulting', href: '/security', bg: 'bg-[var(--theme-gold-fill)]', fg: 'text-[var(--theme-gold-on-fill)]' },
-  { label: 'Permafrost BaaS', href: '/permafrost', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-cyan)]' },
-  { label: 'Eluvix AI :3590', href: '/eluvix', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-text)]' },
-  { label: 'Router :3588', href: '/router', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-gold)]' },
+  { label: 'Backup & DR', href: '/permafrost', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-cyan)]' },
+  { label: 'Security & VMware Exit', href: '/security', bg: 'bg-[var(--theme-gold-fill)]', fg: 'text-[var(--theme-gold-on-fill)]' },
+  { label: 'Private AI', href: '/router', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-gold)]' },
+  { label: 'EluvixOS Docs', href: '/docs', bg: 'bg-[var(--theme-surface)]', fg: 'text-[var(--theme-text)]' },
 ];
 
 export function FastextBar({ className = '' }: { className?: string }) {
@@ -124,18 +124,46 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-[12px] tracking-[0.06em] font-mono text-[var(--theme-text-secondary)]"
+          className="hidden lg:flex items-center gap-6 text-[12px] tracking-[0.04em] font-mono text-[var(--theme-text-secondary)]"
         >
+          <Link
+            href="/permafrost"
+            aria-current={
+              pathname.startsWith('/permafrost') || pathname.startsWith('/vault')
+                ? 'page'
+                : undefined
+            }
+            className={`font-semibold whitespace-nowrap transition-colors ${
+              pathname.startsWith('/permafrost') || pathname.startsWith('/vault')
+                ? 'text-[var(--theme-cyan)]'
+                : 'text-[var(--theme-text)] hover:text-[var(--theme-cyan)]'
+            }`}
+          >
+            Backup &amp; DR
+          </Link>
+
           <Link
             href="/security"
             aria-current={pathname.startsWith('/security') ? 'page' : undefined}
-            className={`font-semibold transition-colors ${
+            className={`font-semibold whitespace-nowrap transition-colors ${
               pathname.startsWith('/security')
                 ? 'text-[var(--theme-gold)]'
                 : 'text-[var(--theme-text)] hover:text-[var(--theme-gold)]'
             }`}
           >
-            Consulting
+            Security &amp; VMware Exit
+          </Link>
+
+          <Link
+            href="/router"
+            aria-current={pathname.startsWith('/router') ? 'page' : undefined}
+            className={`font-semibold whitespace-nowrap transition-colors ${
+              pathname.startsWith('/router')
+                ? 'text-[var(--theme-gold)]'
+                : 'text-[var(--theme-text)] hover:text-[var(--theme-gold)]'
+            }`}
+          >
+            Private AI
           </Link>
 
           <div
@@ -274,11 +302,25 @@ export function Navbar() {
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <Link
+              href="/permafrost"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-cyan)]/50 bg-[var(--theme-surface)] text-[var(--theme-cyan)] font-semibold"
+            >
+              Backup &amp; DR
+            </Link>
+            <Link
               href="/security"
               onClick={() => setMobileOpen(false)}
               className="px-3 py-2.5 text-xs text-center border border-[var(--theme-gold)] bg-[var(--theme-surface)] text-[var(--theme-gold)] font-semibold"
             >
-              Consulting
+              Security &amp; VMware Exit
+            </Link>
+            <Link
+              href="/router"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] text-[var(--theme-gold)] font-semibold"
+            >
+              Private AI
             </Link>
             <Link
               href="/docs"
