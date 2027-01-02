@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.41.2",
+    "date": "2027-01-02",
+    "tag": "Patch Release",
+    "highlights": [
+      "Updated Paperclip Kaus values and AgentOps seeder (`billama-charts` `d896069`) to enable `opencode_local` with `OPENCODE_ALLOW_ALL_MODELS=true` and `PAPERCLIP_ADAPTER_MODELS` pointing directly to the in-cluster Eluvix Intelligent Mesh Router (`eluvix/auto` → Athena Grace Hopper GH200).",
+      "Switched `Thalhalla` `Chief of Staff` to `opencode_local` (`eluvix/auto`) and seeded `Eluvix Sovereign Operations` (`texas-msp-dir-scout`, `vmware-exit-analyst`, `permafrost-compliance-scribe`), all verified `idle`/`ready` with `opencode_hello_probe_passed`.",
+      "Verified Proxmox VE `--cpu host` passthrough (`pclmulqdq` exposed) across `klaxon`, `saxon`, `suburban-hello`, and `prize-hammer` so bundled Google Antigravity `agy` (`1.5.19`) runs cleanly inside Paperclip without `pclmul` crashes."
+    ]
+  },
+  {
     "version": "0.41.1",
     "date": "2027-01-02",
     "tag": "Patch Release",
