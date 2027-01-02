@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.41.0",
+    "date": "2027-01-01",
+    "tag": "Feature Release",
+    "highlights": [
+      "Extracted Permafrost into its own standalone AGPL-3.0 repository (`github.com/Eluvixos/permafrost` `v0.41.0`, 48 files / 8,162 lines); `--edition vault` now depends directly on standalone `permafrost` while commercial BaaS metering/plans live in `permafrost-cloud`.",
+      "Fixed `bootAddrMatches()` in `eluvixd` to reject `dynamic` DHCP leases during live `dhcp` → `static` same-IP transitions, ensuring `ip addr replace` always promotes the address to `valid_lft forever` instead of expiring after `dhcpcd` stops (with regression coverage in `TestBatch9BootAddrMatchesExactPrefix`).",
+      "Updated dependencies and release automation (`softprops/action-gh-release` #56, `axonwall-analytics` Helm deploy action group #55, and 3 npm package updates #57).",
+      "Rolls up operator tooling from `v0.40.1`–`v0.40.4`: `zfs-zed` alerts in `core-nas`, opt-in `zfs-tools` (`sanoid`/`syncoid`/`findoid`, `mbuffer`, `pv`, `lzop`, `zstd`), `ncdu` & `gdu` in `cli-diagnostics-nastymap`, LDAP `ldapPublicKey` auto-add on Object Class Violation (`65`), and `LastKV :8008` probe in `eluvix-provider-agent`."
+    ]
+  },
+  {
     "version": "0.40.4",
     "date": "2026-12-31",
     "tag": "Patch Release",
