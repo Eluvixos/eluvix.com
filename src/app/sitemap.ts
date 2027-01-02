@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/security/identity-and-apis/', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/eluvix/', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/router/', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/partners/', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/architecture/', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/docs/', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/releases/', priority: 0.8, changeFrequency: 'weekly' },

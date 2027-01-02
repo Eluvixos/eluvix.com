@@ -16,6 +16,108 @@ import {
   CommercialActionButton,
   type CommercialSku,
 } from '../../components/CommercialActionModal';
+import { Gh200TelemetryCard } from '../../components/Gh200TelemetryCard';
+
+const GH200_API_PLANS: Array<{
+  badge: string;
+  title: string;
+  price: string;
+  unit: string;
+  desc: string;
+  bullets: string[];
+  sku: CommercialSku;
+  highlight?: boolean;
+}> = [
+  {
+    badge: 'SOLO BUILDER · gh200-api-pro',
+    title: 'Pro Dev',
+    price: '$49',
+    unit: '/ month',
+    desc: 'Direct bare-metal GH200 OpenAI-compatible API endpoint for OpenCode, Cursor, and CI coding agents.',
+    bullets: [
+      'DeepSeek-V4.1-Flash-1214 on athena-gh200-peer',
+      'Zero prompt retention · local-only ceiling',
+      'WireGuard / LAN :3588/v1 endpoint',
+    ],
+    sku: {
+      sku: 'gh200-api-pro',
+      name: 'Direct Bare-Metal GH200 API — Pro Dev',
+      priceLabel: '$49',
+      unitPriceCents: 4900,
+      billingLabel: '/ month',
+      category: 'ai_workspace',
+      depositAllowed: false,
+    },
+  },
+  {
+    badge: 'ENGINEERING TEAM · gh200-api-team',
+    title: 'Team',
+    price: '$199',
+    unit: '/ month',
+    desc: 'Shared team throughput, per-developer API keys, and PrivacyGuard DLP tokenization for engineering orgs.',
+    bullets: [
+      'Up to 15 developer keys with usage quotas',
+      'Reversible PII & secret DLP scrubbing',
+      'Priority GH200 KV-cache affinity routing',
+    ],
+    highlight: true,
+    sku: {
+      sku: 'gh200-api-team',
+      name: 'Direct Bare-Metal GH200 API — Team',
+      priceLabel: '$199',
+      unitPriceCents: 19900,
+      billingLabel: '/ month',
+      category: 'ai_workspace',
+      depositAllowed: false,
+    },
+  },
+  {
+    badge: 'PREPAID PACK · gh200-token-pack-100m',
+    title: '100M Token Pack',
+    price: '$20',
+    unit: 'one-time prepaid',
+    desc: 'Predictable burst capacity for batch evals, repo migrations, and overnight agent runs with zero surprise overages.',
+    bullets: [
+      '100M tokens on sovereign bare-metal GH200',
+      'No monthly seat commitment required',
+      'Stackable across Pro Dev or Team keys',
+    ],
+    sku: {
+      sku: 'gh200-token-pack-100m',
+      name: 'GH200 Sovereign 100M Token Pack',
+      priceLabel: '$20',
+      unitPriceCents: 2000,
+      billingLabel: 'one-time (100M tokens)',
+      category: 'ai_workspace',
+      depositAllowed: false,
+    },
+  },
+];
+
+const AGENTOPS_HOSTED_SKU: CommercialSku = {
+  sku: 'ai-agentops-pod-hosted',
+  name: 'Eluvix Sovereign AgentOps Pod — Hosted Dedicated',
+  priceLabel: '$1,499',
+  unitPriceCents: 149900,
+  billingLabel: '/ month',
+  description: 'Managed dedicated Paperclip + Multica + Eluvix Router pod running on sovereign bare-metal infrastructure.',
+  includedNote: 'Paperclip + Multica + Eluvix Router · Dedicated Pod',
+  category: 'ai_workspace',
+  depositAllowed: false,
+};
+
+const AGENTOPS_ONPREM_SKU: CommercialSku = {
+  sku: 'ai-agentops-pod-onprem',
+  name: 'Eluvix Sovereign AgentOps Pod — On-Prem Enterprise',
+  priceLabel: '$4,999',
+  unitPriceCents: 499900,
+  billingLabel: '/ year',
+  description: 'Self-hosted enterprise Paperclip + Multica + Eluvix Router bundle deployed inside your own air-gapped or VPC enclave.',
+  includedNote: '$500 refundable deposit available to schedule deployment',
+  category: 'ai_workspace',
+  depositAllowed: true,
+  depositCents: 50000,
+};
 
 const PRIVATE_AI_WORKSPACE_SKU: CommercialSku = {
   sku: 'ELVX-AI-WS-25',
@@ -175,6 +277,175 @@ export default function RouterPage() {
             >
               Open router.eluvix.com &rarr;
             </a>
+          </div>
+        </section>
+
+        {/* Direct Bare-Metal Sovereign GH200 API Plans */}
+        <section className="mt-12 space-y-5">
+          <div className="space-y-1.5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-cyan)]">
+              Direct Bare-Metal Sovereign GH200 API &middot; Zero Prompt Retention
+            </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--theme-text)]">
+              OpenAI-Compatible Developer API Plans
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {GH200_API_PLANS.map((plan) => (
+              <div
+                key={plan.sku.sku}
+                className={`p-6 border bg-[var(--theme-card)] flex flex-col justify-between gap-5 ${
+                  plan.highlight ? 'border-[var(--theme-gold)]' : 'border-[var(--theme-border)]'
+                }`}
+              >
+                <div className="space-y-3">
+                  <span className="inline-block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--theme-cyan)]">
+                    {plan.badge}
+                  </span>
+                  <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                    {plan.title}
+                  </h3>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display font-extrabold text-3xl text-[var(--theme-gold)]">
+                      {plan.price}
+                    </span>
+                    <span className="font-mono text-xs text-[var(--theme-text-muted)]">
+                      {plan.unit}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                    {plan.desc}
+                  </p>
+                  <ul className="space-y-2 pt-2 border-t border-[var(--theme-border)] text-xs text-[var(--theme-text)]">
+                    {plan.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-col gap-2 pt-2">
+                  <CommercialActionButton
+                    sku={plan.sku}
+                    initialMode="checkout"
+                    className="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+                  >
+                    Order {plan.title} <ArrowRight className="w-3.5 h-3.5" />
+                  </CommercialActionButton>
+                  <CommercialActionButton
+                    sku={plan.sku}
+                    initialMode="quote"
+                    className="w-full font-mono text-[11px] text-[var(--theme-text-muted)] hover:text-[var(--theme-gold)] underline underline-offset-4 py-1 cursor-pointer"
+                  >
+                    Formal Quote / Net-30 PO
+                  </CommercialActionButton>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Verifiable x-eluvix-* Telemetry & IDE Config */}
+        <Gh200TelemetryCard />
+
+        {/* Eluvix Sovereign AgentOps Pod */}
+        <section className="mt-12 space-y-5">
+          <div className="space-y-1.5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--theme-gold)]">
+              Paperclip + Multica + Eluvix Router
+            </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--theme-text)]">
+              Eluvix Sovereign AgentOps Pod
+            </h2>
+            <p className="text-sm text-[var(--theme-text-muted)] max-w-3xl">
+              Autonomous multi-agent orchestration wired directly to your private{' '}
+              <code className="font-mono text-[var(--theme-cyan)]">:3588</code> gateway with human
+              approval gates, DLP scrubbing, and audit logging.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="border border-[var(--theme-gold)] bg-[var(--theme-card)] p-7 flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--theme-gold)]">
+                  Managed Dedicated &middot; ai-agentops-pod-hosted
+                </span>
+                <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                  Hosted Dedicated Pod
+                </h3>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display font-extrabold text-4xl text-[var(--theme-gold)]">
+                    $1,499
+                  </span>
+                  <span className="font-mono text-xs text-[var(--theme-text-muted)]">/ month</span>
+                </div>
+                <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                  Single-tenant Paperclip + Multica + Eluvix Router stack operated on dedicated
+                  sovereign hardware with WireGuard ingress and zero prompt retention.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[var(--theme-border)]">
+                <CommercialActionButton
+                  sku={AGENTOPS_HOSTED_SKU}
+                  initialMode="checkout"
+                  className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-1.5 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+                >
+                  Deploy Hosted Pod <ArrowRight className="w-3.5 h-3.5" />
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={AGENTOPS_HOSTED_SKU}
+                  initialMode="quote"
+                  className="flex-1 min-w-[140px] border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-gold)] font-mono text-xs px-4 py-2.5 transition-colors cursor-pointer"
+                >
+                  Formal Quote
+                </CommercialActionButton>
+              </div>
+            </div>
+
+            <div className="border border-[var(--theme-cyan)]/60 bg-[var(--theme-card)] p-7 flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
+                    Self-Hosted &middot; ai-agentops-pod-onprem
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                    $500 Deposit Optional
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-2xl text-[var(--theme-text)]">
+                  On-Prem Enterprise Pod
+                </h3>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display font-extrabold text-4xl text-[var(--theme-gold)]">
+                    $4,999
+                  </span>
+                  <span className="font-mono text-xs text-[var(--theme-text-muted)]">/ year</span>
+                </div>
+                <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                  Deploy Paperclip + Multica + Eluvix Router inside your own air-gapped data center
+                  or private rack with enterprise support, upgrade bundles, and RBAC hardening.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[var(--theme-border)]">
+                <CommercialActionButton
+                  sku={AGENTOPS_ONPREM_SKU}
+                  initialMode="checkout"
+                  className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-1.5 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+                >
+                  Checkout / $500 Deposit <ArrowRight className="w-3.5 h-3.5" />
+                </CommercialActionButton>
+                <CommercialActionButton
+                  sku={AGENTOPS_ONPREM_SKU}
+                  initialMode="quote"
+                  className="flex-1 min-w-[140px] border border-[var(--theme-cyan)]/55 bg-[var(--theme-surface)] hover:border-[var(--theme-cyan)] text-[var(--theme-cyan)] font-mono text-xs px-4 py-2.5 transition-colors cursor-pointer"
+                >
+                  Formal Quote / PO
+                </CommercialActionButton>
+              </div>
+            </div>
           </div>
         </section>
 

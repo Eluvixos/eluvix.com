@@ -166,6 +166,18 @@ export function Navbar() {
             Private AI
           </Link>
 
+          <Link
+            href="/partners"
+            aria-current={pathname.startsWith('/partners') ? 'page' : undefined}
+            className={`whitespace-nowrap transition-colors ${
+              pathname.startsWith('/partners')
+                ? 'text-[var(--theme-cyan)] font-semibold'
+                : 'hover:text-[var(--theme-cyan)]'
+            }`}
+          >
+            Partners
+          </Link>
+
           <div
             ref={dropdownRef}
             className="relative"
@@ -321,6 +333,13 @@ export function Navbar() {
               className="px-3 py-2.5 text-xs text-center border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] text-[var(--theme-gold)] font-semibold"
             >
               Private AI
+            </Link>
+            <Link
+              href="/partners"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-xs text-center border border-[var(--theme-cyan)]/40 bg-[var(--theme-surface)] text-[var(--theme-cyan)] font-semibold"
+            >
+              Partners
             </Link>
             <Link
               href="/docs"

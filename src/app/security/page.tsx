@@ -21,6 +21,7 @@ import {
   CommercialActionButton,
   type CommercialSku,
 } from '../../components/CommercialActionModal';
+import { VmwareExitCalculator } from '../../components/VmwareExitCalculator';
 
 const VMWARE_EXIT_SPRINT_SKU: CommercialSku = {
   sku: 'ELVX-SEC-VMW-EXIT',
@@ -438,6 +439,9 @@ export default function SecurityConsultingPage() {
             </div>
           </div>
         </section>
+
+        {/* 1.25 VMWARE VSPHERE 8 EOGS COUNTDOWN, SAVINGS CALCULATOR, $1,500 AUDIT & 3-STAGE CUTOVER */}
+        <VmwareExitCalculator />
 
         {/* 1.5 FIXED-SCOPE COMMERCIAL PACKAGES */}
         <section className="mx-auto w-full max-w-[1280px] px-5 md:px-10 pt-16 pb-4">

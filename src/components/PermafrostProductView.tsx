@@ -214,6 +214,40 @@ const FOOTHOLD_MATRIX = [
   },
 ];
 
+const FOUNDING_ANNUAL_PREPAY_SKU: CommercialSku = {
+  sku: 'permafrost-founding-annual-prepay',
+  name: 'Permafrost Founding Cohort — Annual ACH Prepay',
+  priceLabel: '$96',
+  unitPriceCents: 9600,
+  billingLabel: '/ TB / year ($8/TB/mo locked · 5 TB min)',
+  description:
+    'Lock $8/TB/mo for 12 months with annual US Bank ACH prepay and guarantee a Wave-1 enterprise drive slot in Tier-3 colocation.',
+  includedNote: 'Guaranteed Wave-1 Drive Slot · 0.8% ACH capped at $5',
+  depositAllowed: false,
+  quantityLabel: 'Committed Capacity (TB, 5 TB min)',
+  defaultQuantity: 10,
+  minQuantity: 5,
+  maxQuantity: 500,
+  category: 'baas',
+};
+
+const RANSOMWARE_READINESS_SKU: CommercialSku = {
+  sku: 'permafrost-ransomware-readiness',
+  name: 'Cyber-Insurance Ransomware Readiness Bundle',
+  priceLabel: '$3,600',
+  unitPriceCents: 360000,
+  billingLabel: '/ site / year',
+  description:
+    'Full Permafrost Assurance ($2,400/yr) plus underwriter-ready cyber-insurance evidence pack: 4-probe SigV4 Object-Lock receipts, PBS append-only ACL proof, OpenZFS hold manifest, and quarterly clean-room VM boot certificate.',
+  includedNote: 'Includes Assurance + Underwriter Evidence Packet',
+  depositAllowed: false,
+  quantityLabel: 'Number of Sites',
+  defaultQuantity: 1,
+  minQuantity: 1,
+  maxQuantity: 50,
+  category: 'assurance',
+};
+
 const CLOUD_BAAS_TIERS: Array<{
   badge: string;
   title: string;
@@ -332,6 +366,22 @@ const CLOUD_BAAS_TIERS: Array<{
       maxQuantity: 50,
       category: 'assurance',
     },
+  },
+  {
+    badge: 'LIVE NOW · UNDERWRITER BUNDLE',
+    title: 'Ransomware Readiness',
+    price: '$3,600',
+    unit: '/ site / year',
+    summary:
+      'Everything in Assurance plus a signed cyber-insurance attestation bundle mapping WORM controls to underwriter renewal questionnaires.',
+    bullets: [
+      'Includes full Permafrost Assurance ($2,400/yr value)',
+      'Printable SigV4 HTTP 403 + PBS ACL + zfs hold manifest',
+      'Executive renewal packet for SOC 2, 1 TAC 202 & insurance',
+    ],
+    liveNow: true,
+    ctaLabel: 'Order Readiness Bundle',
+    sku: RANSOMWARE_READINESS_SKU,
   },
 ];
 
@@ -840,7 +890,7 @@ export function PermafrostProductView({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
               {CLOUD_BAAS_TIERS.map((tier) => (
                 <div
                   key={tier.title}
@@ -910,10 +960,94 @@ export function PermafrostProductView({
                       >
                         Formal Quote / Net-30 PO
                       </button>
+                      {tier.sku.sku === 'ELVX-BAAS-STD' && (
+                        <button
+                          type="button"
+                          onClick={() => openCommercial(FOUNDING_ANNUAL_PREPAY_SKU, 'checkout')}
+                          className="w-full py-2 px-3 border border-[var(--theme-gold-border)] bg-[var(--theme-bg)] hover:border-[var(--theme-gold)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--theme-gold)] cursor-pointer transition-colors"
+                        >
+                          Annual ACH Prepay ($96/TB/yr)
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Founding Cohort Annual ACH Prepay Banner + Sample Attestation Preview */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="border border-[var(--theme-gold)] bg-[var(--theme-bg)] p-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--theme-gold)]">
+                    <span>Founding Cohort Annual ACH Prepay</span>
+                    <span className="px-2 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                      Guaranteed Wave-1 Slot
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-[var(--theme-text)]">
+                    $8/TB/mo Locked &middot; $96/TB/yr (5 TB min)
+                  </h3>
+                  <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                    Skip the waitlist and lock a guaranteed Wave-1 enterprise drive slot with annual
+                    US Bank ACH prepay (<strong className="text-[var(--theme-text)]">0.8% capped at $5</strong>).
+                    Prefer $0 today? Keep your priority reservation on the Standard tier above.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[var(--theme-border)]">
+                  <button
+                    type="button"
+                    onClick={() => openCommercial(FOUNDING_ANNUAL_PREPAY_SKU, 'checkout')}
+                    className="inline-flex items-center gap-2 bg-[var(--theme-gold-fill)] hover:bg-[var(--theme-gold-fill-hover)] text-[var(--theme-gold-on-fill)] text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+                  >
+                    <span>Prepay Annual Slot (ACH)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openCommercial(FOUNDING_ANNUAL_PREPAY_SKU, 'quote')}
+                    className="inline-flex items-center gap-2 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-gold)] text-[var(--theme-gold)] font-mono text-xs px-4 py-2.5 transition-colors cursor-pointer"
+                  >
+                    Formal Quote / PO
+                  </button>
+                </div>
+              </div>
+
+              <div className="border border-[var(--theme-cyan)]/60 bg-[var(--theme-bg)] p-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--theme-cyan)]">
+                    <FileCheck2 className="w-3.5 h-3.5" />
+                    <span>Sample Technical Attestation Artifact &mdash; Reference Schema</span>
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-[var(--theme-text)]">
+                    Cyber-Insurance Ransomware Readiness Packet
+                  </h3>
+                  <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                    Inspect the standalone printable HTML schema showing 4-probe SeaweedFS SigV4{' '}
+                    <code className="font-mono text-[var(--theme-cyan)]">HTTP 403 AccessDenied</code>{' '}
+                    Object-Lock receipts, PBS <code className="font-mono text-[var(--theme-gold)]">pve-writer@pbs!ingest</code>{' '}
+                    append-only ACL proof, and <code className="font-mono text-[var(--theme-text)]">zfs hold -r eluvixos_worm</code> manifest.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--theme-border)]">
+                  <a
+                    href="/samples/permafrost-cyber-insurance-attestation-sample.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-[var(--theme-cyan)] bg-[var(--theme-surface)] hover:bg-[var(--theme-card-hover)] text-[var(--theme-cyan)] font-mono text-xs px-4 py-2.5 transition-colors"
+                  >
+                    <span>Preview Sample Artifact</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="/samples/permafrost-cyber-insurance-attestation-sample.html"
+                    download="permafrost-cyber-insurance-attestation-sample.html"
+                    className="font-mono text-xs text-[var(--theme-text-muted)] hover:text-[var(--theme-gold)] underline underline-offset-4"
+                  >
+                    Download HTML
+                  </a>
+                </div>
+              </div>
             </div>
 
             {/* Built-to-Order Populated Hardware Lineup */}
@@ -932,7 +1066,7 @@ export function PermafrostProductView({
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
                 {HARDWARE_LINEUP.map((hw) => (
                   <div
                     key={hw.sku.sku}

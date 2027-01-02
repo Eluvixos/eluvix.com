@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMPLE TECHNICAL ATTESTATION ARTIFACT — Permafrost Cyber-Insurance Ransomware Readiness</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --card: #141824;
+      --surface: #1a2030;
+      --border: #2a3347;
+      --gold: #eab308;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --red: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .sheet {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      padding: 36px;
+      overflow: hidden;
+    }
+    .watermark {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 26px 0 10px;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+    .ok { color: var(--green); font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .deny { color: var(--cyan); font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: var(--text);
+      margin: 0 0 16px;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--gold);
+      color: #0c0e14;
+      border: none;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media print {
+      body { background: #ffffff; color: #0f172a; padding: 0; }
+      .sheet { background: #ffffff; border: 1px solid #334155; color: #0f172a; padding: 24px; }
+      .watermark { background: #fff1f2; color: #be123c; border-color: #be123c; }
+      .meta-box, th { background: #f8fafc; color: #0f172a; }
+      th, td, .meta-box, pre, .header, .actions { border-color: #cbd5e1; }
+      pre { background: #f8fafc; color: #0f172a; }
+      .no-print { display: none !important; }
+      h2 { color: #0f172a; }
+      .ok { color: #047857; }
+      .deny { color: #0369a1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="watermark">
+      SAMPLE TECHNICAL ATTESTATION ARTIFACT &mdash; REFERENCE SCHEMA (NOT A LIVE CUSTOMER AUDIT)
+    </div>
+
+    <div class="header">
+      <div>
+        <div class="brand">ELUVIX PERMAFROST</div>
+        <div class="sub">Spec 007 Immutable Backup Vault &middot; Cyber-Insurance Ransomware Readiness Packet</div>
+      </div>
+      <div style="text-align: right;">
+        <span class="badge">Reference Schema v1.0</span>
+        <div class="sub" style="margin-top: 6px;">Sample Artifact ID: ELVX-ATTEST-SAMPLE-0001</div>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Appliance Endpoint</div>
+        <div class="meta-value">permafrost-lab.example.internal:8443</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Attestation Generated</div>
+        <div class="meta-value">2027-01-02T03:00:00Z (UTC)</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Monotonic Retention Ratchet</div>
+        <div class="meta-value">90 DAYS (&uarr; UPWARD ONLY)</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Control-Plane Identity</div>
+        <div class="meta-value">User=axonwall-vault (0 caps)</div>
+      </div>
+    </div>
+
+    <h2>1. SeaweedFS S3 Object Lock (:8333) &mdash; 4-Probe SigV4 Receipts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Probe</th>
+          <th>Operation &amp; Target</th>
+          <th>Signer Identity</th>
+          <th>HTTP Status</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>P1</td>
+          <td><code>PUT /backups/attest-probe-20270102.bin</code></td>
+          <td><code>vault-writer</code> (PutObject only)</td>
+          <td><code>HTTP 200 OK</code></td>
+          <td><span class="ok">PASS &middot; INGEST ALLOWED</span></td>
+        </tr>
+        <tr>
+          <td>P2</td>
+          <td><code>DELETE /backups/attest-probe-20270102.bin?versionId=...</code></td>
+          <td><code>vault-writer</code> (no DeleteObjectVersion)</td>
+          <td><code>HTTP 403 AccessDenied</code></td>
+          <td><span class="deny">PASS &middot; REFUSED</span></td>
+        </tr>
+        <tr>
+          <td>P3</td>
+          <td><code>DELETE /backups/attest-probe-20270102.bin?versionId=...</code></td>
+          <td><code>vault-admin</code> (Object Lock COMPLIANCE)</td>
+          <td><code>HTTP 403 AccessDenied</code></td>
+          <td><span class="deny">PASS &middot; COMPLIANCE LOCK</span></td>
+        </tr>
+        <tr>
+          <td>P4</td>
+          <td><code>PUT /backups/cross-bucket-probe.bin</code></td>
+          <td><code>pbs-chunks-writer</code> (isolated bucket)</td>
+          <td><code>HTTP 403 AccessDenied</code></td>
+          <td><span class="deny">PASS &middot; BUCKET ISOLATED</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Embedded Proxmox Backup Server (:8007) &mdash; Append-Only Privilege Proof</h2>
+    <pre># Verified ACL snapshot for ingest token pve-writer@pbs!ingest
+$ proxmox-backup-manager acl list --output-format json
+[
+  {
+    "path": "/datastore/vault",
+    "ugid": "pve-writer@pbs!ingest",
+    "propagate": true,
+    "roleid": "DatastoreBackup"
+  }
+]
+
+# Fail-closed guard assertion:
+#   Datastore.Prune   -> ABSENT (PASS)
+#   Datastore.Modify  -> ABSENT (PASS)
+#   Sys.Audit / Admin -> ABSENT (PASS)</pre>
+
+    <h2>3. OpenZFS Kernel Hold Manifest (zfs hold -r eluvixos_worm)</h2>
+    <pre>$ zfs holds -r vaultdata/pbs
+NAME                                   TAG             TIMESTAMP
+vaultdata/pbs@vault-worm-2027-01-02    eluvixos_worm   Sat Jan  2 03:00 2027
+vaultdata/pbs@vault-worm-2027-01-01    eluvixos_worm   Fri Jan  1 03:00 2027
+vaultdata/pbs@vault-worm-2026-12-31    eluvixos_worm   Thu Dec 31 03:00 2026
+vaultdata/s3@vault-worm-2027-01-02     eluvixos_worm   Sat Jan  2 03:00 2027
+
+# Attempted snapshot destroy verification (expected kernel refusal):
+# zfs destroy vaultdata/pbs@vault-worm-2027-01-02
+#   cannot destroy snapshot: dataset is busy (held by tag 'eluvixos_worm')</pre>
+
+    <h2>4. Canonical SHA-256 Digest &amp; Standards Mapping</h2>
+    <pre>{
+  "schema": "eluvix.permafrost.attestation.sample.v1",
+  "sample_only": true,
+  "standards_crosswalk": ["NIST SP 800-53 CP-9", "SOC 2 CC7.5", "1 TAC Ch. 202", "Cyber-Insurance Ransomware Controls"],
+  "canonical_sha256": "0000000000000000000000000000000000000000000000000000000000sample"
+}</pre>
+
+    <div class="actions">
+      <div class="footer-note">
+        Eluvix Project &middot; Austin, Texas HQ &middot; Sample schema only — live customer attestations are signed inside each customer vault.
+      </div>
+      <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</body>
+</html>

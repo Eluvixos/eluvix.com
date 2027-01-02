@@ -67,6 +67,7 @@ interface QuoteRecord {
   paymentTerms: string;
   includedNote?: string;
   lockedRateLabel?: string;
+  quoteUrl?: string;
   notice?: string;
 }
 
@@ -115,7 +116,7 @@ export function CommercialActionModal({
     if (initialMode && availableModes.includes(initialMode)) return initialMode;
     return availableModes[0];
   });
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('ach');
   const [depositOnly, setDepositOnly] = useState<boolean>(false);
   const [quantity, setQuantity] = useState<number>(sku?.defaultQuantity ?? 1);
 
@@ -129,6 +130,7 @@ export function CommercialActionModal({
   const [error, setError] = useState<string | null>(null);
   const [quoteRecord, setQuoteRecord] = useState<QuoteRecord | null>(null);
   const [copiedQuote, setCopiedQuote] = useState(false);
+  const [copiedPermalink, setCopiedPermalink] = useState(false);
   const [checkoutNotice, setCheckoutNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -141,11 +143,12 @@ export function CommercialActionModal({
     setMode(resolved);
     setQuantity(sku.defaultQuantity ?? sku.minQuantity ?? 1);
     setDepositOnly(false);
-    setPaymentMethod('card');
+    setPaymentMethod('ach');
     setError(null);
     setQuoteRecord(null);
     setCheckoutNotice(null);
     setCopiedQuote(false);
+    setCopiedPermalink(false);
   }, [open, sku, initialMode]);
 
   useEffect(() => {
@@ -180,11 +183,17 @@ export function CommercialActionModal({
   function buildQuoteRecord(
     recordMode: 'quote' | 'reserve' | 'quote_fallback',
     serverQuoteNumber?: string,
-    notice?: string
+    notice?: string,
+    serverQuoteUrl?: string
   ): QuoteRecord {
     const today = new Date().toISOString().slice(0, 10);
+    const quoteNumber = serverQuoteNumber || generateQuoteNumber();
+    const resolvedQuoteUrl =
+      typeof serverQuoteUrl === 'string' && serverQuoteUrl.startsWith('http')
+        ? serverQuoteUrl
+        : `${API_BASE}/quote/${encodeURIComponent(quoteNumber)}`;
     return {
-      quoteNumber: serverQuoteNumber || generateQuoteNumber(),
+      quoteNumber,
       issuedAt: today,
       validUntil: getValidityDate(30),
       mode: recordMode,
@@ -202,9 +211,10 @@ export function CommercialActionModal({
       paymentTerms:
         recordMode === 'reserve'
           ? 'Founding Cohort Priority Reservation · $0 due today'
-          : 'Net-30 Purchase Order · ACH, Wire, or Card accepted',
+          : 'Net-30 Purchase Order · US Bank ACH (0.8% capped at $5), Wire, or Card accepted',
       includedNote: sku!.includedNote,
       lockedRateLabel: sku!.lockedRateLabel || '$8/TB/mo locked rate',
+      quoteUrl: resolvedQuoteUrl,
       notice,
     };
   }
@@ -260,7 +270,8 @@ export function CommercialActionModal({
               'quote_fallback',
               data?.quoteNumber || data?.reference,
               data?.message ||
-                'Online checkout is transitioning to invoice settlement for this SKU. Your formal numbered quote has been prepared below.'
+                'Online checkout is transitioning to invoice settlement for this SKU. Your formal numbered quote has been prepared below.',
+              data?.quoteUrl
             )
           );
           return;
@@ -278,7 +289,8 @@ export function CommercialActionModal({
             buildQuoteRecord(
               'quote_fallback',
               data.quoteNumber,
-              data?.message || 'Formal quote generated.'
+              data?.message || 'Formal quote generated.',
+              data?.quoteUrl
             )
           );
           return;
@@ -288,7 +300,8 @@ export function CommercialActionModal({
           buildQuoteRecord(
             'quote_fallback',
             undefined,
-            'Order received. A formal quote & payment link summary is shown below for your records.'
+            'Order received. A formal quote & payment link summary is shown below for your records.',
+            data?.quoteUrl
           )
         );
       } else if (mode === 'quote') {
@@ -328,7 +341,8 @@ export function CommercialActionModal({
           buildQuoteRecord(
             'quote',
             data?.quoteNumber || data?.reference,
-            data?.message || 'Quote registered with Eluvix / Billama procurement.'
+            data?.message || 'Quote registered with Eluvix / Billama procurement.',
+            data?.quoteUrl
           )
         );
       } else {
@@ -370,7 +384,8 @@ export function CommercialActionModal({
             'reserve',
             data?.quoteNumber || data?.reservationId || data?.reference,
             data?.message ||
-              'Your Founding Cohort allocation is reserved at $0 due today while new enterprise drives arrive.'
+              'Your Founding Cohort allocation is reserved at $0 due today while new enterprise drives arrive.',
+            data?.quoteUrl
           )
         );
       }
@@ -396,6 +411,7 @@ export function CommercialActionModal({
     const text = [
       `ELUVIX ${quoteRecord.mode === 'reserve' ? 'FOUNDING COHORT RESERVATION' : 'FORMAL QUOTE'}`,
       `Reference: ${quoteRecord.quoteNumber}`,
+      quoteRecord.quoteUrl ? `Permalink: ${quoteRecord.quoteUrl}` : null,
       `Issued: ${quoteRecord.issuedAt} | Valid Until: ${quoteRecord.validUntil}`,
       `Company: ${quoteRecord.company}`,
       `Contact: ${quoteRecord.customerName} <${quoteRecord.customerEmail}>`,
@@ -415,6 +431,16 @@ export function CommercialActionModal({
       navigator.clipboard.writeText(text).then(() => {
         setCopiedQuote(true);
         setTimeout(() => setCopiedQuote(false), 2000);
+      });
+    }
+  }
+
+  function handleCopyPermalink() {
+    if (!quoteRecord?.quoteUrl) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(quoteRecord.quoteUrl).then(() => {
+        setCopiedPermalink(true);
+        setTimeout(() => setCopiedPermalink(false), 2000);
       });
     }
   }
@@ -544,6 +570,42 @@ export function CommercialActionModal({
                 </div>
               </div>
             </div>
+
+            {/* Quote Permalink */}
+            {quoteRecord.quoteUrl && (
+              <div className="p-3.5 border border-[var(--theme-gold-border)] bg-[var(--theme-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-mono">
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-widest text-[var(--theme-text-muted)]">
+                    Shareable Quote Permalink
+                  </div>
+                  <a
+                    href={quoteRecord.quoteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--theme-cyan)] hover:text-[var(--theme-gold)] underline underline-offset-4 break-all"
+                  >
+                    {quoteRecord.quoteUrl}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyPermalink}
+                  className="shrink-0 inline-flex items-center gap-1.5 border border-[var(--theme-border)] bg-[var(--theme-bg)] hover:border-[var(--theme-cyan)] px-3 py-1.5 text-[11px] text-[var(--theme-text)] cursor-pointer transition-colors no-print"
+                >
+                  {copiedPermalink ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Copied Link</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-[var(--theme-cyan)]" />
+                      <span>Copy Link</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
 
             {/* Bill To */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
@@ -679,7 +741,29 @@ export function CommercialActionModal({
 
             {mode === 'checkout' && (
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('ach')}
+                    className={`p-3 border text-left transition-colors cursor-pointer ${
+                      paymentMethod === 'ach'
+                        ? 'border-[var(--theme-cyan)] bg-[var(--theme-surface)]'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-card)] hover:border-[var(--theme-cyan)]/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 font-mono text-xs font-semibold text-[var(--theme-text)]">
+                      <span className="inline-flex items-center gap-2">
+                        <Landmark className="w-4 h-4 text-[var(--theme-cyan)]" />
+                        <span>US Bank ACH</span>
+                      </span>
+                      <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                        Recommended
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-[var(--theme-text-muted)] mt-1">
+                      0.8% capped at $5 &mdash; Recommended for $1,500+ B2B orders
+                    </div>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('card')}
@@ -694,24 +778,7 @@ export function CommercialActionModal({
                       <span>Card</span>
                     </div>
                     <div className="text-[11px] text-[var(--theme-text-muted)] mt-1">
-                      Instant confirmation
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('ach')}
-                    className={`p-3 border text-left transition-colors cursor-pointer ${
-                      paymentMethod === 'ach'
-                        ? 'border-[var(--theme-cyan)] bg-[var(--theme-surface)]'
-                        : 'border-[var(--theme-border)] bg-[var(--theme-card)] hover:border-[var(--theme-cyan)]/40'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--theme-text)]">
-                      <Landmark className="w-4 h-4 text-[var(--theme-cyan)]" />
-                      <span>US Bank ACH</span>
-                    </div>
-                    <div className="text-[11px] text-[var(--theme-text-muted)] mt-1">
-                      Low-fee bank transfer
+                      Instant confirmation · Visa / MC / Amex
                     </div>
                   </button>
                 </div>
